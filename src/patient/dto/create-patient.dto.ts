@@ -1,8 +1,10 @@
 export class CreatePatientDto {
   name: string;
   sex: string;
-  remarks: string;
+  remark: string | null ;
   status: string;
-  birthday: string;
-  admissionDate: string;
+  birthdate: string;
+  admindate: string;
+  created_date:string;
+  updated_date:string;
 }
