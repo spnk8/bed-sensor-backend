@@ -1,26 +1,58 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreatePatientDto } from './dto/create-patient.dto';
 import { UpdatePatientDto } from './dto/update-patient.dto';
+import { Patient } from './entities/patient.entity';
 
 @Injectable()
 export class PatientService {
-  create(createPatientDto: CreatePatientDto) {
-    return 'This action adds a new patient';
+  private patients: Patient[] = [
+    {
+      id: 1,
+      name: 'John Doe',
+      sex: 'Male',
+      remarks: '',
+      status: '',
+      birthday: '1990-01-01',
+      admissionDate: '2020-03-03',
+    },
+  ];
+
+  create(createPatientDto: CreatePatientDto): Patient {
+    const newPatient: Patient = {
+      id: this.patients.length + 1,
+      ...createPatientDto,
+    };
+    this.patients.push(newPatient);
+    return newPatient;
   }
 
-  findAll() {
-    return `This action returns all patient`;
+  getAllPatient(): Patient[] {
+    return this.patients;
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} patient`;
+  getPatientByID(id: number): Patient {
+    const patient = this.patients.find((patient) => patient.id === id);
+    if (!patient) {
+      throw new NotFoundException(`Patient with id ${id} not found`);
+    }
+    return patient;
   }
 
-  update(id: number, updatePatientDto: UpdatePatientDto) {
-    return `This action updates a #${id} patient`;
+  updatePatient(id: number, updatePatientDto: UpdatePatientDto): Patient {
+    const patient = this.getPatientByID(id);
+    if (!patient) {
+      throw new Error(`User with id ${id} not found`);
+    }
+    Object.assign(patient, updatePatientDto);
+    return patient;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} patient`;
+  deletePatient(id: number): boolean {
+    const index = this.patients.findIndex((patient) => patient.id === id);
+    if (index === -1) {
+      throw new NotFoundException(`Patient with id ${id} not found`);
+    }
+    this.patients.splice(index, 1);
+    return true;
   }
 }

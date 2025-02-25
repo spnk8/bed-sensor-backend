@@ -3,6 +3,6 @@ export class CreatePatientDto {
   sex: string;
   remarks: string;
   status: string;
-  birthday: Date;
-  admissionDate: Date;
+  birthday: string;
+  admissionDate: string;
 }

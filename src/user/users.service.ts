@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { User } from './entities/user.entity';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
@@ -22,6 +22,15 @@ export class UsersService {
     },
   ];
 
+  createUser(createUserDto: CreateUserDto): User {
+    const newUser: User = {
+      id: this.users.length + 1,
+      ...createUserDto,
+    };
+    this.users.push(newUser);
+    return newUser;
+  }
+
   getAllUsers(): User[] {
     return this.users;
   }
@@ -32,15 +41,6 @@ export class UsersService {
       throw new Error(`User with id ${id} not found`);
     }
     return user;
-  }
-
-  createUser(createUserDto: CreateUserDto): User {
-    const newUser: User = {
-      id: this.users.length + 1,
-      ...createUserDto,
-    };
-    this.users.push(newUser);
-    return newUser;
   }
 
   updateUser(id: number, updateUserDto: UpdateUserDto): User {
@@ -54,8 +54,9 @@ export class UsersService {
 
   deleteUser(id: number): boolean {
     const index = this.users.findIndex((user) => user.id === id);
-    if (index === -1) return false;
-
+    if (index === -1) {
+      throw new NotFoundException(`User with id ${id} not found`);
+    }
     this.users.splice(index, 1);
     return true;
   }
