@@ -6,6 +6,10 @@ export class Patient {
   status: string;
   birthdate: string;
   admindate: string;
+  room:string| null ;
+  disease:string| null ;
+  department:string| null ;
+  pic:string| null ;
   created_date: string;
   updated_date: string;
 }
