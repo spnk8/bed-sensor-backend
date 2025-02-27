@@ -8,14 +8,18 @@ export class PatientService {
   private patients: Patient[] = [
     {
         "id": 1,
-        "name": "Lucine Ellard",
+        "name": "Lucine Ellard\r\n",
         "sex": "F",
         "remark": null,
         "status": "A",
         "birthdate": "1996-12-05",
         "admindate": "1998-04-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 2,
@@ -26,7 +30,11 @@ export class PatientService {
         "birthdate": "1996-12-05",
         "admindate": "1998-04-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 3,
@@ -37,7 +45,11 @@ export class PatientService {
         "birthdate": "1958-11-17",
         "admindate": "1963-01-05 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 4,
@@ -48,7 +60,11 @@ export class PatientService {
         "birthdate": "1950-11-20",
         "admindate": "1954-04-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 5,
@@ -59,7 +75,11 @@ export class PatientService {
         "birthdate": "1972-06-06",
         "admindate": "1976-06-03 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 6,
@@ -70,7 +90,11 @@ export class PatientService {
         "birthdate": "2009-01-08",
         "admindate": "2010-05-31 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 7,
@@ -81,7 +105,11 @@ export class PatientService {
         "birthdate": "1983-05-10",
         "admindate": "1984-11-25 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 8,
@@ -92,7 +120,11 @@ export class PatientService {
         "birthdate": "1983-08-13",
         "admindate": "1986-12-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 9,
@@ -103,7 +135,11 @@ export class PatientService {
         "birthdate": "2010-01-19",
         "admindate": "2014-05-21 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 10,
@@ -114,7 +150,11 @@ export class PatientService {
         "birthdate": "1962-05-11",
         "admindate": "1966-01-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 11,
@@ -125,7 +165,11 @@ export class PatientService {
         "birthdate": "1962-04-18",
         "admindate": "1965-09-06 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 12,
@@ -136,7 +180,11 @@ export class PatientService {
         "birthdate": "1986-12-29",
         "admindate": "1988-08-13 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 13,
@@ -147,7 +195,11 @@ export class PatientService {
         "birthdate": "1996-02-01",
         "admindate": "1998-08-29 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 14,
@@ -158,7 +210,11 @@ export class PatientService {
         "birthdate": "1952-08-15",
         "admindate": "1956-12-30 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 15,
@@ -169,7 +225,11 @@ export class PatientService {
         "birthdate": "2019-11-10",
         "admindate": "2023-11-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 16,
@@ -180,7 +240,11 @@ export class PatientService {
         "birthdate": "1994-04-20",
         "admindate": "1995-08-10 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 17,
@@ -191,7 +255,11 @@ export class PatientService {
         "birthdate": "1990-10-20",
         "admindate": "1993-06-19 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 18,
@@ -202,7 +270,11 @@ export class PatientService {
         "birthdate": "2010-03-14",
         "admindate": "2013-09-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 19,
@@ -213,7 +285,11 @@ export class PatientService {
         "birthdate": "1965-04-24",
         "admindate": "1967-10-06 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 20,
@@ -224,7 +300,11 @@ export class PatientService {
         "birthdate": "2008-05-29",
         "admindate": "2011-04-27 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 21,
@@ -235,7 +315,11 @@ export class PatientService {
         "birthdate": "1975-06-08",
         "admindate": "1979-12-08 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 22,
@@ -246,7 +330,11 @@ export class PatientService {
         "birthdate": "2015-04-28",
         "admindate": "2016-11-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 23,
@@ -257,7 +345,11 @@ export class PatientService {
         "birthdate": "1951-03-05",
         "admindate": "1952-07-31 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 24,
@@ -268,7 +360,11 @@ export class PatientService {
         "birthdate": "1968-07-25",
         "admindate": "1971-01-27 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 25,
@@ -279,7 +375,11 @@ export class PatientService {
         "birthdate": "1997-03-05",
         "admindate": "1998-12-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 26,
@@ -290,7 +390,11 @@ export class PatientService {
         "birthdate": "1995-09-09",
         "admindate": "1998-12-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 27,
@@ -301,7 +405,11 @@ export class PatientService {
         "birthdate": "1964-05-02",
         "admindate": "1968-02-25 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 28,
@@ -312,7 +420,11 @@ export class PatientService {
         "birthdate": "1990-07-28",
         "admindate": "1991-10-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 29,
@@ -323,7 +435,11 @@ export class PatientService {
         "birthdate": "1982-02-26",
         "admindate": "1983-06-19 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 30,
@@ -334,7 +450,11 @@ export class PatientService {
         "birthdate": "1996-11-29",
         "admindate": "2001-05-22 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 31,
@@ -345,7 +465,11 @@ export class PatientService {
         "birthdate": "1998-12-11",
         "admindate": "2000-07-31 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 32,
@@ -356,7 +480,11 @@ export class PatientService {
         "birthdate": "1970-01-06",
         "admindate": "1972-08-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 33,
@@ -367,7 +495,11 @@ export class PatientService {
         "birthdate": "1963-01-23",
         "admindate": "1964-02-13 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 34,
@@ -378,7 +510,11 @@ export class PatientService {
         "birthdate": "1963-01-26",
         "admindate": "1964-04-14 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 35,
@@ -389,7 +525,11 @@ export class PatientService {
         "birthdate": "1964-01-23",
         "admindate": "1965-03-30 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 36,
@@ -400,7 +540,11 @@ export class PatientService {
         "birthdate": "1951-01-07",
         "admindate": "1952-04-28 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 37,
@@ -411,7 +555,11 @@ export class PatientService {
         "birthdate": "1990-03-20",
         "admindate": "1991-11-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 38,
@@ -422,7 +570,11 @@ export class PatientService {
         "birthdate": "1953-10-10",
         "admindate": "1958-08-13 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 39,
@@ -433,7 +585,11 @@ export class PatientService {
         "birthdate": "1960-09-03",
         "admindate": "1963-08-10 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 40,
@@ -444,7 +600,11 @@ export class PatientService {
         "birthdate": "2010-11-23",
         "admindate": "2013-11-27 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 41,
@@ -455,7 +615,11 @@ export class PatientService {
         "birthdate": "1968-03-24",
         "admindate": "1971-11-01 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 42,
@@ -466,7 +630,11 @@ export class PatientService {
         "birthdate": "2016-12-27",
         "admindate": "2020-10-27 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 43,
@@ -477,7 +645,11 @@ export class PatientService {
         "birthdate": "1962-04-11",
         "admindate": "1964-01-10 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 44,
@@ -488,7 +660,11 @@ export class PatientService {
         "birthdate": "2008-04-07",
         "admindate": "2011-10-30 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 45,
@@ -499,7 +675,11 @@ export class PatientService {
         "birthdate": "2014-12-04",
         "admindate": "2017-05-22 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 46,
@@ -510,7 +690,11 @@ export class PatientService {
         "birthdate": "2004-04-18",
         "admindate": "2006-05-28 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 47,
@@ -521,7 +705,11 @@ export class PatientService {
         "birthdate": "1951-01-16",
         "admindate": "1955-05-14 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 48,
@@ -532,7 +720,11 @@ export class PatientService {
         "birthdate": "1965-05-18",
         "admindate": "1966-06-16 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 49,
@@ -543,7 +735,11 @@ export class PatientService {
         "birthdate": "2013-08-05",
         "admindate": "2017-11-14 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 50,
@@ -554,7 +750,11 @@ export class PatientService {
         "birthdate": "1958-10-22",
         "admindate": "1963-08-10 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 51,
@@ -565,7 +765,11 @@ export class PatientService {
         "birthdate": "1996-09-09",
         "admindate": "1998-01-28 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 52,
@@ -576,7 +780,11 @@ export class PatientService {
         "birthdate": "2011-08-15",
         "admindate": "2013-06-27 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 53,
@@ -587,7 +795,11 @@ export class PatientService {
         "birthdate": "1989-04-20",
         "admindate": "1993-05-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 54,
@@ -598,7 +810,11 @@ export class PatientService {
         "birthdate": "2000-07-14",
         "admindate": "2003-03-22 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 55,
@@ -609,7 +825,11 @@ export class PatientService {
         "birthdate": "1999-10-09",
         "admindate": "2001-02-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 56,
@@ -620,7 +840,11 @@ export class PatientService {
         "birthdate": "1970-05-18",
         "admindate": "1971-11-14 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 57,
@@ -631,7 +855,11 @@ export class PatientService {
         "birthdate": "2002-12-14",
         "admindate": "2007-01-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 58,
@@ -642,7 +870,11 @@ export class PatientService {
         "birthdate": "2001-02-20",
         "admindate": "2003-04-03 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 59,
@@ -653,7 +885,11 @@ export class PatientService {
         "birthdate": "1994-01-19",
         "admindate": "1998-10-19 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 60,
@@ -664,7 +900,11 @@ export class PatientService {
         "birthdate": "1964-06-20",
         "admindate": "1968-03-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 61,
@@ -675,7 +915,11 @@ export class PatientService {
         "birthdate": "1977-08-22",
         "admindate": "1979-05-10 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 62,
@@ -686,7 +930,11 @@ export class PatientService {
         "birthdate": "1954-11-09",
         "admindate": "1959-08-01 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 63,
@@ -697,7 +945,11 @@ export class PatientService {
         "birthdate": "1982-09-30",
         "admindate": "1986-07-08 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 64,
@@ -708,7 +960,11 @@ export class PatientService {
         "birthdate": "1976-08-18",
         "admindate": "1978-09-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 65,
@@ -719,7 +975,11 @@ export class PatientService {
         "birthdate": "2002-08-24",
         "admindate": "2003-11-01 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 66,
@@ -730,7 +990,11 @@ export class PatientService {
         "birthdate": "2002-09-24",
         "admindate": "2007-01-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 67,
@@ -741,7 +1005,11 @@ export class PatientService {
         "birthdate": "1960-05-12",
         "admindate": "1964-12-16 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 68,
@@ -752,7 +1020,11 @@ export class PatientService {
         "birthdate": "1980-09-07",
         "admindate": "1983-02-13 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 69,
@@ -763,7 +1035,11 @@ export class PatientService {
         "birthdate": "1983-08-28",
         "admindate": "1985-03-30 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 70,
@@ -774,7 +1050,11 @@ export class PatientService {
         "birthdate": "1980-08-28",
         "admindate": "1982-03-21 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 71,
@@ -785,7 +1065,11 @@ export class PatientService {
         "birthdate": "2015-09-02",
         "admindate": "2017-09-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 72,
@@ -796,7 +1080,11 @@ export class PatientService {
         "birthdate": "1973-10-28",
         "admindate": "1976-03-02 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 73,
@@ -807,7 +1095,11 @@ export class PatientService {
         "birthdate": "1978-10-11",
         "admindate": "1980-04-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 74,
@@ -818,7 +1110,11 @@ export class PatientService {
         "birthdate": "1997-12-02",
         "admindate": "2001-02-27 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 75,
@@ -829,7 +1125,11 @@ export class PatientService {
         "birthdate": "1964-03-27",
         "admindate": "1966-07-16 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 76,
@@ -840,7 +1140,11 @@ export class PatientService {
         "birthdate": "1998-12-31",
         "admindate": "2002-06-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 77,
@@ -851,7 +1155,11 @@ export class PatientService {
         "birthdate": "2011-02-27",
         "admindate": "2013-09-25 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 78,
@@ -862,7 +1170,11 @@ export class PatientService {
         "birthdate": "1957-07-25",
         "admindate": "1960-07-16 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 79,
@@ -873,7 +1185,11 @@ export class PatientService {
         "birthdate": "1981-07-31",
         "admindate": "1983-06-13 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 80,
@@ -884,7 +1200,11 @@ export class PatientService {
         "birthdate": "1953-12-06",
         "admindate": "1958-07-16 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 81,
@@ -895,7 +1215,11 @@ export class PatientService {
         "birthdate": "2003-09-06",
         "admindate": "2007-10-29 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 82,
@@ -906,7 +1230,11 @@ export class PatientService {
         "birthdate": "1990-11-03",
         "admindate": "1993-09-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 83,
@@ -917,7 +1245,11 @@ export class PatientService {
         "birthdate": "1987-10-02",
         "admindate": "1992-03-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 84,
@@ -928,7 +1260,11 @@ export class PatientService {
         "birthdate": "2017-12-20",
         "admindate": "2020-04-08 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 85,
@@ -939,7 +1275,11 @@ export class PatientService {
         "birthdate": "1978-03-15",
         "admindate": "1980-03-31 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 86,
@@ -950,7 +1290,11 @@ export class PatientService {
         "birthdate": "1974-09-22",
         "admindate": "1978-11-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 87,
@@ -961,7 +1305,11 @@ export class PatientService {
         "birthdate": "1997-09-22",
         "admindate": "2000-09-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 88,
@@ -972,7 +1320,11 @@ export class PatientService {
         "birthdate": "1972-09-09",
         "admindate": "1977-08-03 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 89,
@@ -983,7 +1335,11 @@ export class PatientService {
         "birthdate": "2009-12-14",
         "admindate": "2013-03-03 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 90,
@@ -994,7 +1350,11 @@ export class PatientService {
         "birthdate": "1986-09-13",
         "admindate": "1987-11-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 91,
@@ -1005,7 +1365,11 @@ export class PatientService {
         "birthdate": "1996-09-09",
         "admindate": "1999-05-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 92,
@@ -1016,7 +1380,11 @@ export class PatientService {
         "birthdate": "1993-04-06",
         "admindate": "1995-02-19 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 93,
@@ -1027,7 +1395,11 @@ export class PatientService {
         "birthdate": "2015-09-07",
         "admindate": "2020-05-12 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 94,
@@ -1038,7 +1410,11 @@ export class PatientService {
         "birthdate": "1967-11-09",
         "admindate": "1969-12-31 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 95,
@@ -1049,7 +1425,11 @@ export class PatientService {
         "birthdate": "1966-10-21",
         "admindate": "1970-01-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 96,
@@ -1060,7 +1440,11 @@ export class PatientService {
         "birthdate": "2009-12-15",
         "admindate": "2012-12-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 97,
@@ -1071,7 +1455,11 @@ export class PatientService {
         "birthdate": "2003-12-10",
         "admindate": "2005-03-29 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 98,
@@ -1082,7 +1470,11 @@ export class PatientService {
         "birthdate": "2017-01-23",
         "admindate": "2019-04-10 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 99,
@@ -1093,7 +1485,11 @@ export class PatientService {
         "birthdate": "1962-09-12",
         "admindate": "1965-05-31 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 100,
@@ -1104,7 +1500,11 @@ export class PatientService {
         "birthdate": "2016-01-25",
         "admindate": "2017-08-08 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 101,
@@ -1115,7 +1515,11 @@ export class PatientService {
         "birthdate": "1967-06-10",
         "admindate": "1972-02-02 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 102,
@@ -1126,7 +1530,11 @@ export class PatientService {
         "birthdate": "1957-09-27",
         "admindate": "1961-05-27 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 103,
@@ -1137,7 +1545,11 @@ export class PatientService {
         "birthdate": "1967-03-11",
         "admindate": "1969-01-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 104,
@@ -1148,7 +1560,11 @@ export class PatientService {
         "birthdate": "1986-02-08",
         "admindate": "1990-03-05 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 105,
@@ -1159,7 +1575,11 @@ export class PatientService {
         "birthdate": "2005-12-30",
         "admindate": "2010-11-29 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 106,
@@ -1170,7 +1590,11 @@ export class PatientService {
         "birthdate": "1980-12-07",
         "admindate": "1985-12-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 107,
@@ -1181,7 +1605,11 @@ export class PatientService {
         "birthdate": "1971-07-02",
         "admindate": "1974-03-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 108,
@@ -1192,7 +1620,11 @@ export class PatientService {
         "birthdate": "1969-12-14",
         "admindate": "1971-04-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 109,
@@ -1203,7 +1635,11 @@ export class PatientService {
         "birthdate": "1965-06-19",
         "admindate": "1967-02-02 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 110,
@@ -1214,7 +1650,11 @@ export class PatientService {
         "birthdate": "1955-11-29",
         "admindate": "1957-08-12 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 111,
@@ -1225,7 +1665,11 @@ export class PatientService {
         "birthdate": "2007-11-16",
         "admindate": "2010-01-05 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 112,
@@ -1236,7 +1680,11 @@ export class PatientService {
         "birthdate": "1958-12-16",
         "admindate": "1960-05-31 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 113,
@@ -1247,7 +1695,11 @@ export class PatientService {
         "birthdate": "1959-04-04",
         "admindate": "1962-08-08 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 114,
@@ -1258,7 +1710,11 @@ export class PatientService {
         "birthdate": "2019-12-08",
         "admindate": "2021-06-13 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 115,
@@ -1269,7 +1725,11 @@ export class PatientService {
         "birthdate": "1972-03-10",
         "admindate": "1977-01-01 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 116,
@@ -1280,7 +1740,11 @@ export class PatientService {
         "birthdate": "2009-02-28",
         "admindate": "2011-11-02 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 117,
@@ -1291,7 +1755,11 @@ export class PatientService {
         "birthdate": "2018-10-27",
         "admindate": "2022-05-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 118,
@@ -1302,7 +1770,11 @@ export class PatientService {
         "birthdate": "1978-03-18",
         "admindate": "1980-08-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 119,
@@ -1313,7 +1785,11 @@ export class PatientService {
         "birthdate": "1966-03-03",
         "admindate": "1967-10-04 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 120,
@@ -1324,7 +1800,11 @@ export class PatientService {
         "birthdate": "2017-10-21",
         "admindate": "2019-06-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 121,
@@ -1335,7 +1815,11 @@ export class PatientService {
         "birthdate": "2006-03-25",
         "admindate": "2011-01-20 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 122,
@@ -1346,7 +1830,11 @@ export class PatientService {
         "birthdate": "2001-09-24",
         "admindate": "2005-03-03 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 123,
@@ -1357,7 +1845,11 @@ export class PatientService {
         "birthdate": "1950-08-31",
         "admindate": "1954-09-05 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 124,
@@ -1368,7 +1860,11 @@ export class PatientService {
         "birthdate": "2011-01-31",
         "admindate": "2014-11-27 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 125,
@@ -1379,7 +1875,11 @@ export class PatientService {
         "birthdate": "1953-05-07",
         "admindate": "1956-05-22 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 126,
@@ -1390,7 +1890,11 @@ export class PatientService {
         "birthdate": "2003-07-15",
         "admindate": "2004-10-29 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 127,
@@ -1401,7 +1905,11 @@ export class PatientService {
         "birthdate": "2020-01-04",
         "admindate": "2022-04-28 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 128,
@@ -1412,7 +1920,11 @@ export class PatientService {
         "birthdate": "1985-12-05",
         "admindate": "1987-04-12 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 129,
@@ -1423,7 +1935,11 @@ export class PatientService {
         "birthdate": "1993-04-01",
         "admindate": "1995-02-06 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 130,
@@ -1434,7 +1950,11 @@ export class PatientService {
         "birthdate": "1960-12-02",
         "admindate": "1965-09-03 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 131,
@@ -1445,7 +1965,11 @@ export class PatientService {
         "birthdate": "1993-08-13",
         "admindate": "1996-09-10 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 132,
@@ -1456,7 +1980,11 @@ export class PatientService {
         "birthdate": "1956-09-28",
         "admindate": "1961-05-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 133,
@@ -1467,7 +1995,11 @@ export class PatientService {
         "birthdate": "1961-10-26",
         "admindate": "1964-10-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 134,
@@ -1478,7 +2010,11 @@ export class PatientService {
         "birthdate": "1997-12-23",
         "admindate": "2001-06-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 135,
@@ -1489,7 +2025,11 @@ export class PatientService {
         "birthdate": "1985-12-20",
         "admindate": "1988-10-06 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 136,
@@ -1500,7 +2040,11 @@ export class PatientService {
         "birthdate": "1958-07-10",
         "admindate": "1962-03-01 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 137,
@@ -1511,7 +2055,11 @@ export class PatientService {
         "birthdate": "1976-04-30",
         "admindate": "1977-12-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 138,
@@ -1522,7 +2070,11 @@ export class PatientService {
         "birthdate": "1988-11-12",
         "admindate": "1991-11-23 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 139,
@@ -1533,7 +2085,11 @@ export class PatientService {
         "birthdate": "1956-12-31",
         "admindate": "1958-05-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 140,
@@ -1544,7 +2100,11 @@ export class PatientService {
         "birthdate": "2018-04-13",
         "admindate": "2021-12-29 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 141,
@@ -1555,7 +2115,11 @@ export class PatientService {
         "birthdate": "1957-11-16",
         "admindate": "1959-11-13 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 142,
@@ -1566,7 +2130,11 @@ export class PatientService {
         "birthdate": "1992-02-03",
         "admindate": "1995-10-16 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 143,
@@ -1577,7 +2145,11 @@ export class PatientService {
         "birthdate": "1993-12-19",
         "admindate": "1997-07-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 144,
@@ -1588,7 +2160,11 @@ export class PatientService {
         "birthdate": "1970-07-05",
         "admindate": "1972-12-14 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 145,
@@ -1599,7 +2175,11 @@ export class PatientService {
         "birthdate": "1956-12-09",
         "admindate": "1959-03-29 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 146,
@@ -1610,7 +2190,11 @@ export class PatientService {
         "birthdate": "1963-07-21",
         "admindate": "1966-11-10 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 147,
@@ -1621,7 +2205,11 @@ export class PatientService {
         "birthdate": "2003-07-28",
         "admindate": "2007-12-08 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 148,
@@ -1632,7 +2220,11 @@ export class PatientService {
         "birthdate": "1960-07-17",
         "admindate": "1962-02-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 149,
@@ -1643,7 +2235,11 @@ export class PatientService {
         "birthdate": "2010-09-16",
         "admindate": "2015-03-20 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 150,
@@ -1654,7 +2250,11 @@ export class PatientService {
         "birthdate": "1978-05-06",
         "admindate": "1982-02-25 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 151,
@@ -1665,7 +2265,11 @@ export class PatientService {
         "birthdate": "2017-08-06",
         "admindate": "2018-10-14 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 152,
@@ -1676,7 +2280,11 @@ export class PatientService {
         "birthdate": "1967-12-13",
         "admindate": "1970-10-23 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 153,
@@ -1687,7 +2295,11 @@ export class PatientService {
         "birthdate": "1960-08-13",
         "admindate": "1961-10-19 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 154,
@@ -1698,7 +2310,11 @@ export class PatientService {
         "birthdate": "1998-12-30",
         "admindate": "2003-10-30 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 155,
@@ -1709,7 +2325,11 @@ export class PatientService {
         "birthdate": "1993-07-29",
         "admindate": "1995-02-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 156,
@@ -1720,7 +2340,11 @@ export class PatientService {
         "birthdate": "1952-09-02",
         "admindate": "1954-11-10 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 157,
@@ -1731,7 +2355,11 @@ export class PatientService {
         "birthdate": "1966-06-17",
         "admindate": "1968-03-23 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 158,
@@ -1742,7 +2370,11 @@ export class PatientService {
         "birthdate": "1995-06-18",
         "admindate": "1998-06-23 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 159,
@@ -1753,7 +2385,11 @@ export class PatientService {
         "birthdate": "1980-11-07",
         "admindate": "1983-02-13 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 160,
@@ -1764,7 +2400,11 @@ export class PatientService {
         "birthdate": "2006-11-22",
         "admindate": "2008-07-16 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 161,
@@ -1775,7 +2415,11 @@ export class PatientService {
         "birthdate": "1994-04-01",
         "admindate": "1998-06-08 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 162,
@@ -1786,7 +2430,11 @@ export class PatientService {
         "birthdate": "1951-11-15",
         "admindate": "1955-02-18 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 163,
@@ -1797,7 +2445,11 @@ export class PatientService {
         "birthdate": "1996-02-15",
         "admindate": "1998-11-12 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 164,
@@ -1808,7 +2460,11 @@ export class PatientService {
         "birthdate": "1957-03-12",
         "admindate": "1961-12-20 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 165,
@@ -1819,7 +2475,11 @@ export class PatientService {
         "birthdate": "1982-01-26",
         "admindate": "1984-02-02 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 166,
@@ -1830,7 +2490,11 @@ export class PatientService {
         "birthdate": "1952-11-07",
         "admindate": "1957-04-01 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 167,
@@ -1841,7 +2505,11 @@ export class PatientService {
         "birthdate": "1988-03-23",
         "admindate": "1992-10-29 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 168,
@@ -1852,7 +2520,11 @@ export class PatientService {
         "birthdate": "2007-10-16",
         "admindate": "2011-07-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 169,
@@ -1863,7 +2535,11 @@ export class PatientService {
         "birthdate": "1953-10-20",
         "admindate": "1955-03-31 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 170,
@@ -1874,7 +2550,11 @@ export class PatientService {
         "birthdate": "2019-03-15",
         "admindate": "2022-10-14 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 171,
@@ -1885,7 +2565,11 @@ export class PatientService {
         "birthdate": "1972-02-25",
         "admindate": "1973-11-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 172,
@@ -1896,7 +2580,11 @@ export class PatientService {
         "birthdate": "1975-06-27",
         "admindate": "1976-11-28 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 173,
@@ -1907,7 +2595,11 @@ export class PatientService {
         "birthdate": "2014-03-18",
         "admindate": "2017-06-29 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 174,
@@ -1918,7 +2610,11 @@ export class PatientService {
         "birthdate": "1959-08-17",
         "admindate": "1963-01-21 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 175,
@@ -1929,7 +2625,11 @@ export class PatientService {
         "birthdate": "1976-11-19",
         "admindate": "1979-04-18 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 176,
@@ -1940,7 +2640,11 @@ export class PatientService {
         "birthdate": "2012-08-13",
         "admindate": "2015-01-20 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 177,
@@ -1951,7 +2655,11 @@ export class PatientService {
         "birthdate": "1965-07-20",
         "admindate": "1970-03-21 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 178,
@@ -1962,7 +2670,11 @@ export class PatientService {
         "birthdate": "1986-02-27",
         "admindate": "1989-11-08 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 179,
@@ -1973,7 +2685,11 @@ export class PatientService {
         "birthdate": "1998-09-25",
         "admindate": "2002-09-03 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 180,
@@ -1984,7 +2700,11 @@ export class PatientService {
         "birthdate": "2014-12-24",
         "admindate": "2019-01-31 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 181,
@@ -1995,7 +2715,11 @@ export class PatientService {
         "birthdate": "1960-04-20",
         "admindate": "1964-02-19 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 182,
@@ -2006,7 +2730,11 @@ export class PatientService {
         "birthdate": "1976-06-01",
         "admindate": "1980-09-20 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 183,
@@ -2017,7 +2745,11 @@ export class PatientService {
         "birthdate": "2010-12-14",
         "admindate": "2015-05-23 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 184,
@@ -2028,7 +2760,11 @@ export class PatientService {
         "birthdate": "1970-04-16",
         "admindate": "1973-03-05 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 185,
@@ -2039,7 +2775,11 @@ export class PatientService {
         "birthdate": "1998-06-14",
         "admindate": "2001-02-08 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 186,
@@ -2050,7 +2790,11 @@ export class PatientService {
         "birthdate": "2008-01-04",
         "admindate": "2009-01-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 187,
@@ -2061,7 +2805,11 @@ export class PatientService {
         "birthdate": "1971-11-28",
         "admindate": "1973-05-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 188,
@@ -2072,7 +2820,11 @@ export class PatientService {
         "birthdate": "2002-06-08",
         "admindate": "2005-08-03 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 189,
@@ -2083,7 +2835,11 @@ export class PatientService {
         "birthdate": "1980-12-21",
         "admindate": "1983-12-01 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 190,
@@ -2094,7 +2850,11 @@ export class PatientService {
         "birthdate": "1977-12-12",
         "admindate": "1982-05-16 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 191,
@@ -2105,7 +2865,11 @@ export class PatientService {
         "birthdate": "1961-07-08",
         "admindate": "1966-06-02 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 192,
@@ -2116,7 +2880,11 @@ export class PatientService {
         "birthdate": "1956-07-26",
         "admindate": "1960-08-16 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 193,
@@ -2127,7 +2895,11 @@ export class PatientService {
         "birthdate": "1970-09-24",
         "admindate": "1973-09-20 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 194,
@@ -2138,7 +2910,11 @@ export class PatientService {
         "birthdate": "1956-01-26",
         "admindate": "1960-06-19 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 195,
@@ -2149,7 +2925,11 @@ export class PatientService {
         "birthdate": "1975-03-26",
         "admindate": "1979-03-04 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 196,
@@ -2160,7 +2940,11 @@ export class PatientService {
         "birthdate": "1982-06-24",
         "admindate": "1986-07-21 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 197,
@@ -2171,7 +2955,11 @@ export class PatientService {
         "birthdate": "1955-09-14",
         "admindate": "1960-07-14 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 198,
@@ -2182,7 +2970,11 @@ export class PatientService {
         "birthdate": "1952-11-09",
         "admindate": "1954-10-04 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 199,
@@ -2193,7 +2985,11 @@ export class PatientService {
         "birthdate": "1959-04-25",
         "admindate": "1963-03-20 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 200,
@@ -2204,7 +3000,11 @@ export class PatientService {
         "birthdate": "2015-07-28",
         "admindate": "2016-08-25 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 201,
@@ -2215,7 +3015,11 @@ export class PatientService {
         "birthdate": "1981-06-28",
         "admindate": "1983-10-31 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 202,
@@ -2226,7 +3030,11 @@ export class PatientService {
         "birthdate": "1953-11-21",
         "admindate": "1955-10-31 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 203,
@@ -2237,7 +3045,11 @@ export class PatientService {
         "birthdate": "1993-01-25",
         "admindate": "1995-02-18 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 204,
@@ -2248,7 +3060,11 @@ export class PatientService {
         "birthdate": "2015-08-29",
         "admindate": "2020-01-03 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 205,
@@ -2259,7 +3075,11 @@ export class PatientService {
         "birthdate": "1995-03-10",
         "admindate": "1999-12-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 206,
@@ -2270,7 +3090,11 @@ export class PatientService {
         "birthdate": "1955-11-26",
         "admindate": "1958-07-21 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 207,
@@ -2281,7 +3105,11 @@ export class PatientService {
         "birthdate": "1993-05-06",
         "admindate": "1997-03-05 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 208,
@@ -2292,7 +3120,11 @@ export class PatientService {
         "birthdate": "1965-05-29",
         "admindate": "1968-11-22 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 209,
@@ -2303,7 +3135,11 @@ export class PatientService {
         "birthdate": "1998-03-31",
         "admindate": "2001-01-16 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 210,
@@ -2314,7 +3150,11 @@ export class PatientService {
         "birthdate": "2017-09-06",
         "admindate": "2020-08-20 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 211,
@@ -2325,7 +3165,11 @@ export class PatientService {
         "birthdate": "1975-12-19",
         "admindate": "1979-10-04 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 212,
@@ -2336,7 +3180,11 @@ export class PatientService {
         "birthdate": "1991-10-16",
         "admindate": "1996-07-13 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 213,
@@ -2347,7 +3195,11 @@ export class PatientService {
         "birthdate": "1962-10-22",
         "admindate": "1966-02-18 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 214,
@@ -2358,7 +3210,11 @@ export class PatientService {
         "birthdate": "1973-02-16",
         "admindate": "1975-11-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 215,
@@ -2369,7 +3225,11 @@ export class PatientService {
         "birthdate": "2005-05-11",
         "admindate": "2009-02-14 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 216,
@@ -2380,7 +3240,11 @@ export class PatientService {
         "birthdate": "1983-04-19",
         "admindate": "1986-07-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 217,
@@ -2391,7 +3255,11 @@ export class PatientService {
         "birthdate": "1974-10-25",
         "admindate": "1977-01-30 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 218,
@@ -2402,7 +3270,11 @@ export class PatientService {
         "birthdate": "1979-04-01",
         "admindate": "1983-10-04 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 219,
@@ -2413,7 +3285,11 @@ export class PatientService {
         "birthdate": "1969-10-21",
         "admindate": "1973-02-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 220,
@@ -2424,7 +3300,11 @@ export class PatientService {
         "birthdate": "2011-05-24",
         "admindate": "2014-10-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 221,
@@ -2435,7 +3315,11 @@ export class PatientService {
         "birthdate": "1978-07-13",
         "admindate": "1980-09-27 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 222,
@@ -2446,7 +3330,11 @@ export class PatientService {
         "birthdate": "2013-10-25",
         "admindate": "2017-08-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 223,
@@ -2457,7 +3345,11 @@ export class PatientService {
         "birthdate": "1972-08-10",
         "admindate": "1975-09-29 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 224,
@@ -2468,7 +3360,11 @@ export class PatientService {
         "birthdate": "1994-07-02",
         "admindate": "1997-06-14 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 225,
@@ -2479,7 +3375,11 @@ export class PatientService {
         "birthdate": "1992-10-24",
         "admindate": "1995-01-25 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 226,
@@ -2490,7 +3390,11 @@ export class PatientService {
         "birthdate": "1977-06-19",
         "admindate": "1982-01-05 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 227,
@@ -2501,7 +3405,11 @@ export class PatientService {
         "birthdate": "1988-01-12",
         "admindate": "1989-10-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 228,
@@ -2512,7 +3420,11 @@ export class PatientService {
         "birthdate": "1970-06-17",
         "admindate": "1975-05-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 229,
@@ -2523,7 +3435,11 @@ export class PatientService {
         "birthdate": "1964-09-04",
         "admindate": "1967-08-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 230,
@@ -2534,7 +3450,11 @@ export class PatientService {
         "birthdate": "1983-03-22",
         "admindate": "1984-04-16 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 231,
@@ -2545,7 +3465,11 @@ export class PatientService {
         "birthdate": "2007-10-18",
         "admindate": "2009-08-13 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 232,
@@ -2556,7 +3480,11 @@ export class PatientService {
         "birthdate": "1981-04-19",
         "admindate": "1984-01-10 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 233,
@@ -2567,7 +3495,11 @@ export class PatientService {
         "birthdate": "2000-07-05",
         "admindate": "2003-05-10 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 234,
@@ -2578,7 +3510,11 @@ export class PatientService {
         "birthdate": "2013-10-07",
         "admindate": "2018-03-08 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 235,
@@ -2589,7 +3525,11 @@ export class PatientService {
         "birthdate": "1994-12-20",
         "admindate": "1997-08-08 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 236,
@@ -2600,7 +3540,11 @@ export class PatientService {
         "birthdate": "1950-08-31",
         "admindate": "1953-07-02 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 237,
@@ -2611,7 +3555,11 @@ export class PatientService {
         "birthdate": "1952-11-08",
         "admindate": "1954-07-18 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 238,
@@ -2622,7 +3570,11 @@ export class PatientService {
         "birthdate": "1994-04-07",
         "admindate": "1998-10-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 239,
@@ -2633,7 +3585,11 @@ export class PatientService {
         "birthdate": "1982-08-18",
         "admindate": "1986-12-18 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 240,
@@ -2644,7 +3600,11 @@ export class PatientService {
         "birthdate": "1975-09-28",
         "admindate": "1978-10-08 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 241,
@@ -2655,7 +3615,11 @@ export class PatientService {
         "birthdate": "1982-05-18",
         "admindate": "1984-09-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 242,
@@ -2666,7 +3630,11 @@ export class PatientService {
         "birthdate": "1972-08-05",
         "admindate": "1973-08-18 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 243,
@@ -2677,7 +3645,11 @@ export class PatientService {
         "birthdate": "1956-10-20",
         "admindate": "1961-01-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 244,
@@ -2688,7 +3660,11 @@ export class PatientService {
         "birthdate": "1983-10-25",
         "admindate": "1986-06-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 245,
@@ -2699,7 +3675,11 @@ export class PatientService {
         "birthdate": "1973-01-22",
         "admindate": "1977-07-03 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 246,
@@ -2710,7 +3690,11 @@ export class PatientService {
         "birthdate": "1999-07-10",
         "admindate": "2004-03-22 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 247,
@@ -2721,7 +3705,11 @@ export class PatientService {
         "birthdate": "1959-01-16",
         "admindate": "1961-04-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 248,
@@ -2732,7 +3720,11 @@ export class PatientService {
         "birthdate": "1991-09-22",
         "admindate": "1993-10-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 249,
@@ -2743,7 +3735,11 @@ export class PatientService {
         "birthdate": "1988-09-04",
         "admindate": "1990-06-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 250,
@@ -2754,7 +3750,11 @@ export class PatientService {
         "birthdate": "2000-08-23",
         "admindate": "2001-12-05 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 251,
@@ -2765,7 +3765,11 @@ export class PatientService {
         "birthdate": "2007-08-29",
         "admindate": "2012-05-01 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 252,
@@ -2776,7 +3780,11 @@ export class PatientService {
         "birthdate": "1957-11-12",
         "admindate": "1960-07-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 253,
@@ -2787,7 +3795,11 @@ export class PatientService {
         "birthdate": "2009-05-03",
         "admindate": "2012-06-05 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 254,
@@ -2798,7 +3810,11 @@ export class PatientService {
         "birthdate": "2017-01-22",
         "admindate": "2018-11-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 255,
@@ -2809,7 +3825,11 @@ export class PatientService {
         "birthdate": "2017-01-30",
         "admindate": "2022-01-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 256,
@@ -2820,7 +3840,11 @@ export class PatientService {
         "birthdate": "1975-03-31",
         "admindate": "1979-08-13 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 257,
@@ -2831,7 +3855,11 @@ export class PatientService {
         "birthdate": "1950-01-28",
         "admindate": "1951-10-30 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 258,
@@ -2842,7 +3870,11 @@ export class PatientService {
         "birthdate": "2012-10-15",
         "admindate": "2015-09-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 259,
@@ -2853,7 +3885,11 @@ export class PatientService {
         "birthdate": "1972-02-01",
         "admindate": "1976-12-14 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 260,
@@ -2864,7 +3900,11 @@ export class PatientService {
         "birthdate": "1975-02-07",
         "admindate": "1979-09-25 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 261,
@@ -2875,7 +3915,11 @@ export class PatientService {
         "birthdate": "2001-06-29",
         "admindate": "2002-12-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 262,
@@ -2886,7 +3930,11 @@ export class PatientService {
         "birthdate": "1950-11-06",
         "admindate": "1955-08-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 263,
@@ -2897,7 +3945,11 @@ export class PatientService {
         "birthdate": "1968-06-05",
         "admindate": "1970-09-22 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 264,
@@ -2908,7 +3960,11 @@ export class PatientService {
         "birthdate": "2000-08-27",
         "admindate": "2002-07-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 265,
@@ -2919,7 +3975,11 @@ export class PatientService {
         "birthdate": "1956-04-02",
         "admindate": "1958-02-03 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 266,
@@ -2930,7 +3990,11 @@ export class PatientService {
         "birthdate": "1981-06-29",
         "admindate": "1984-09-02 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 267,
@@ -2941,7 +4005,11 @@ export class PatientService {
         "birthdate": "1958-01-06",
         "admindate": "1959-06-20 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 268,
@@ -2952,7 +4020,11 @@ export class PatientService {
         "birthdate": "2015-11-17",
         "admindate": "2018-01-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 269,
@@ -2963,7 +4035,11 @@ export class PatientService {
         "birthdate": "2002-04-01",
         "admindate": "2005-05-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 270,
@@ -2974,7 +4050,11 @@ export class PatientService {
         "birthdate": "2009-06-14",
         "admindate": "2013-06-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 271,
@@ -2985,7 +4065,11 @@ export class PatientService {
         "birthdate": "1961-10-12",
         "admindate": "1966-02-28 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 272,
@@ -2996,7 +4080,11 @@ export class PatientService {
         "birthdate": "1957-08-01",
         "admindate": "1961-02-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 273,
@@ -3007,7 +4095,11 @@ export class PatientService {
         "birthdate": "1990-05-12",
         "admindate": "1991-11-25 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 274,
@@ -3018,7 +4110,11 @@ export class PatientService {
         "birthdate": "2000-06-19",
         "admindate": "2005-03-30 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 275,
@@ -3029,7 +4125,11 @@ export class PatientService {
         "birthdate": "1973-07-31",
         "admindate": "1975-09-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 276,
@@ -3040,7 +4140,11 @@ export class PatientService {
         "birthdate": "1952-08-04",
         "admindate": "1954-10-02 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 277,
@@ -3051,7 +4155,11 @@ export class PatientService {
         "birthdate": "1976-02-16",
         "admindate": "1979-06-14 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 278,
@@ -3062,7 +4170,11 @@ export class PatientService {
         "birthdate": "2006-07-22",
         "admindate": "2008-05-27 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 279,
@@ -3073,7 +4185,11 @@ export class PatientService {
         "birthdate": "1991-04-07",
         "admindate": "1994-04-27 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 280,
@@ -3084,7 +4200,11 @@ export class PatientService {
         "birthdate": "1970-01-30",
         "admindate": "1972-12-28 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 281,
@@ -3095,7 +4215,11 @@ export class PatientService {
         "birthdate": "2000-03-02",
         "admindate": "2003-11-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 282,
@@ -3106,7 +4230,11 @@ export class PatientService {
         "birthdate": "1977-04-22",
         "admindate": "1980-10-08 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 283,
@@ -3117,7 +4245,11 @@ export class PatientService {
         "birthdate": "1966-10-22",
         "admindate": "1968-04-21 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 284,
@@ -3128,7 +4260,11 @@ export class PatientService {
         "birthdate": "1978-03-05",
         "admindate": "1981-08-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 285,
@@ -3139,7 +4275,11 @@ export class PatientService {
         "birthdate": "2015-06-15",
         "admindate": "2016-08-14 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 286,
@@ -3150,7 +4290,11 @@ export class PatientService {
         "birthdate": "2007-03-05",
         "admindate": "2010-10-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 287,
@@ -3161,7 +4305,11 @@ export class PatientService {
         "birthdate": "1979-03-25",
         "admindate": "1982-10-01 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 288,
@@ -3172,7 +4320,11 @@ export class PatientService {
         "birthdate": "2019-12-10",
         "admindate": "2023-01-05 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 289,
@@ -3183,7 +4335,11 @@ export class PatientService {
         "birthdate": "2016-10-11",
         "admindate": "2018-03-30 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 290,
@@ -3194,7 +4350,11 @@ export class PatientService {
         "birthdate": "1964-02-14",
         "admindate": "1966-06-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 291,
@@ -3205,7 +4365,11 @@ export class PatientService {
         "birthdate": "1983-04-22",
         "admindate": "1986-08-12 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 292,
@@ -3216,7 +4380,11 @@ export class PatientService {
         "birthdate": "2003-01-21",
         "admindate": "2004-12-28 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 293,
@@ -3227,7 +4395,11 @@ export class PatientService {
         "birthdate": "2017-03-15",
         "admindate": "2021-10-31 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 294,
@@ -3238,7 +4410,11 @@ export class PatientService {
         "birthdate": "1973-02-11",
         "admindate": "1975-02-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 295,
@@ -3249,7 +4425,11 @@ export class PatientService {
         "birthdate": "1972-03-10",
         "admindate": "1976-08-22 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 296,
@@ -3260,7 +4440,11 @@ export class PatientService {
         "birthdate": "2007-02-28",
         "admindate": "2008-12-30 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 297,
@@ -3271,7 +4455,11 @@ export class PatientService {
         "birthdate": "1962-08-12",
         "admindate": "1965-10-01 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 298,
@@ -3282,7 +4470,11 @@ export class PatientService {
         "birthdate": "2005-01-08",
         "admindate": "2006-05-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 299,
@@ -3293,7 +4485,11 @@ export class PatientService {
         "birthdate": "2008-12-09",
         "admindate": "2011-08-12 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 300,
@@ -3304,7 +4500,11 @@ export class PatientService {
         "birthdate": "1953-08-25",
         "admindate": "1955-01-19 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 301,
@@ -3315,7 +4515,11 @@ export class PatientService {
         "birthdate": "1974-06-19",
         "admindate": "1976-02-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 302,
@@ -3326,7 +4530,11 @@ export class PatientService {
         "birthdate": "1962-04-16",
         "admindate": "1965-03-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 303,
@@ -3337,7 +4545,11 @@ export class PatientService {
         "birthdate": "1964-04-21",
         "admindate": "1969-03-30 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 304,
@@ -3348,7 +4560,11 @@ export class PatientService {
         "birthdate": "2005-05-28",
         "admindate": "2008-07-29 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 305,
@@ -3359,7 +4575,11 @@ export class PatientService {
         "birthdate": "1975-12-13",
         "admindate": "1978-02-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 306,
@@ -3370,7 +4590,11 @@ export class PatientService {
         "birthdate": "2002-05-31",
         "admindate": "2003-11-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 307,
@@ -3381,7 +4605,11 @@ export class PatientService {
         "birthdate": "1965-06-29",
         "admindate": "1968-11-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 308,
@@ -3392,7 +4620,11 @@ export class PatientService {
         "birthdate": "1956-12-09",
         "admindate": "1958-03-02 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 309,
@@ -3403,7 +4635,11 @@ export class PatientService {
         "birthdate": "2010-03-27",
         "admindate": "2015-01-16 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 310,
@@ -3414,7 +4650,11 @@ export class PatientService {
         "birthdate": "1961-08-06",
         "admindate": "1965-11-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 311,
@@ -3425,7 +4665,11 @@ export class PatientService {
         "birthdate": "2018-04-21",
         "admindate": "2020-07-18 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 312,
@@ -3436,7 +4680,11 @@ export class PatientService {
         "birthdate": "1993-09-25",
         "admindate": "1998-06-12 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 313,
@@ -3447,7 +4695,11 @@ export class PatientService {
         "birthdate": "1965-11-02",
         "admindate": "1969-08-29 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 314,
@@ -3458,7 +4710,11 @@ export class PatientService {
         "birthdate": "1959-05-05",
         "admindate": "1962-06-30 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 315,
@@ -3469,7 +4725,11 @@ export class PatientService {
         "birthdate": "1987-08-27",
         "admindate": "1989-12-02 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 316,
@@ -3480,7 +4740,11 @@ export class PatientService {
         "birthdate": "1961-05-03",
         "admindate": "1965-03-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 317,
@@ -3491,7 +4755,11 @@ export class PatientService {
         "birthdate": "1976-05-18",
         "admindate": "1981-02-25 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 318,
@@ -3502,7 +4770,11 @@ export class PatientService {
         "birthdate": "2006-10-14",
         "admindate": "2010-08-18 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 319,
@@ -3513,7 +4785,11 @@ export class PatientService {
         "birthdate": "2002-02-16",
         "admindate": "2004-07-10 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 320,
@@ -3524,7 +4800,11 @@ export class PatientService {
         "birthdate": "2015-07-20",
         "admindate": "2017-06-19 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 321,
@@ -3535,7 +4815,11 @@ export class PatientService {
         "birthdate": "1977-07-18",
         "admindate": "1980-07-01 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 322,
@@ -3546,7 +4830,11 @@ export class PatientService {
         "birthdate": "1962-07-11",
         "admindate": "1967-03-23 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 323,
@@ -3557,7 +4845,11 @@ export class PatientService {
         "birthdate": "1960-04-05",
         "admindate": "1964-12-27 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 324,
@@ -3568,7 +4860,11 @@ export class PatientService {
         "birthdate": "1963-01-23",
         "admindate": "1965-07-08 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 325,
@@ -3579,7 +4875,11 @@ export class PatientService {
         "birthdate": "1971-02-21",
         "admindate": "1972-12-19 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 326,
@@ -3590,7 +4890,11 @@ export class PatientService {
         "birthdate": "2000-02-14",
         "admindate": "2002-10-12 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 327,
@@ -3601,7 +4905,11 @@ export class PatientService {
         "birthdate": "1988-03-22",
         "admindate": "1992-11-10 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 328,
@@ -3612,7 +4920,11 @@ export class PatientService {
         "birthdate": "1951-01-07",
         "admindate": "1955-07-20 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 329,
@@ -3623,7 +4935,11 @@ export class PatientService {
         "birthdate": "1979-05-09",
         "admindate": "1982-05-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 330,
@@ -3634,7 +4950,11 @@ export class PatientService {
         "birthdate": "1959-09-27",
         "admindate": "1963-10-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 331,
@@ -3645,7 +4965,11 @@ export class PatientService {
         "birthdate": "1968-01-04",
         "admindate": "1971-07-14 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 332,
@@ -3656,7 +4980,11 @@ export class PatientService {
         "birthdate": "1988-04-26",
         "admindate": "1992-11-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 333,
@@ -3667,7 +4995,11 @@ export class PatientService {
         "birthdate": "1965-01-24",
         "admindate": "1969-10-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 334,
@@ -3678,7 +5010,11 @@ export class PatientService {
         "birthdate": "1956-08-12",
         "admindate": "1958-12-18 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 335,
@@ -3689,7 +5025,11 @@ export class PatientService {
         "birthdate": "2007-07-26",
         "admindate": "2010-06-10 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 336,
@@ -3700,7 +5040,11 @@ export class PatientService {
         "birthdate": "1980-03-14",
         "admindate": "1983-11-18 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 337,
@@ -3711,7 +5055,11 @@ export class PatientService {
         "birthdate": "1970-08-06",
         "admindate": "1972-09-20 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 338,
@@ -3722,7 +5070,11 @@ export class PatientService {
         "birthdate": "1972-12-03",
         "admindate": "1975-05-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 339,
@@ -3733,7 +5085,11 @@ export class PatientService {
         "birthdate": "1967-08-29",
         "admindate": "1969-06-05 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 340,
@@ -3744,7 +5100,11 @@ export class PatientService {
         "birthdate": "1970-11-06",
         "admindate": "1972-11-03 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 341,
@@ -3755,7 +5115,11 @@ export class PatientService {
         "birthdate": "1974-05-23",
         "admindate": "1979-03-22 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 342,
@@ -3766,7 +5130,11 @@ export class PatientService {
         "birthdate": "1970-06-28",
         "admindate": "1973-11-29 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 343,
@@ -3777,7 +5145,11 @@ export class PatientService {
         "birthdate": "1990-02-18",
         "admindate": "1994-03-23 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 344,
@@ -3788,7 +5160,11 @@ export class PatientService {
         "birthdate": "2013-04-15",
         "admindate": "2017-12-05 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 345,
@@ -3799,7 +5175,11 @@ export class PatientService {
         "birthdate": "2016-08-01",
         "admindate": "2021-02-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 346,
@@ -3810,7 +5190,11 @@ export class PatientService {
         "birthdate": "2001-05-16",
         "admindate": "2003-01-12 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 347,
@@ -3821,7 +5205,11 @@ export class PatientService {
         "birthdate": "1969-11-14",
         "admindate": "1970-11-22 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 348,
@@ -3832,7 +5220,11 @@ export class PatientService {
         "birthdate": "1979-06-10",
         "admindate": "1983-04-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 349,
@@ -3843,7 +5235,11 @@ export class PatientService {
         "birthdate": "1981-11-23",
         "admindate": "1985-09-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 350,
@@ -3854,7 +5250,11 @@ export class PatientService {
         "birthdate": "1965-02-23",
         "admindate": "1967-07-27 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 351,
@@ -3865,7 +5265,11 @@ export class PatientService {
         "birthdate": "2002-07-22",
         "admindate": "2007-06-25 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 352,
@@ -3876,7 +5280,11 @@ export class PatientService {
         "birthdate": "1984-06-22",
         "admindate": "1986-12-12 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 353,
@@ -3887,7 +5295,11 @@ export class PatientService {
         "birthdate": "1991-11-15",
         "admindate": "1996-09-22 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 354,
@@ -3898,7 +5310,11 @@ export class PatientService {
         "birthdate": "1983-12-02",
         "admindate": "1986-09-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 355,
@@ -3909,7 +5325,11 @@ export class PatientService {
         "birthdate": "1965-01-17",
         "admindate": "1968-12-14 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 356,
@@ -3920,7 +5340,11 @@ export class PatientService {
         "birthdate": "1972-09-19",
         "admindate": "1973-11-12 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 357,
@@ -3931,7 +5355,11 @@ export class PatientService {
         "birthdate": "1950-08-04",
         "admindate": "1952-05-16 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 358,
@@ -3942,7 +5370,11 @@ export class PatientService {
         "birthdate": "1957-06-29",
         "admindate": "1958-12-16 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 359,
@@ -3953,7 +5385,11 @@ export class PatientService {
         "birthdate": "2003-01-14",
         "admindate": "2004-08-28 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 360,
@@ -3964,7 +5400,11 @@ export class PatientService {
         "birthdate": "2002-02-26",
         "admindate": "2007-01-31 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 361,
@@ -3975,7 +5415,11 @@ export class PatientService {
         "birthdate": "1978-02-25",
         "admindate": "1980-03-03 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 362,
@@ -3986,7 +5430,11 @@ export class PatientService {
         "birthdate": "1983-08-22",
         "admindate": "1986-12-05 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 363,
@@ -3997,7 +5445,11 @@ export class PatientService {
         "birthdate": "2008-11-19",
         "admindate": "2012-08-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 364,
@@ -4008,7 +5460,11 @@ export class PatientService {
         "birthdate": "1968-01-29",
         "admindate": "1969-02-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 365,
@@ -4019,7 +5475,11 @@ export class PatientService {
         "birthdate": "1981-04-10",
         "admindate": "1985-01-28 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 366,
@@ -4030,7 +5490,11 @@ export class PatientService {
         "birthdate": "1998-02-11",
         "admindate": "2002-05-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 367,
@@ -4041,7 +5505,11 @@ export class PatientService {
         "birthdate": "1987-06-19",
         "admindate": "1989-11-01 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 368,
@@ -4052,7 +5520,11 @@ export class PatientService {
         "birthdate": "2008-01-06",
         "admindate": "2009-07-16 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 369,
@@ -4063,7 +5535,11 @@ export class PatientService {
         "birthdate": "1977-12-09",
         "admindate": "1981-12-18 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 370,
@@ -4074,7 +5550,11 @@ export class PatientService {
         "birthdate": "1960-10-27",
         "admindate": "1962-12-04 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 371,
@@ -4085,7 +5565,11 @@ export class PatientService {
         "birthdate": "1960-03-12",
         "admindate": "1963-01-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 372,
@@ -4096,7 +5580,11 @@ export class PatientService {
         "birthdate": "2014-05-29",
         "admindate": "2016-11-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 373,
@@ -4107,7 +5595,11 @@ export class PatientService {
         "birthdate": "2007-01-01",
         "admindate": "2008-06-18 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 374,
@@ -4118,7 +5610,11 @@ export class PatientService {
         "birthdate": "1978-05-09",
         "admindate": "1980-10-20 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 375,
@@ -4129,7 +5625,11 @@ export class PatientService {
         "birthdate": "1954-03-07",
         "admindate": "1957-06-23 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 376,
@@ -4140,7 +5640,11 @@ export class PatientService {
         "birthdate": "1970-09-10",
         "admindate": "1973-11-03 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 377,
@@ -4151,7 +5655,11 @@ export class PatientService {
         "birthdate": "2006-02-04",
         "admindate": "2010-11-23 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 378,
@@ -4162,7 +5670,11 @@ export class PatientService {
         "birthdate": "1951-12-03",
         "admindate": "1956-05-31 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 379,
@@ -4173,7 +5685,11 @@ export class PatientService {
         "birthdate": "1999-09-28",
         "admindate": "2002-08-21 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 380,
@@ -4184,7 +5700,11 @@ export class PatientService {
         "birthdate": "1987-10-31",
         "admindate": "1989-10-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 381,
@@ -4195,7 +5715,11 @@ export class PatientService {
         "birthdate": "1992-03-07",
         "admindate": "1994-08-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 382,
@@ -4206,7 +5730,11 @@ export class PatientService {
         "birthdate": "1980-03-16",
         "admindate": "1983-04-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 383,
@@ -4217,7 +5745,11 @@ export class PatientService {
         "birthdate": "1966-08-03",
         "admindate": "1971-01-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 384,
@@ -4228,7 +5760,11 @@ export class PatientService {
         "birthdate": "1999-01-11",
         "admindate": "2002-12-03 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 385,
@@ -4239,7 +5775,11 @@ export class PatientService {
         "birthdate": "2013-08-16",
         "admindate": "2015-07-28 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 386,
@@ -4250,7 +5790,11 @@ export class PatientService {
         "birthdate": "1969-02-24",
         "admindate": "1971-01-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 387,
@@ -4261,7 +5805,11 @@ export class PatientService {
         "birthdate": "1985-09-18",
         "admindate": "1986-12-19 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 388,
@@ -4272,7 +5820,11 @@ export class PatientService {
         "birthdate": "1981-06-04",
         "admindate": "1983-02-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 389,
@@ -4283,7 +5835,11 @@ export class PatientService {
         "birthdate": "1982-06-18",
         "admindate": "1987-02-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 390,
@@ -4294,7 +5850,11 @@ export class PatientService {
         "birthdate": "1988-11-04",
         "admindate": "1990-08-19 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 391,
@@ -4305,7 +5865,11 @@ export class PatientService {
         "birthdate": "1995-04-19",
         "admindate": "1997-02-03 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 392,
@@ -4316,7 +5880,11 @@ export class PatientService {
         "birthdate": "2019-04-30",
         "admindate": "2021-01-16 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 393,
@@ -4327,7 +5895,11 @@ export class PatientService {
         "birthdate": "1958-03-26",
         "admindate": "1960-03-28 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 394,
@@ -4338,7 +5910,11 @@ export class PatientService {
         "birthdate": "1969-03-03",
         "admindate": "1971-11-21 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 395,
@@ -4349,7 +5925,11 @@ export class PatientService {
         "birthdate": "2005-06-25",
         "admindate": "2010-06-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 396,
@@ -4360,7 +5940,11 @@ export class PatientService {
         "birthdate": "2012-09-18",
         "admindate": "2015-08-18 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 397,
@@ -4371,7 +5955,11 @@ export class PatientService {
         "birthdate": "2004-09-09",
         "admindate": "2009-02-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 398,
@@ -4382,7 +5970,11 @@ export class PatientService {
         "birthdate": "1986-08-11",
         "admindate": "1990-02-03 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 399,
@@ -4393,7 +5985,11 @@ export class PatientService {
         "birthdate": "1972-04-23",
         "admindate": "1975-03-30 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 400,
@@ -4404,7 +6000,11 @@ export class PatientService {
         "birthdate": "2003-01-08",
         "admindate": "2007-03-28 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 401,
@@ -4415,7 +6015,11 @@ export class PatientService {
         "birthdate": "2018-07-19",
         "admindate": "2022-10-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 402,
@@ -4426,7 +6030,11 @@ export class PatientService {
         "birthdate": "2014-05-29",
         "admindate": "2017-07-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 403,
@@ -4437,7 +6045,11 @@ export class PatientService {
         "birthdate": "1981-11-30",
         "admindate": "1984-08-20 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 404,
@@ -4448,7 +6060,11 @@ export class PatientService {
         "birthdate": "2019-10-29",
         "admindate": "2024-04-25 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 405,
@@ -4459,7 +6075,11 @@ export class PatientService {
         "birthdate": "1993-01-30",
         "admindate": "1995-09-25 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 406,
@@ -4470,7 +6090,11 @@ export class PatientService {
         "birthdate": "1972-06-30",
         "admindate": "1977-01-25 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 407,
@@ -4481,7 +6105,11 @@ export class PatientService {
         "birthdate": "1952-03-11",
         "admindate": "1955-04-23 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 408,
@@ -4492,7 +6120,11 @@ export class PatientService {
         "birthdate": "1975-06-23",
         "admindate": "1978-05-05 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 409,
@@ -4503,7 +6135,11 @@ export class PatientService {
         "birthdate": "1987-02-18",
         "admindate": "1991-08-01 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 410,
@@ -4514,7 +6150,11 @@ export class PatientService {
         "birthdate": "1992-09-24",
         "admindate": "1996-04-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 411,
@@ -4525,7 +6165,11 @@ export class PatientService {
         "birthdate": "1980-11-03",
         "admindate": "1982-05-28 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 412,
@@ -4536,7 +6180,11 @@ export class PatientService {
         "birthdate": "1958-05-12",
         "admindate": "1962-03-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 413,
@@ -4547,7 +6195,11 @@ export class PatientService {
         "birthdate": "2008-04-16",
         "admindate": "2011-05-21 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 414,
@@ -4558,7 +6210,11 @@ export class PatientService {
         "birthdate": "1962-12-24",
         "admindate": "1964-09-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 415,
@@ -4569,7 +6225,11 @@ export class PatientService {
         "birthdate": "2005-09-15",
         "admindate": "2007-10-16 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 416,
@@ -4580,7 +6240,11 @@ export class PatientService {
         "birthdate": "1991-12-15",
         "admindate": "1995-03-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 417,
@@ -4591,7 +6255,11 @@ export class PatientService {
         "birthdate": "1998-12-13",
         "admindate": "2000-01-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 418,
@@ -4602,7 +6270,11 @@ export class PatientService {
         "birthdate": "1950-08-23",
         "admindate": "1954-07-25 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 419,
@@ -4613,7 +6285,11 @@ export class PatientService {
         "birthdate": "2015-08-20",
         "admindate": "2017-06-22 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 420,
@@ -4624,7 +6300,11 @@ export class PatientService {
         "birthdate": "1972-12-29",
         "admindate": "1974-10-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 421,
@@ -4635,7 +6315,11 @@ export class PatientService {
         "birthdate": "1955-04-21",
         "admindate": "1956-06-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 422,
@@ -4646,7 +6330,11 @@ export class PatientService {
         "birthdate": "1973-04-18",
         "admindate": "1978-01-13 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 423,
@@ -4657,7 +6345,11 @@ export class PatientService {
         "birthdate": "1983-01-25",
         "admindate": "1986-12-21 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 424,
@@ -4668,7 +6360,11 @@ export class PatientService {
         "birthdate": "1984-08-07",
         "admindate": "1987-07-12 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 425,
@@ -4679,7 +6375,11 @@ export class PatientService {
         "birthdate": "1988-08-04",
         "admindate": "1993-05-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 426,
@@ -4690,7 +6390,11 @@ export class PatientService {
         "birthdate": "2018-05-10",
         "admindate": "2021-02-04 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 427,
@@ -4701,7 +6405,11 @@ export class PatientService {
         "birthdate": "1981-10-07",
         "admindate": "1983-01-28 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 428,
@@ -4712,7 +6420,11 @@ export class PatientService {
         "birthdate": "2018-09-23",
         "admindate": "2020-07-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 429,
@@ -4723,7 +6435,11 @@ export class PatientService {
         "birthdate": "2000-04-14",
         "admindate": "2005-04-13 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 430,
@@ -4734,7 +6450,11 @@ export class PatientService {
         "birthdate": "2020-01-17",
         "admindate": "2022-02-02 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 431,
@@ -4745,7 +6465,11 @@ export class PatientService {
         "birthdate": "1992-06-23",
         "admindate": "1995-11-20 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 432,
@@ -4756,7 +6480,11 @@ export class PatientService {
         "birthdate": "1990-12-27",
         "admindate": "1993-07-30 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 433,
@@ -4767,7 +6495,11 @@ export class PatientService {
         "birthdate": "1997-09-19",
         "admindate": "1999-05-20 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 434,
@@ -4778,7 +6510,11 @@ export class PatientService {
         "birthdate": "2012-11-06",
         "admindate": "2015-04-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 435,
@@ -4789,7 +6525,11 @@ export class PatientService {
         "birthdate": "2003-04-14",
         "admindate": "2004-08-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 436,
@@ -4800,7 +6540,11 @@ export class PatientService {
         "birthdate": "1952-02-13",
         "admindate": "1954-05-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 437,
@@ -4811,7 +6555,11 @@ export class PatientService {
         "birthdate": "2019-09-25",
         "admindate": "2022-08-27 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 438,
@@ -4822,7 +6570,11 @@ export class PatientService {
         "birthdate": "2008-09-05",
         "admindate": "2012-02-29 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 439,
@@ -4833,7 +6585,11 @@ export class PatientService {
         "birthdate": "1996-10-25",
         "admindate": "2001-09-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 440,
@@ -4844,7 +6600,11 @@ export class PatientService {
         "birthdate": "2017-09-26",
         "admindate": "2019-07-13 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 441,
@@ -4855,7 +6615,11 @@ export class PatientService {
         "birthdate": "1956-08-01",
         "admindate": "1959-05-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 442,
@@ -4866,7 +6630,11 @@ export class PatientService {
         "birthdate": "1983-06-20",
         "admindate": "1987-10-21 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 443,
@@ -4877,7 +6645,11 @@ export class PatientService {
         "birthdate": "2009-12-29",
         "admindate": "2013-07-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 444,
@@ -4888,7 +6660,11 @@ export class PatientService {
         "birthdate": "1952-04-21",
         "admindate": "1955-11-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 445,
@@ -4899,7 +6675,11 @@ export class PatientService {
         "birthdate": "2009-06-27",
         "admindate": "2014-04-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 446,
@@ -4910,7 +6690,11 @@ export class PatientService {
         "birthdate": "1968-03-08",
         "admindate": "1971-10-22 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 447,
@@ -4921,7 +6705,11 @@ export class PatientService {
         "birthdate": "1993-10-17",
         "admindate": "1996-02-27 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 448,
@@ -4932,7 +6720,11 @@ export class PatientService {
         "birthdate": "1989-04-25",
         "admindate": "1990-06-04 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 449,
@@ -4943,7 +6735,11 @@ export class PatientService {
         "birthdate": "1970-08-30",
         "admindate": "1974-05-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 450,
@@ -4954,7 +6750,11 @@ export class PatientService {
         "birthdate": "2010-01-19",
         "admindate": "2011-06-21 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 451,
@@ -4965,7 +6765,11 @@ export class PatientService {
         "birthdate": "1986-06-02",
         "admindate": "1991-02-04 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 452,
@@ -4976,7 +6780,11 @@ export class PatientService {
         "birthdate": "1998-11-09",
         "admindate": "2002-09-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 453,
@@ -4987,7 +6795,11 @@ export class PatientService {
         "birthdate": "1988-12-07",
         "admindate": "1991-06-23 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 454,
@@ -4998,7 +6810,11 @@ export class PatientService {
         "birthdate": "1985-11-01",
         "admindate": "1988-03-19 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 455,
@@ -5009,7 +6825,11 @@ export class PatientService {
         "birthdate": "1989-12-15",
         "admindate": "1992-04-05 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 456,
@@ -5020,7 +6840,11 @@ export class PatientService {
         "birthdate": "1951-03-11",
         "admindate": "1953-08-13 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 457,
@@ -5031,7 +6855,11 @@ export class PatientService {
         "birthdate": "1996-09-11",
         "admindate": "1998-12-16 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 458,
@@ -5042,7 +6870,11 @@ export class PatientService {
         "birthdate": "1957-02-21",
         "admindate": "1958-11-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 459,
@@ -5053,7 +6885,11 @@ export class PatientService {
         "birthdate": "1971-03-07",
         "admindate": "1972-07-25 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 460,
@@ -5064,7 +6900,11 @@ export class PatientService {
         "birthdate": "1951-09-18",
         "admindate": "1954-09-05 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 461,
@@ -5075,7 +6915,11 @@ export class PatientService {
         "birthdate": "2002-10-15",
         "admindate": "2005-05-20 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 462,
@@ -5086,7 +6930,11 @@ export class PatientService {
         "birthdate": "2015-04-15",
         "admindate": "2019-06-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 463,
@@ -5097,7 +6945,11 @@ export class PatientService {
         "birthdate": "1980-07-11",
         "admindate": "1985-04-23 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 464,
@@ -5108,7 +6960,11 @@ export class PatientService {
         "birthdate": "1988-09-07",
         "admindate": "1993-08-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 465,
@@ -5119,7 +6975,11 @@ export class PatientService {
         "birthdate": "1957-06-11",
         "admindate": "1958-10-02 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 466,
@@ -5130,7 +6990,11 @@ export class PatientService {
         "birthdate": "1950-09-07",
         "admindate": "1952-08-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 467,
@@ -5141,7 +7005,11 @@ export class PatientService {
         "birthdate": "1963-11-09",
         "admindate": "1968-10-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 468,
@@ -5152,7 +7020,11 @@ export class PatientService {
         "birthdate": "2020-01-10",
         "admindate": "2021-07-04 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 469,
@@ -5163,7 +7035,11 @@ export class PatientService {
         "birthdate": "2014-04-08",
         "admindate": "2016-08-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 470,
@@ -5174,7 +7050,11 @@ export class PatientService {
         "birthdate": "2009-04-27",
         "admindate": "2013-02-15 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 471,
@@ -5185,7 +7065,11 @@ export class PatientService {
         "birthdate": "1988-07-10",
         "admindate": "1992-04-28 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 472,
@@ -5196,7 +7080,11 @@ export class PatientService {
         "birthdate": "1988-11-06",
         "admindate": "1990-01-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 473,
@@ -5207,7 +7095,11 @@ export class PatientService {
         "birthdate": "2003-05-20",
         "admindate": "2005-02-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 474,
@@ -5218,7 +7110,11 @@ export class PatientService {
         "birthdate": "2008-02-29",
         "admindate": "2012-07-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 475,
@@ -5229,7 +7125,11 @@ export class PatientService {
         "birthdate": "2017-09-27",
         "admindate": "2020-09-09 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 476,
@@ -5240,7 +7140,11 @@ export class PatientService {
         "birthdate": "1997-05-22",
         "admindate": "1999-05-27 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 477,
@@ -5251,7 +7155,11 @@ export class PatientService {
         "birthdate": "1998-08-20",
         "admindate": "2001-01-11 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 478,
@@ -5262,7 +7170,11 @@ export class PatientService {
         "birthdate": "1979-06-24",
         "admindate": "1982-01-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 479,
@@ -5273,7 +7185,11 @@ export class PatientService {
         "birthdate": "1952-10-26",
         "admindate": "1954-04-06 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 480,
@@ -5284,7 +7200,11 @@ export class PatientService {
         "birthdate": "1974-09-06",
         "admindate": "1977-06-24 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 481,
@@ -5295,7 +7215,11 @@ export class PatientService {
         "birthdate": "2009-12-25",
         "admindate": "2012-11-20 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 482,
@@ -5306,7 +7230,11 @@ export class PatientService {
         "birthdate": "2005-02-09",
         "admindate": "2006-09-22 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 483,
@@ -5317,7 +7245,11 @@ export class PatientService {
         "birthdate": "2016-10-31",
         "admindate": "2017-12-07 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 484,
@@ -5328,7 +7260,11 @@ export class PatientService {
         "birthdate": "2002-03-03",
         "admindate": "2004-04-21 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 485,
@@ -5339,7 +7275,11 @@ export class PatientService {
         "birthdate": "1950-05-16",
         "admindate": "1951-12-30 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 486,
@@ -5350,7 +7290,11 @@ export class PatientService {
         "birthdate": "1955-04-26",
         "admindate": "1956-09-04 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 487,
@@ -5361,7 +7305,11 @@ export class PatientService {
         "birthdate": "1965-02-02",
         "admindate": "1969-02-05 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 488,
@@ -5372,7 +7320,11 @@ export class PatientService {
         "birthdate": "1950-01-17",
         "admindate": "1954-10-21 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 489,
@@ -5383,7 +7335,11 @@ export class PatientService {
         "birthdate": "1992-06-03",
         "admindate": "1993-11-04 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 490,
@@ -5394,7 +7350,11 @@ export class PatientService {
         "birthdate": "1960-04-07",
         "admindate": "1964-05-12 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 491,
@@ -5405,7 +7365,11 @@ export class PatientService {
         "birthdate": "1974-08-07",
         "admindate": "1978-11-19 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 492,
@@ -5416,7 +7380,11 @@ export class PatientService {
         "birthdate": "1992-07-25",
         "admindate": "1996-08-21 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 493,
@@ -5427,7 +7395,11 @@ export class PatientService {
         "birthdate": "1984-01-18",
         "admindate": "1988-11-26 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 494,
@@ -5438,7 +7410,11 @@ export class PatientService {
         "birthdate": "2010-11-24",
         "admindate": "2014-12-27 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 495,
@@ -5449,7 +7425,11 @@ export class PatientService {
         "birthdate": "1965-12-19",
         "admindate": "1969-09-23 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 496,
@@ -5460,7 +7440,11 @@ export class PatientService {
         "birthdate": "1963-09-03",
         "admindate": "1965-03-06 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 497,
@@ -5471,7 +7455,11 @@ export class PatientService {
         "birthdate": "2003-07-07",
         "admindate": "2004-12-17 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 498,
@@ -5482,7 +7470,11 @@ export class PatientService {
         "birthdate": "1997-12-09",
         "admindate": "1999-06-20 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 499,
@@ -5493,7 +7485,11 @@ export class PatientService {
         "birthdate": "1979-03-01",
         "admindate": "1982-12-01 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     },
     {
         "id": 500,
@@ -5504,7 +7500,11 @@ export class PatientService {
         "birthdate": "1977-02-14",
         "admindate": "1981-11-04 00:00:00",
         "created_date": "2025-02-19 00:00:00",
-        "updated_date": "2025-02-19 00:00:00"
+        "updated_date": "2025-02-19 00:00:00",
+        "room": null,
+        "disease": null,
+        "department": null,
+        "pic": null
     }
 ];
 
