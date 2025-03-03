@@ -1,14 +1,18 @@
 export class CreatePatientDto {
+  bedID: number;
+  roomID: number;
+  departmentID: number;
   name: string;
-  sex: string;
+  birthDate: Date;
+  admitDate: Date;
+  status: '0' | '1';
+  telFam: string;
+  image: string;
+  condition: '1' | '2' | '3' | '4' | '5';
+  sex: 'F' | 'M';
   remark: string | null;
-  status: string;
-  birthdate: string;
-  admindate: string;
-  room:string| null ;
-  disease:string| null ;
-  department:string| null ;
-  pic:string| null ;
-  created_date:string;
-  updated_date:string;
+  oxygen: number;
+  heartRate: number;
+  created_date: Date;
+  updated_date: Date;
 }
