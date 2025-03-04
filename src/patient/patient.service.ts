@@ -102,7 +102,32 @@ export class PatientService {
       updated_date: new Date('2025-02-25'),
     },
   ];
+  constructor() {
+    this.startMonitoring();
+  }
 
+  /**
+   * ฟังก์ชันนี้ใช้ setInterval เพื่ออัปเดตค่า Oxygen และ Heart Rate ทุกๆ 1 วินาที
+   */
+  private startMonitoring() {
+    setInterval(() => {
+      this.patients = this.patients.map((patient) => ({
+        ...patient,
+        oxygen: this.getRandomValue(patient.oxygen, 80, 100), // ค่าจะอยู่ระหว่าง 80 - 100
+        heartRate: this.getRandomValue(patient.heartRate, 60, 120), // ค่าจะอยู่ระหว่าง 60 - 120
+        updated_date: new Date(), // อัปเดตเวลา
+      }));
+    }, 1000); // อัปเดตทุก 1 วินาที
+  }
+
+  /**
+   * ฟังก์ชันสุ่มค่า Oxygen หรือ HeartRate โดยให้ค่าขึ้นหรือลงแบบสุ่มทีละ 1-3 หน่วย
+   */
+  private getRandomValue(current: number, min: number, max: number): number {
+    let change = Math.floor(Math.random() * 5) - 2; // สุ่มค่า -2 ถึง +2
+    let newValue = current + change;
+    return Math.min(max, Math.max(min, newValue)); // จำกัดค่าให้อยู่ในช่วง min-max
+  }
   create(createPatientDto: CreatePatientDto): Patient {
     const newPatient: Patient = {
       id: this.patients.length + 1,
