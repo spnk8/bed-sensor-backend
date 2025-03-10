@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+} from '@nestjs/common';
 import { NotiTemplateService } from './noti-template.service';
 import { CreateNotiTemplateDto } from './dto/create-noti-template.dto';
 import { UpdateNotiTemplateDto } from './dto/update-noti-template.dto';

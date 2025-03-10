@@ -22,12 +22,20 @@ export class NotiTemplateService {
   }
 
   async findOne(id: number): Promise<NotificationTemplate> {
-    const template = await this.notiTemplateRepository.findOne({ where: { id } });
-    if (!template) throw new NotFoundException(`Notification Template with ID ${id} not found`);
+    const template = await this.notiTemplateRepository.findOne({
+      where: { id },
+    });
+    if (!template)
+      throw new NotFoundException(
+        `Notification Template with ID ${id} not found`,
+      );
     return template;
   }
 
-  async update(id: number, dto: UpdateNotiTemplateDto): Promise<NotificationTemplate> {
+  async update(
+    id: number,
+    dto: UpdateNotiTemplateDto,
+  ): Promise<NotificationTemplate> {
     await this.notiTemplateRepository.update(id, dto);
     return this.findOne(id);
   }

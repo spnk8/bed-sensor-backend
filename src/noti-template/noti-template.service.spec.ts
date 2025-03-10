@@ -20,7 +20,9 @@ describe('NotiTemplateService', () => {
     }).compile();
 
     service = module.get<NotiTemplateService>(NotiTemplateService);
-    repository = module.get<Repository<NotificationTemplate>>(getRepositoryToken(NotificationTemplate));
+    repository = module.get<Repository<NotificationTemplate>>(
+      getRepositoryToken(NotificationTemplate),
+    );
   });
 
   it('should be defined', () => {

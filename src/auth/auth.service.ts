@@ -1,6 +1,7 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { UsersService } from 'src/user/users.service';
 import { JwtService } from '@nestjs/jwt';
+import { User } from 'src/user/entities/user.entity';
 
 @Injectable()
 export class AuthService {
@@ -9,16 +10,18 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
-  async signIn(email: string, pass: string): Promise<{ access_token: string }> {
-    console.log(email);
+  async signIn(
+    email: string,
+    pass: string,
+  ): Promise<{ access_token: string; data: User }> {
     const user = await this.usersService.getUserByEmail(email);
     if (user?.password !== pass) {
-      console.log(user.email);
       throw new UnauthorizedException();
     }
     const payload = { sub: user.id, email: user.email };
     return {
       access_token: await this.jwtService.signAsync(payload),
+      data: user,
     };
   }
 }
