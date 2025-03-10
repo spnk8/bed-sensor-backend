@@ -21,7 +21,8 @@ export class UsersController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  @Get('user/:id')
+  findOneById(@Param('id') id: string) {
     return this.usersService.getUserById(Number(id));
   }
 

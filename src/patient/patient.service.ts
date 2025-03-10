@@ -124,8 +124,8 @@ export class PatientService {
    * ฟังก์ชันสุ่มค่า Oxygen หรือ HeartRate โดยให้ค่าขึ้นหรือลงแบบสุ่มทีละ 1-3 หน่วย
    */
   private getRandomValue(current: number, min: number, max: number): number {
-    let change = Math.floor(Math.random() * 5) - 2; // สุ่มค่า -2 ถึง +2
-    let newValue = current + change;
+    const change = Math.floor(Math.random() * 5) - 2; // สุ่มค่า -2 ถึง +2
+    const newValue = current + change;
     return Math.min(max, Math.max(min, newValue)); // จำกัดค่าให้อยู่ในช่วง min-max
   }
   create(createPatientDto: CreatePatientDto): Patient {
