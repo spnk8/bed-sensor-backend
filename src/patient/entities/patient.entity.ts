@@ -1,19 +1,39 @@
+import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+
+@Entity()
 export class Patient {
+  @PrimaryGeneratedColumn()
   id: number;
+  @Column()
   bedID: number;
+  @Column()
   roomID: number;
+  @Column()
   departmentID: number;
+  @Column()
   name: string;
+  @Column()
   birthDate: Date;
+  @Column()
   admitDate: Date;
-  status: '0' | '1';
+  @Column()
+  status:string;
+  @Column()
   telFam: string;
+  @Column()
   image: string;
-  condition: '1' | '2' | '3' | '4' | '5';
-  sex: 'F' | 'M';
-  remark: string | null;
+  @Column()
+  position:string;
+  @Column()
+  sex:string;
+  @Column()
+  remark: string;
+  @Column()
   oxygen: number;
+  @Column()
   heartRate: number;
+  @Column()
   created_date: Date;
+  @Column()
   updated_date: Date;
 }

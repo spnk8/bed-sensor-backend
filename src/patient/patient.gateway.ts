@@ -20,8 +20,8 @@ export class PatientGateway implements OnGatewayInit {
 
   // อัปเดต Oxygen, Heart Rate, Condition ทุก 1 วินาที
   private startRealTimeUpdates() {
-    setInterval(() => {
-      const patients = this.patientService.getAllPatient().map((patient) => ({
+    setInterval(async () => {
+      const patients = (await this.patientService.getAllPatient()).map((patient) => ({
         id: patient.id,
         oxygen: patient.oxygen,
         heartRate: patient.heartRate,

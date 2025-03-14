@@ -8,9 +8,9 @@ export class CreatePatientDto {
   status: '0' | '1';
   telFam: string;
   image: string;
-  condition: '1' | '2' | '3' | '4' | '5';
+  position: '1' | '2' | '3' | '4' | '5';
   sex: 'F' | 'M';
-  remark: string | null;
+  remark: string;
   oxygen: number;
   heartRate: number;
   created_date: Date;
