@@ -11,8 +11,8 @@ import { UsersService } from './user/users.service';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { DataSource } from 'typeorm/data-source/DataSource';
-import { User } from './user/entities/user.entity'; 
-import { ServeStaticModule } from '@nestjs/serve-static'; 
+import { User } from './user/entities/user.entity';
+import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
 
 @Module({
@@ -21,31 +21,23 @@ import { join } from 'path';
       type: 'mysql',
       host: 'localhost',
       port: 3306,
-      username: 'root',
-      password: '',
+      username: '8bits',
+      password: '8bits',
       database: '8bits',
-      autoLoadEntities: true, 
-      synchronize: false, 
+      autoLoadEntities: true,
+      synchronize: false,
     }),
-    AuthModule,  
-    UsersModule, 
-    PatientModule, 
-    NotiTemplateModule, 
+    AuthModule,
+    UsersModule,
+    PatientModule,
+    NotiTemplateModule,
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'), // ตั้งค่า path ของไฟล์ที่ต้องการเสิร์ฟ
       serveRoot: '/uploads/', // URL prefix สำหรับเสิร์ฟไฟล์
     }),
   ],
-  controllers: [
-    AuthController,  
-    UsersController, 
-    AppController,  
-  ],
-  providers: [
-    AuthService,    
-    UsersService,    
-    AppService,      
-  ],
+  controllers: [AuthController, UsersController, AppController],
+  providers: [AuthService, UsersService, AppService],
 })
 export class AppModule {
   constructor(private dataSource: DataSource) {}

@@ -6,7 +6,7 @@ import {
 import { Server } from 'socket.io';
 import { PatientService } from './patient.service';
 
-@WebSocketGateway({ cors: true }) // อนุญาตให้ Frontend เชื่อมต่อ
+@WebSocketGateway({ cors: true })
 export class PatientGateway implements OnGatewayInit {
   @WebSocketServer()
   server: Server;
@@ -18,14 +18,17 @@ export class PatientGateway implements OnGatewayInit {
     this.startRealTimeUpdates();
   }
 
-  // อัปเดต Oxygen, Heart Rate, Condition ทุก 1 วินาที
   private startRealTimeUpdates() {
     setInterval(async () => {
-      const patients = (await this.patientService.getAllPatient()).map((patient) => ({
-        id: patient.id,
-        oxygen: patient.oxygen,
-        heartRate: patient.heartRate,
-      }));
+      const patients = (await this.patientService.getAllPatient()).map(
+        (patient) => ({
+          id: patient.id,
+          oxygen: patient.oxygen,
+          heartRate: patient.heartRate,
+          status: patient.status,
+          position: patient.position,
+        }),
+      );
 
       this.server.emit('patientVitalsUpdate', patients);
     }, 1000);

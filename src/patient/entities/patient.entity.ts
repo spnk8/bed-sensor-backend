@@ -1,4 +1,4 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class Patient {
@@ -17,15 +17,15 @@ export class Patient {
   @Column()
   admitDate: Date;
   @Column()
-  status:string;
+  status: number;
   @Column()
   telFam: string;
   @Column()
   image: string;
   @Column()
-  position:string;
+  position: number;
   @Column()
-  sex:string;
+  sex: string;
   @Column()
   remark: string;
   @Column()

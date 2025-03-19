@@ -5,10 +5,10 @@ export class CreatePatientDto {
   name: string;
   birthDate: Date;
   admitDate: Date;
-  status: '0' | '1';
+  status: 0 | 1;
   telFam: string;
   image: string;
-  position: '1' | '2' | '3' | '4' | '5';
+  position: 1 | 2 | 3 | 4 | 5;
   sex: 'F' | 'M';
   remark: string;
   oxygen: number;

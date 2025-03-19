@@ -104,11 +104,12 @@ export class PatientService {
   //     updated_date: new Date('2025-02-25'),
   //   },
   // ];
-  constructor(@InjectRepository(Patient)
-  private  patientsRepository: Repository<Patient>) {
+  constructor(
+    @InjectRepository(Patient)
+    private patientsRepository: Repository<Patient>,
+  ) {
     this.startMonitoring();
   }
-
 
   private startMonitoring() {
     setInterval(async () => {
@@ -149,9 +150,9 @@ export class PatientService {
     return Math.min(max, Math.max(min, newValue)); // จำกัดค่าให้อยู่ในช่วง min-max
   }
 
-  create(createPatientDto: CreatePatientDto):Promise<Patient>{
-      return this.patientsRepository.save(createPatientDto)
-    }
+  create(createPatientDto: CreatePatientDto): Promise<Patient> {
+    return this.patientsRepository.save(createPatientDto);
+  }
   // create(createPatientDto: CreatePatientDto): Patient {
   //   const newPatient: Patient = {
   //     id: this.patients.length + 1,
@@ -169,7 +170,7 @@ export class PatientService {
   //   return this.patients;
   // }
   getPatientByID(id: number): Promise<Patient | null> {
-    const patient = this.patientsRepository.findOneBy({id:id});
+    const patient = this.patientsRepository.findOneBy({ id: id });
     if (!patient) {
       throw new Error(`User with id ${id} not found`);
     }
@@ -183,7 +184,7 @@ export class PatientService {
   //   return patient;
   // }
   updatePatient(id: number, updatePatientDto: UpdatePatientDto) {
-    return this.patientsRepository.update(id,updatePatientDto);
+    return this.patientsRepository.update(id, updatePatientDto);
   }
   // updatePatient(id: number, updatePatientDto: UpdatePatientDto): Patient {
   //   const patient = this.getPatientByID(id);
@@ -193,10 +194,10 @@ export class PatientService {
   //   Object.assign(patient, updatePatientDto);
   //   return patient;
   // }
-  async deletePatient(id: number){
+  async deletePatient(id: number) {
     const patient = await this.patientsRepository.findOneBy({ id: id });
     if (!patient) {
-        throw new Error(`User with id ${id} not found`);
+      throw new Error(`User with id ${id} not found`);
     }
     return this.patientsRepository.remove(patient);
   }
