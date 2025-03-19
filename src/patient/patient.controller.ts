@@ -8,7 +8,8 @@ import {
   Delete,
   UploadedFile,
   UseInterceptors,
-  BadRequestException,  // Import to throw custom error
+  BadRequestException,
+  InternalServerErrorException,  // Import for internal server error
 } from '@nestjs/common';
 import { PatientService } from './patient.service';
 import { CreatePatientDto } from './dto/create-patient.dto';
@@ -58,22 +59,27 @@ export class PatientController {
       }),
     }),
   )
-  uploadFile(@UploadedFile() file: Express.Multer.File) {
-    console.log('Received file:', file); // ตรวจสอบข้อมูลไฟล์ที่ได้รับ
-
-    // ตรวจสอบว่าไฟล์มีการอัปโหลดเข้ามาหรือไม่
+  async uploadFile(@UploadedFile() file: Express.Multer.File) {
     if (!file) {
       throw new BadRequestException('No file uploaded');
     }
-
+  
+    const filePath = `/uploads/${file.filename}`;
+    console.log(`📌 ไฟล์ถูกอัปโหลดแล้ว: ${filePath}`);
+  
     try {
+      // สมมติว่า patientId ของผู้ป่วยคือ 12 (หรือจากตัวแปรที่เหมาะสม)
+      const patientId = 12; // คุณต้องใช้ patientId จริงที่คุณต้องการอัปเดต
+      const updatedPatient = await this.patientService.updatePatientImage(patientId, filePath);
+  
       return {
-        message: 'File uploaded successfully',
-        filePath: `/uploads/${file.filename}`,
+        message: 'File uploaded and patient image updated successfully',
+        updatedPatient,  // ส่งข้อมูลผู้ป่วยที่ได้รับการอัปเดต
       };
     } catch (error) {
-      console.error('Error uploading file:', error);
+      console.error('❌ Error updating patient image:', error);
       throw new Error('Internal Server Error');
     }
   }
+  
 }

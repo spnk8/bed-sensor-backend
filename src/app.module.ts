@@ -14,6 +14,7 @@ import { DataSource } from 'typeorm/data-source/DataSource';
 import { User } from './user/entities/user.entity';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
@@ -21,8 +22,8 @@ import { join } from 'path';
       type: 'mysql',
       host: 'localhost',
       port: 3306,
-      username: '8bits',
-      password: '8bits',
+      username: 'root',
+      password: '',
       database: '8bits',
       autoLoadEntities: true,
       synchronize: false,
@@ -31,6 +32,7 @@ import { join } from 'path';
     UsersModule,
     PatientModule,
     NotiTemplateModule,
+    ConfigModule.forRoot({ isGlobal: true }),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'), // ตั้งค่า path ของไฟล์ที่ต้องการเสิร์ฟ
       serveRoot: '/uploads/', // URL prefix สำหรับเสิร์ฟไฟล์
