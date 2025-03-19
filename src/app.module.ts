@@ -1,32 +1,19 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './auth/auth.module';
-// import { AuthController } from './auth/auth.controller';
-// import { AuthService } from './auth/auth.service';
 import { UsersModule } from './user/users.module';
+import { PatientModule } from './patient/patient.module';
+import { NotiTemplateModule } from './noti-template/noti-template.module';
+import { AuthController } from './auth/auth.controller';
+import { AuthService } from './auth/auth.service';
 import { UsersController } from './user/users.controller';
 import { UsersService } from './user/users.service';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { PatientModule } from './patient/patient.module';
-import { AuthService } from './auth/auth.service';
-import { AuthController } from './auth/auth.controller';
-import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { NotiTemplateModule } from './noti-template/noti-template.module';
 import { DataSource } from 'typeorm/data-source/DataSource';
-import { User } from './user/entities/user.entity';
-// import { NotiTemplateModule } from './noti-template/noti-template.module';
-// import { TypeOrmModule } from '@nestjs/typeorm';
-
-// @Module({
-//   imports: [
-//     AuthModule,
-//     UsersModule,
-//     PatientModule,
-//     // NotiTemplateModule,
-//   ],
-//   controllers: [AuthController, UsersController, AppController],
-//   providers: [AuthService, UsersService, AppService],
-// })
+import { User } from './user/entities/user.entity'; 
+import { ServeStaticModule } from '@nestjs/serve-static'; 
+import { join } from 'path';
 
 @Module({
   imports: [
@@ -34,22 +21,32 @@ import { User } from './user/entities/user.entity';
       type: 'mysql',
       host: 'localhost',
       port: 3306,
-      username: '8bits',
-      password: '8bits',
-      database: 'aaa',
-      autoLoadEntities: true,
-      entities: [User],
-      synchronize: false,
+      username: 'root',
+      password: '',
+      database: '8bits',
+      autoLoadEntities: true, 
+      synchronize: false, 
     }),
-    AuthModule,
-    UsersModule,
-    PatientModule,
-    NotiTemplateModule,
+    AuthModule,  
+    UsersModule, 
+    PatientModule, 
+    NotiTemplateModule, 
+    ServeStaticModule.forRoot({
+      rootPath: join(__dirname, '..', 'uploads'), // ตั้งค่า path ของไฟล์ที่ต้องการเสิร์ฟ
+      serveRoot: '/uploads/', // URL prefix สำหรับเสิร์ฟไฟล์
+    }),
   ],
-  controllers: [AuthController, UsersController, AppController],
-  providers: [AuthService, UsersService, AppService],
+  controllers: [
+    AuthController,  
+    UsersController, 
+    AppController,  
+  ],
+  providers: [
+    AuthService,    
+    UsersService,    
+    AppService,      
+  ],
 })
 export class AppModule {
   constructor(private dataSource: DataSource) {}
-
 }
