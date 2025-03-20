@@ -1,15 +1,13 @@
-import {  
+import {
   Controller,
   Get,
   Post,
-  Body,
   Patch,
-  Param,
   Delete,
+  Param,
+  Body,
   UploadedFile,
   UseInterceptors,
-  BadRequestException,
-  InternalServerErrorException,  // Import for internal server error
 } from '@nestjs/common';
 import { PatientService } from './patient.service';
 import { CreatePatientDto } from './dto/create-patient.dto';
@@ -17,69 +15,82 @@ import { UpdatePatientDto } from './dto/update-patient.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { extname } from 'path';
+import * as fs from 'fs';
 
 @Controller('patient')
 export class PatientController {
   constructor(private readonly patientService: PatientService) {}
 
   @Get()
-  findAll() {
-    return this.patientService.getAllPatient();
+  async findAll() {
+    return await this.patientService.getAllPatient();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.patientService.getPatientByID(+id);
+  async findOne(@Param('id') id: number) {
+    return await this.patientService.getPatientByID(id);
   }
 
   @Post()
-  create(@Body() createPatientDto: CreatePatientDto) {
-    return this.patientService.create(createPatientDto);
+  async create(@Body() createPatientDto: CreatePatientDto) {
+    return await this.patientService.create(createPatientDto);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updatePatientDto: UpdatePatientDto) {
-    return this.patientService.updatePatient(+id, updatePatientDto);
+  async update(
+    @Param('id') id: number,
+    @Body() updatePatientDto: UpdatePatientDto,
+  ) {
+    return await this.patientService.updatePatient(id, updatePatientDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.patientService.deletePatient(+id);
+  async remove(@Param('id') id: number) {
+    return await this.patientService.deletePatient(id);
   }
 
   @Post('upload')
   @UseInterceptors(
     FileInterceptor('image', {
       storage: diskStorage({
-        destination: './uploads',
+        destination: './uploads/temp', // 🔹 เก็บใน temp ก่อน
         filename: (req, file, callback) => {
-          const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-          callback(null, file.fieldname + '-' + uniqueSuffix + extname(file.originalname));
+          const uniqueSuffix =
+            Date.now() + '-' + Math.round(Math.random() * 1e9);
+          callback(null, uniqueSuffix + extname(file.originalname));
         },
       }),
     }),
   )
-  async uploadFile(@UploadedFile() file: Express.Multer.File) {
+  async uploadFile(
+    @UploadedFile() file: Express.Multer.File,
+    @Body('patientId') patientId?: number,
+  ) {
+    console.log('📌 Received patientId:', patientId);
+    console.log('📌 Uploaded file:', file.filename);
+
     if (!file) {
-      throw new BadRequestException('No file uploaded');
+      throw new Error('❌ No file uploaded');
     }
-  
-    const filePath = `/uploads/${file.filename}`;
-    console.log(`📌 ไฟล์ถูกอัปโหลดแล้ว: ${filePath}`);
-  
-    try {
-      // สมมติว่า patientId ของผู้ป่วยคือ 12 (หรือจากตัวแปรที่เหมาะสม)
-      const patientId = 12; // คุณต้องใช้ patientId จริงที่คุณต้องการอัปเดต
-      const updatedPatient = await this.patientService.updatePatientImage(patientId, filePath);
-  
-      return {
-        message: 'File uploaded and patient image updated successfully',
-        updatedPatient,  // ส่งข้อมูลผู้ป่วยที่ได้รับการอัปเดต
-      };
-    } catch (error) {
-      console.error('❌ Error updating patient image:', error);
-      throw new Error('Internal Server Error');
+
+    const tempFilePath = `/uploads/temp/${file.filename}`;
+
+    if (patientId) {
+      // ✅ ถ้ามี patientId ให้ย้ายไฟล์ไปโฟลเดอร์หลัก
+      const finalFilePath = `/uploads/${file.filename}`;
+      fs.renameSync(
+        `./uploads/temp/${file.filename}`,
+        `./uploads/${file.filename}`,
+      );
+
+      const updatedPatient = await this.patientService.updatePatientImage(
+        patientId,
+        finalFilePath,
+      );
+      console.log('✅ Updated patient image:', updatedPatient);
+      return { imageUrl: finalFilePath };
     }
+
+    return { imageUrl: tempFilePath }; // ✅ คืนค่า temp path กลับไป
   }
-  
 }

@@ -34,8 +34,8 @@ import { ConfigModule } from '@nestjs/config';
     NotiTemplateModule,
     ConfigModule.forRoot({ isGlobal: true }),
     ServeStaticModule.forRoot({
-      rootPath: join(__dirname, '..', 'uploads'), // ตั้งค่า path ของไฟล์ที่ต้องการเสิร์ฟ
-      serveRoot: '/uploads/', // URL prefix สำหรับเสิร์ฟไฟล์
+      rootPath: join(__dirname, '..', 'uploads'),
+      serveRoot: '/uploads/',
     }),
   ],
   controllers: [AuthController, UsersController, AppController],

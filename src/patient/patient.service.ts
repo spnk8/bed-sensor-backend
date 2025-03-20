@@ -5,13 +5,15 @@ import { Patient } from './entities/patient.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ConfigService } from '@nestjs/config';
+import * as fs from 'fs';
+import * as path from 'path';
 
 @Injectable()
 export class PatientService {
   constructor(
     @InjectRepository(Patient)
     private patientsRepository: Repository<Patient>,
-    private readonly configService: ConfigService
+    private readonly configService: ConfigService,
   ) {
     this.startMonitoring();
   }
@@ -49,16 +51,17 @@ export class PatientService {
 
   async getPatientByID(id: number): Promise<Patient | null> {
     const patient = await this.patientsRepository.findOneBy({ id: id });
-    
+
     if (!patient) {
       throw new Error(`User with id ${id} not found`);
     }
-  
+
     if (patient.image) {
-      const baseUrl = this.configService.get<string>('BASE_URL') ?? 'http://localhost:3000';
+      const baseUrl =
+        this.configService.get<string>('BASE_URL') ?? 'http://localhost:3000';
       patient.image = `${baseUrl}${patient.image}`;
     }
-  
+
     return patient;
   }
 
@@ -66,33 +69,64 @@ export class PatientService {
     return this.patientsRepository.update(id, updatePatientDto);
   }
 
-  async deletePatient(id: number) {
-    const patient = await this.patientsRepository.findOneBy({ id: id });
+  async deletePatient(id: number): Promise<void> {
+    const patient = await this.patientsRepository.findOneBy({ id });
+
     if (!patient) {
       throw new NotFoundException(`Patient with id ${id} not found`);
     }
-    return this.patientsRepository.remove(patient);
+
+    // ✅ ตรวจสอบว่ามีรูปไหม และลบออกจากเซิร์ฟเวอร์
+    if (patient.image) {
+      const imagePath = path.join(
+        __dirname,
+        '../../uploads',
+        patient.image.replace('/uploads/', ''),
+      );
+      if (fs.existsSync(imagePath)) {
+        fs.unlinkSync(imagePath);
+      }
+    }
+
+    await this.patientsRepository.remove(patient);
   }
 
-// patient.service.ts
-async updatePatientImage(patientId: number, imagePath: string) {
-  const patient = await this.patientsRepository.findOneBy({ id: patientId });
+  async updatePatientImage(patientId: number, imagePath: string) {
+    console.log('📌 กำลังอัปเดตรูปให้กับ Patient ID:', patientId);
+    console.log('📌 เส้นทางรูปภาพใหม่:', imagePath);
 
-  if (!patient) {
-    throw new NotFoundException(`Patient with id ${patientId} not found`);
+    const patient = await this.patientsRepository.findOneBy({ id: patientId });
+
+    if (!patient) {
+      throw new NotFoundException(`❌ Patient with id ${patientId} not found`);
+    }
+
+    console.log('✅ พบผู้ป่วย:', patient);
+
+    await this.patientsRepository.update(patientId, { image: imagePath });
+
+    const updatedPatient = await this.patientsRepository.findOneBy({
+      id: patientId,
+    });
+
+    console.log('✅ อัปเดตรูปภาพสำเร็จ:', updatedPatient);
+
+    return updatedPatient;
   }
 
-  // ตรวจสอบการอัปเดต image
-  console.log('Updating patient image:', imagePath);  // ตรวจสอบว่ามีการส่ง path ของไฟล์หรือไม่
-  
-  await this.patientsRepository.update(patientId, { image: imagePath });
-
-  // ลองดึงข้อมูลที่อัปเดตแล้ว
-  const updatedPatient = await this.patientsRepository.findOneBy({ id: patientId });
-  console.log('Updated patient:', updatedPatient);  // ตรวจสอบข้อมูลที่อัปเดต
-
-  return updatedPatient;
-}
-
-  
+  async deleteTempImages() {
+    const tempDir = path.join(__dirname, '../../uploads/temp');
+    fs.readdir(tempDir, (err, files) => {
+      if (err) {
+        console.error('❌ Error reading temp folder:', err);
+        return;
+      }
+      for (const file of files) {
+        fs.unlink(path.join(tempDir, file), (err) => {
+          if (err) console.error('❌ Error deleting temp file:', err);
+        });
+      }
+      console.log('🗑️ ลบไฟล์ temp สำเร็จ');
+    });
+  }
 }
