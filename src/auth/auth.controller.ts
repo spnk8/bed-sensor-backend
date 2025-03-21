@@ -25,7 +25,6 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   @Post('login')
   signIn(@Body() signInDto: Record<string, any>) {
-    console.log(signInDto, '2');
     return this.authService.signIn(signInDto.email, signInDto.password);
   }
 

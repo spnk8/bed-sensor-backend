@@ -66,9 +66,6 @@ export class PatientController {
     @UploadedFile() file: Express.Multer.File,
     @Body('patientId') patientId?: number,
   ) {
-    console.log('📌 Received patientId:', patientId);
-    console.log('📌 Uploaded file:', file.filename);
-
     if (!file) {
       throw new Error('❌ No file uploaded');
     }
@@ -76,7 +73,6 @@ export class PatientController {
     const tempFilePath = `/uploads/temp/${file.filename}`;
 
     if (patientId) {
-      // ✅ ถ้ามี patientId ให้ย้ายไฟล์ไปโฟลเดอร์หลัก
       const finalFilePath = `/uploads/${file.filename}`;
       fs.renameSync(
         `./uploads/temp/${file.filename}`,
@@ -87,10 +83,9 @@ export class PatientController {
         patientId,
         finalFilePath,
       );
-      console.log('✅ Updated patient image:', updatedPatient);
       return { imageUrl: finalFilePath };
     }
 
-    return { imageUrl: tempFilePath }; // ✅ คืนค่า temp path กลับไป
+    return { imageUrl: tempFilePath };
   }
 }

@@ -92,41 +92,42 @@ export class PatientService {
   }
 
   async updatePatientImage(patientId: number, imagePath: string) {
-    console.log('📌 กำลังอัปเดตรูปให้กับ Patient ID:', patientId);
-    console.log('📌 เส้นทางรูปภาพใหม่:', imagePath);
-
     const patient = await this.patientsRepository.findOneBy({ id: patientId });
 
     if (!patient) {
       throw new NotFoundException(`❌ Patient with id ${patientId} not found`);
     }
 
-    console.log('✅ พบผู้ป่วย:', patient);
+    // 🔹 ลบรูปเก่า (ถ้ามี)
+    if (patient.image) {
+      await this.deleteOldImage(patient.image);
+    }
 
+    // 🔹 อัปเดตรูปใหม่ในฐานข้อมูล
     await this.patientsRepository.update(patientId, { image: imagePath });
 
     const updatedPatient = await this.patientsRepository.findOneBy({
       id: patientId,
     });
 
-    console.log('✅ อัปเดตรูปภาพสำเร็จ:', updatedPatient);
-
     return updatedPatient;
   }
 
-  async deleteTempImages() {
-    const tempDir = path.join(__dirname, '../../uploads/temp');
-    fs.readdir(tempDir, (err, files) => {
-      if (err) {
-        console.error('❌ Error reading temp folder:', err);
-        return;
-      }
-      for (const file of files) {
-        fs.unlink(path.join(tempDir, file), (err) => {
-          if (err) console.error('❌ Error deleting temp file:', err);
+  async deleteOldImage(oldImagePath: string) {
+    if (!oldImagePath) return;
+
+    const imagePath = path.join(
+      __dirname,
+      '../../uploads',
+      path.basename(oldImagePath),
+    );
+
+    fs.access(imagePath, fs.constants.F_OK, (err) => {
+      if (!err) {
+        fs.unlink(imagePath, (err) => {
+          if (err) console.error('❌ Error deleting old image:', err);
         });
       }
-      console.log('🗑️ ลบไฟล์ temp สำเร็จ');
     });
   }
 }

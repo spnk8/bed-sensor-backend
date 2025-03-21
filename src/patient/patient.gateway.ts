@@ -14,7 +14,6 @@ export class PatientGateway implements OnGatewayInit {
   constructor(private readonly patientService: PatientService) {}
 
   afterInit() {
-    console.log('WebSocket Server Started');
     this.startRealTimeUpdates();
   }
 
