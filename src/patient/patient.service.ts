@@ -18,22 +18,29 @@ export class PatientService {
     this.startMonitoring();
   }
 
-  private startMonitoring() {
+  private async startMonitoring() {
     setInterval(async () => {
       const patients = await this.patientsRepository.find();
-
+  
       for (const patient of patients) {
+        if (!patient.id) continue; // ✅ ข้ามถ้าไม่มี ID
+  
         const updatedPatient = {
           ...patient,
           oxygen: this.getRandomValue(patient.oxygen, 80, 100),
           heartRate: this.getRandomValue(patient.heartRate, 60, 120),
           updated_date: new Date(),
         };
-
-        await this.patientsRepository.update(patient.id, updatedPatient);
+  
+        try {
+          await this.patientsRepository.save(updatedPatient);
+        } catch (error) {
+          console.error(`❌ Failed to update patient ID ${patient.id}:`, error);
+        }
       }
     }, 1000);
   }
+  
 
   private getRandomValue(current: number, min: number, max: number): number {
     const change = Math.floor(Math.random() * 5) - 2;
