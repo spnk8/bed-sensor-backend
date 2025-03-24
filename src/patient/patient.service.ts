@@ -18,20 +18,49 @@ export class PatientService {
     this.startMonitoring();
   }
 
+  private evaluateStatus(
+    oxygen: number,
+    heartRate: number,
+    position: number,
+  ): number {
+    const settings = {
+      heartRate: { minValue: 60, maxValue: 100 },
+      oxygen: { minValue: 90 },
+      position: { allowedValues: [2, 3, 4, 5] },
+    };
+
+    const oxygenLow = oxygen < settings.oxygen.minValue;
+    const heartRateAbnormal =
+      heartRate < settings.heartRate.minValue ||
+      heartRate > settings.heartRate.maxValue;
+    const positionInvalid = !settings.position.allowedValues.includes(position);
+
+    return oxygenLow || heartRateAbnormal || positionInvalid ? 1 : 0;
+  }
+
   private async startMonitoring() {
     setInterval(async () => {
       const patients = await this.patientsRepository.find();
-  
+
       for (const patient of patients) {
-        if (!patient.id) continue; // ✅ ข้ามถ้าไม่มี ID
-  
+        if (!patient.id) continue;
+
+        const newOxygen = this.getRandomValue(patient.oxygen, 80, 100);
+        const newHeartRate = this.getRandomValue(patient.heartRate, 60, 120);
+        const newStatus = this.evaluateStatus(
+          newOxygen,
+          newHeartRate,
+          patient.position,
+        );
+
         const updatedPatient = {
           ...patient,
-          oxygen: this.getRandomValue(patient.oxygen, 80, 100),
-          heartRate: this.getRandomValue(patient.heartRate, 60, 120),
+          oxygen: newOxygen,
+          heartRate: newHeartRate,
+          status: newStatus, // ✅ ใส่ status ที่ประเมินแล้ว
           updated_date: new Date(),
         };
-  
+
         try {
           await this.patientsRepository.save(updatedPatient);
         } catch (error) {
@@ -40,7 +69,6 @@ export class PatientService {
       }
     }, 1000);
   }
-  
 
   private getRandomValue(current: number, min: number, max: number): number {
     const change = Math.floor(Math.random() * 5) - 2;
