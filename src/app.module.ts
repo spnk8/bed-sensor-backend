@@ -24,7 +24,7 @@ import { ConfigModule } from '@nestjs/config';
       port: 3306,
       username: 'root',
       password: '',
-      database: '8bits',
+      database: 'wqdqqw',
       autoLoadEntities: true,
       synchronize: false,
     }),
