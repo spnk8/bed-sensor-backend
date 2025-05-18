@@ -50,8 +50,8 @@ export class UsersService {
 
   async createUser(createUserDto: CreateUserDto):Promise<User>{
     const saltOrRounds = 10;
-    const password = createUserDto.password
-    createUserDto.password = await bcrypt.hash(password,saltOrRounds)
+    const password = createUserDto.user_password
+    createUserDto.user_password = await bcrypt.hash(password,saltOrRounds)
     console.log(createUserDto)
     return this.usersRepository.save(createUserDto)
   }
@@ -85,10 +85,10 @@ export class UsersService {
   //   }
   //   return user;
   // }
-  async getUserByEmail(email: string) {
-    const user = this.usersRepository.findOneBy({email:email});
+  async getUserByUsername(username: string) {
+    const user = this.usersRepository.findOneBy({user_name:username});
     if (!user) {
-      throw new Error(`User with id ${email} not found`);
+      throw new Error(`User with id ${username} not found`);
     }
     return user;
   }

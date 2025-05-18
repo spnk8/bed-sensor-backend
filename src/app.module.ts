@@ -3,7 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './user/users.module';
 import { PatientModule } from './patient/patient.module';
-import { NotiTemplateModule } from './noti-template/noti-template.module';
+// import { NotiTemplateModule } from './noti-template/noti-template.module';
 import { AuthController } from './auth/auth.controller';
 import { AuthService } from './auth/auth.service';
 import { UsersController } from './user/users.controller';
@@ -24,14 +24,14 @@ import { ConfigModule } from '@nestjs/config';
       port: 3306,
       username: 'root',
       password: '',
-      database: 'wqdqqw',
+      database: 'asdsaa',
       autoLoadEntities: true,
       synchronize: false,
     }),
     AuthModule,
     UsersModule,
     PatientModule,
-    NotiTemplateModule,
+    // NotiTemplateModule,
     ConfigModule.forRoot({ isGlobal: true }),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'),

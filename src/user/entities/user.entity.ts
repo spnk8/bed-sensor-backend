@@ -6,17 +6,28 @@ export class User {
   @Column()
   role_id: number;
   @Column()
-  department_id: number;
+  user_id: number;
+  @Column()
+  sites_id: string;
+  @Column()
+  user_name: string;
+  @Column()
+  user_password: string;
   @Column()
   name: string;
+    @Column()
+  last_name: string;
+    @Column()
+  build_id: string;
   @Column()
-  email: string;
+  status: string;
+    @Column()
+  roles_code: string;
+      @Column()
+  floor_id: string;
   @Column()
-  password: string;
+  created_at: string;
   @Column()
-  tel: string;
-  @Column()
-  created_date: string;
-  @Column()
-  updated_date: string;
+  updated_at: string;
+  
 }

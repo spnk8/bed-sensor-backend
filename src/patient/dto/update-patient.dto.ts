@@ -3,13 +3,13 @@ import { CreatePatientDto } from './create-patient.dto';
 
 export class UpdatePatientDto extends PartialType(CreatePatientDto) {
   @ApiProperty({ example: 101, description: 'Bed ID assigned to the patient', required: false })
-  bedID?: number;
+  sensors_id?: number;
 
   @ApiProperty({ example: 10, description: 'Room ID where the patient is admitted', required: false })
-  roomID?: number;
+  device_id?: number;
 
   @ApiProperty({ example: 5, description: 'Department ID where the patient is assigned', required: false })
-  departmentID?: number;
+  broker_id?: number;
 
   @ApiProperty({ example: 'John Doe', description: 'Full name of the patient', required: false })
   name?: string;
@@ -45,8 +45,12 @@ export class UpdatePatientDto extends PartialType(CreatePatientDto) {
   heartRate?: number;
 
   @ApiProperty({ example: '2025-03-22T10:00:00Z', description: 'Date created', format: 'date-time', required: false })
-  created_date?: Date;
+  create_date?: Date;
 
   @ApiProperty({ example: '2025-03-22T12:00:00Z', description: 'Date last updated', format: 'date-time', required: false })
-  updated_date?: Date;
+  update_date?: Date;
+    created_at: Date;
+      create_user_id: Number;
+        update_user_id: Number;
+    updated_at: Date;
 }
