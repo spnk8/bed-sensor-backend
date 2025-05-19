@@ -42,13 +42,13 @@ export class UsersService {
       updated_date: '0000-00-00 00:00:00',
     },
   ];
-  constructor (
+  constructor(
     @InjectRepository(User)
-    private  usersRepository: Repository<User>,
+    private usersRepository: Repository<User>,
   ) {}
 
-  createUser(createUserDto: CreateUserDto):Promise<User>{
-    return this.usersRepository.save(createUserDto)
+  createUser(createUserDto: CreateUserDto): Promise<User> {
+    return this.usersRepository.save(createUserDto);
   }
 
   // createUser(createUserDto: CreateUserDto): User {
@@ -67,7 +67,7 @@ export class UsersService {
   //   return this.users;
   // }
   getUserById(id: number): Promise<User | null> {
-    const user = this.usersRepository.findOneBy({id:id});
+    const user = this.usersRepository.findOneBy({ id: id });
     if (!user) {
       throw new Error(`User with id ${id} not found`);
     }
@@ -80,10 +80,10 @@ export class UsersService {
   //   }
   //   return user;
   // }
-  async getUserByEmail(email: string) {
-    const user = this.usersRepository.findOneBy({email:email});
+  async getUserByEmail(username: string) {
+    const user = this.usersRepository.findOneBy({ user_name: username });
     if (!user) {
-      throw new Error(`User with id ${email} not found`);
+      throw new Error(`User with id ${username} not found`);
     }
     return user;
   }
@@ -95,7 +95,7 @@ export class UsersService {
   //   return Promise.resolve(user);
   // }
   updateUser(id: number, updateUserDto: UpdateUserDto) {
-    return this.usersRepository.update(id,updateUserDto);
+    return this.usersRepository.update(id, updateUserDto);
   }
 
   // updateUser(id: number, updateUserDto: UpdateUserDto): User {
@@ -106,14 +106,14 @@ export class UsersService {
   //   Object.assign(user, updateUserDto);
   //   return user;
   // }
-  async deleteUser(id: number){
+  async deleteUser(id: number) {
     const user = await this.usersRepository.findOneBy({ id: id });
     if (!user) {
-        throw new Error(`User with id ${id} not found`);
+      throw new Error(`User with id ${id} not found`);
     }
     return this.usersRepository.remove(user);
   }
-  
+
   // deleteUser(id: number): boolean {
   //   const index = this.users.findIndex((user) => user.id === id);
   //   if (index === -1) {

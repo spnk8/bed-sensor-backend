@@ -11,14 +11,15 @@ export class AuthService {
   ) {}
 
   async signIn(
-    email: string,
+    username: string,
     pass: string,
   ): Promise<{ access_token: string; data: User }> {
-    const user = await this.usersService.getUserByEmail(email);
-    if (user?.password !== pass) {
+    const user = await this.usersService.getUserByEmail(username);
+    if (user?.user_password !== pass) {
       throw new UnauthorizedException();
     }
-    const payload = { sub: user.id, email: user.email };
+    const payload = { sub: user.id, username: user.user_name };
+    console.log('sucessfully to login');
     return {
       access_token: await this.jwtService.signAsync(payload),
       data: user,

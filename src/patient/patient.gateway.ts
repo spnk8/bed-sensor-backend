@@ -21,7 +21,7 @@ export class PatientGateway implements OnGatewayInit {
     setInterval(async () => {
       const patients = (await this.patientService.getAllPatient()).map(
         (patient) => ({
-          id: patient.id,
+          id: patient.patient_id,
           oxygen: patient.oxygen,
           heartRate: patient.heartRate,
           status: patient.status,
