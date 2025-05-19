@@ -4,6 +4,7 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { IsNull, Repository } from 'typeorm';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class UsersService {
@@ -83,6 +84,7 @@ export class UsersService {
   async getUserByEmail(username: string) {
     const user = this.usersRepository.findOneBy({ user_name: username });
     if (!user) {
+      throw new Error(`User with id ${username} not found`);
       throw new Error(`User with id ${username} not found`);
     }
     return user;

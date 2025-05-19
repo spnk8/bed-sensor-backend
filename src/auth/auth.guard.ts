@@ -10,7 +10,7 @@ import { Request } from 'express';
 
 interface JwtPayload {
   sub: number;
-  username: string;
+  user_name: string;
   iat?: number;
   exp?: number;
 }

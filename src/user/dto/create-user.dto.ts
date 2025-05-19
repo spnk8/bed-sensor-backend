@@ -1,11 +1,11 @@
 import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateUserDto {
+
+  user_id: number;
+
   @ApiProperty({ example: 1, description: 'Role ID of the user' })
   role_id: number;
-
-  @ApiProperty({ example: 2, description: 'Department ID of the user' })
-  department_id: number;
 
   @ApiProperty({ example: 'John Doe', description: 'Full name of the user' })
   name: string;
@@ -17,7 +17,7 @@ export class CreateUserDto {
   email: string;
 
   @ApiProperty({ example: 'password123', description: 'User password' })
-  password: string;
+  user_password: string;
 
   @ApiProperty({
     example: '0891234567',
@@ -38,4 +38,20 @@ export class CreateUserDto {
     format: 'date-time',
   })
   updated_date: string;
+
+  sites_id: string;
+
+  user_name: string;
+
+  last_name: string;
+
+  build_id: string;
+
+  status: string;
+ 
+  roles_code: string;
+
+  floor_id: string;
 }
+  
+
