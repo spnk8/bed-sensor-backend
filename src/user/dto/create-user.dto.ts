@@ -1,7 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateUserDto {
-
   user_id: number;
 
   @ApiProperty({ example: 1, description: 'Role ID of the user' })
@@ -39,19 +38,17 @@ export class CreateUserDto {
   })
   updated_date: string;
 
-  sites_id: string;
+  sites_id: number;
 
   user_name: string;
 
   last_name: string;
 
-  build_id: string;
+  build_id: number;
 
   status: string;
- 
+
   roles_code: string;
 
-  floor_id: string;
+  floor_id: number;
 }
-  
-

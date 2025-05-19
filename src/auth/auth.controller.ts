@@ -13,7 +13,7 @@ import { AuthUser } from './AuthUser';
 
 interface JwtPayload {
   sub: number;
-  user_name: string;
+  username: string;
   iat?: number;
   exp?: number;
 }
@@ -25,7 +25,7 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   @Post('login')
   signIn(@Body() signInDto: Record<string, any>) {
-    return this.authService.signIn(signInDto.user_name, signInDto.user_password);
+    return this.authService.signIn(signInDto.username, signInDto.password);
   }
 
   @UseGuards(AuthGuard)

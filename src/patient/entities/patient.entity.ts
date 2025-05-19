@@ -4,22 +4,17 @@ import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 export class Patient {
   @PrimaryGeneratedColumn()
   patient_id: number;
-  patient_id: number;
   @Column()
-  sensors_id: number;
   sensors_id: number;
   @Column()
   device_id: number;
-  device_id: number;
   @Column()
-  broker_id: number;
   broker_id: number;
   @Column()
   name: string;
   @Column()
   birthDate: Date;
   @Column()
-  created_at: Date;
   created_at: Date;
   @Column()
   status: number;

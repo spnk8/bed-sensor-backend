@@ -44,7 +44,6 @@ export class PatientService {
 
       for (const patient of patients) {
         if (!patient.patient_id) continue;
-        if (!patient.patient_id) continue;
 
         const newOxygen = this.getRandomValue(patient.oxygen, 80, 100);
         const newHeartRate = this.getRandomValue(patient.heartRate, 60, 120);
@@ -95,7 +94,6 @@ export class PatientService {
 
     if (!patient) {
       throw new Error(`User with id ${patient_id} not found`);
-      throw new Error(`User with id ${patient_id} not found`);
     }
 
     if (patient.image) {
@@ -113,11 +111,7 @@ export class PatientService {
 
   async deletePatient(patient_id: number): Promise<void> {
     const patient = await this.patientsRepository.findOneBy({ patient_id });
-  async deletePatient(patient_id: number): Promise<void> {
-    const patient = await this.patientsRepository.findOneBy({ patient_id });
-
     if (!patient) {
-      throw new NotFoundException(`Patient with id ${patient_id} not found`);
       throw new NotFoundException(`Patient with id ${patient_id} not found`);
     }
 
@@ -143,7 +137,6 @@ export class PatientService {
 
     if (!patient) {
       throw new NotFoundException(`❌ Patient with id ${patient_id} not found`);
-      throw new NotFoundException(`❌ Patient with id ${patient_id} not found`);
     }
 
     // 🔹 ลบรูปเก่า (ถ้ามี)
@@ -153,10 +146,8 @@ export class PatientService {
 
     // 🔹 อัปเดตรูปใหม่ในฐานข้อมูล
     await this.patientsRepository.update(patient_id, { image: imagePath });
-    await this.patientsRepository.update(patient_id, { image: imagePath });
 
     const updatedPatient = await this.patientsRepository.findOneBy({
-      patient_id: patient_id,
       patient_id: patient_id,
     });
 
