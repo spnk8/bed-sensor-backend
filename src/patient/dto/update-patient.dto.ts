@@ -121,4 +121,23 @@ export class UpdatePatientDto extends PartialType(CreatePatientDto) {
   create_user_id: number;
   update_user_id: number;
   updated_at: Date;
+
+  @ApiProperty({
+    example: 101,
+    description: 'Bed ID assigned to the patient',
+    required: false,
+  })
+  floor_id?: number;
+  @ApiProperty({
+    example: 101,
+    description: 'Bed ID assigned to the patient',
+    required: false,
+  })
+  room_id?: number;
+  @ApiProperty({
+    example: 101,
+    description: 'Bed ID assigned to the patient',
+    required: false,
+  })
+  bed_id?: number;
 }

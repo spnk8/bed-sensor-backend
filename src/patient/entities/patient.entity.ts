@@ -42,4 +42,10 @@ export class Patient {
   update_user_id: number;
   @Column()
   updated_at: Date;
+  @Column()
+  room_id: number;
+  @Column()
+  floor_id: number;
+  @Column()
+  bed_id: number;
 }

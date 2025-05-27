@@ -84,4 +84,13 @@ export class CreatePatientDto {
   update_date: Date;
   created_at: Date;
   updated_at: Date;
+
+  @ApiProperty({ example: 101, description: 'Bed ID assigned to the patient' })
+  floor_id: number;
+
+  @ApiProperty({ example: 101, description: 'Bed ID assigned to the patient' })
+  room_id: number;
+
+  @ApiProperty({ example: 101, description: 'Bed ID assigned to the patient' })
+  bed_id: number;
 }
