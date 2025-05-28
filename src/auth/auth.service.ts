@@ -16,7 +16,6 @@ export class AuthService {
   //   user_password: string,
   // ): Promise<{ access_token: string; data: User }> {
   //   const user = await this.usersService.getUserByUsername(user_name);
-  //   console.log(user);
   //   if (!user || !user.user_password) {
   //     throw new UnauthorizedException('Invalid credentials');
   //   }

@@ -15,6 +15,7 @@ import { DataSource } from 'typeorm/data-source/DataSource';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
 import { ConfigModule } from '@nestjs/config';
+import { RolesModule } from './roles/roles.module';
 
 @Module({
   imports: [
@@ -24,7 +25,7 @@ import { ConfigModule } from '@nestjs/config';
       port: 3306,
       username: 'root',
       password: '',
-      database: '8bits',
+      database: 'asdsaa',
       autoLoadEntities: true,
       synchronize: false,
     }),
@@ -37,6 +38,7 @@ import { ConfigModule } from '@nestjs/config';
       rootPath: join(__dirname, '..', 'uploads'),
       serveRoot: '/uploads/',
     }),
+    RolesModule,
   ],
   controllers: [AuthController, UsersController, AppController],
   providers: [AuthService, UsersService, AppService],
