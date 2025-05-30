@@ -4,6 +4,9 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './user/users.module';
 import { PatientModule } from './patient/patient.module';
 // import { NotiTemplateModule } from './noti-template/noti-template.module';
+import { SiteModule } from './sites/site.module';
+import { BuildingModule } from './buildings/building.module';
+import { FloorsModule } from './floors/floors.module';
 import { AuthController } from './auth/auth.controller';
 import { AuthService } from './auth/auth.service';
 import { UsersController } from './user/users.controller';
@@ -33,6 +36,9 @@ import { RolesModule } from './roles/roles.module';
     UsersModule,
     PatientModule,
     // NotiTemplateModule,
+    SiteModule,
+    BuildingModule,
+    FloorsModule,
     ConfigModule.forRoot({ isGlobal: true }),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'),

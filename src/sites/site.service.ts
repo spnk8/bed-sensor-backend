@@ -12,12 +12,12 @@ export class SiteService {
     private readonly siteRepository: Repository<Site>,
   ) {}
 
-  create(createSiteDto: CreateSiteDto): Promise<Site> {
+  async create(createSiteDto: CreateSiteDto): Promise<Site> {
     const site = this.siteRepository.create(createSiteDto);
     return this.siteRepository.save(site);
   }
 
-  findAll(): Promise<Site[]> {
+  async findAll(): Promise<Site[]> {
     return this.siteRepository.find();
   }
 
@@ -30,13 +30,18 @@ export class SiteService {
   }
 
   async update(id: number, updateSiteDto: UpdateSiteDto): Promise<Site> {
-    const site = await this.findOne(id);
-    const updated = this.siteRepository.merge(site, updateSiteDto);
-    return this.siteRepository.save(updated);
+    await this.siteRepository.update(id, updateSiteDto);
+    const updated = await this.siteRepository.findOne({ where: { id } });
+    if (!updated) {
+      throw new NotFoundException(`Site with id ${id} not found`);
+    }
+    return updated;
   }
 
   async remove(id: number): Promise<void> {
-    const site = await this.findOne(id);
-    await this.siteRepository.remove(site);
+    const result = await this.siteRepository.delete(id);
+    if (result.affected === 0) {
+      throw new NotFoundException(`Site with id ${id} not found`);
+    }
   }
 }
