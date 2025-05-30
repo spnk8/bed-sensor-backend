@@ -10,7 +10,7 @@ export class UpdateSiteDto extends PartialType(CreateSiteDto) {
   sites_name?: string;
 
   @ApiProperty({
-    example: 13.756300,
+    example: 13.7563,
     description: 'ละติจูด (Latitude)',
     type: 'number',
     format: 'float',
@@ -19,7 +19,7 @@ export class UpdateSiteDto extends PartialType(CreateSiteDto) {
   lat?: number;
 
   @ApiProperty({
-    example: 100.501800,
+    example: 100.5018,
     description: 'ลองจิจูด (Longitude)',
     type: 'number',
     format: 'float',

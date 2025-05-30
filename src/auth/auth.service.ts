@@ -38,6 +38,7 @@ export class AuthService {
     username: string,
     password: string,
   ): Promise<{ access_token: string; data: User }> {
+    console.log('Username IN', username);
     const user = await this.usersService.getUserByUsername(username);
     if (user?.user_password !== password) {
       throw new UnauthorizedException();

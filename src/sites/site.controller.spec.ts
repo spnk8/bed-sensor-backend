@@ -9,11 +9,11 @@ describe('SiteController', () => {
   let service: SiteService;
 
   const mockSiteService = {
-    create: jest.fn(dto => ({ id: 1, ...dto })),
+    create: jest.fn((dto) => ({ id: 1, ...dto })),
     findAll: jest.fn(() => []),
-    findOne: jest.fn(id => ({ id })),
+    findOne: jest.fn((id) => ({ id })),
     update: jest.fn((id, dto) => ({ id, ...dto })),
-    remove: jest.fn(id => undefined),
+    remove: jest.fn((id) => undefined),
   };
 
   beforeEach(async () => {

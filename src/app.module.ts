@@ -25,7 +25,7 @@ import { RolesModule } from './roles/roles.module';
       port: 3306,
       username: 'root',
       password: '',
-      database: 'asdsaa',
+      database: '8bits',
       autoLoadEntities: true,
       synchronize: false,
     }),

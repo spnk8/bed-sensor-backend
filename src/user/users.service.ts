@@ -82,10 +82,12 @@ export class UsersService {
   //   return user;
   // }
   async getUserByUsername(username: string) {
-    const user = this.usersRepository.findOneBy({ user_name: username });
+    console.log(username);
+    const user = await this.usersRepository.findOneBy({ user_name: username });
     if (!user) {
       throw new Error(`User with id ${username} not found`);
     }
+    console.log(user.user_name);
     return user;
   }
   // async getUserByEmail(email: string): Promise<User> {
