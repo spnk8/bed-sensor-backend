@@ -3,7 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './user/users.module';
 import { PatientModule } from './patient/patient.module';
-import { NotiTemplateModule } from './noti-template/noti-template.module';
+// import { NotiTemplateModule } from './noti-template/noti-template.module';
 import { AuthController } from './auth/auth.controller';
 import { AuthService } from './auth/auth.service';
 import { UsersController } from './user/users.controller';
@@ -11,10 +11,11 @@ import { UsersService } from './user/users.service';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { DataSource } from 'typeorm/data-source/DataSource';
-import { User } from './user/entities/user.entity';
+//import { User } from './user/entities/user.entity';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
 import { ConfigModule } from '@nestjs/config';
+import { RolesModule } from './roles/roles.module';
 
 @Module({
   imports: [
@@ -24,19 +25,20 @@ import { ConfigModule } from '@nestjs/config';
       port: 3306,
       username: 'root',
       password: '',
-      database: 'wqdqqw',
+      database: '8bits',
       autoLoadEntities: true,
       synchronize: false,
     }),
     AuthModule,
     UsersModule,
     PatientModule,
-    NotiTemplateModule,
+    // NotiTemplateModule,
     ConfigModule.forRoot({ isGlobal: true }),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'),
       serveRoot: '/uploads/',
     }),
+    RolesModule,
   ],
   controllers: [AuthController, UsersController, AppController],
   providers: [AuthService, UsersService, AppService],

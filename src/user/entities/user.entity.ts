@@ -1,22 +1,35 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+
 @Entity()
 export class User {
   @PrimaryGeneratedColumn()
   id: number;
   @Column()
-  role_id: number;
+  user_id: number;
   @Column()
-  department_id: number;
+  profile_id: number;
+  @Column()
+  sites_id: number;
+  @Column()
+  user_name: string;
+  @Column()
+  user_password: string;
   @Column()
   name: string;
   @Column()
-  email: string;
+  last_name: string;
   @Column()
-  password: string;
+  build_id: number;
   @Column()
-  tel: string;
+  created_at: string;
   @Column()
-  created_date: string;
+  status: string;
   @Column()
-  updated_date: string;
+  role_id: number;
+  @Column()
+  floor_id: number;
+  @Column()
+  updated_at: string;
+  @Column()
+  roles_code: string;
 }
