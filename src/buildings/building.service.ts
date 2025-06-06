@@ -35,6 +35,7 @@ export class BuildingService {
 
   async remove(id: number) {
     const result = await this.buildingRepository.delete(id);
-    if (result.affected === 0) throw new NotFoundException(`Building #${id} not found`);
+    if (result.affected === 0)
+      throw new NotFoundException(`Building #${id} not found`);
   }
 }
