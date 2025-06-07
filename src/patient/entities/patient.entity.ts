@@ -3,19 +3,19 @@ import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 @Entity()
 export class Patient {
   @PrimaryGeneratedColumn()
-  id: number;
+  patient_id: number;
   @Column()
-  bedID: number;
+  sensors_id: number;
   @Column()
-  roomID: number;
+  device_id: number;
   @Column()
-  departmentID: number;
+  broker_id: number;
   @Column()
   name: string;
   @Column()
   birthDate: Date;
   @Column()
-  admitDate: Date;
+  created_at: Date;
   @Column()
   status: number;
   @Column()
@@ -33,7 +33,19 @@ export class Patient {
   @Column()
   heartRate: number;
   @Column()
-  created_date: Date;
+  create_date: Date;
   @Column()
-  updated_date: Date;
+  update_date: Date;
+  @Column()
+  create_user_id: number;
+  @Column()
+  update_user_id: number;
+  @Column()
+  updated_at: Date;
+  @Column()
+  room_id: number;
+  @Column()
+  floor_id: number;
+  @Column()
+  bed_id: number;
 }

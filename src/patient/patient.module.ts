@@ -10,6 +10,6 @@ import { Patient } from './entities/patient.entity';
   imports: [TypeOrmModule.forFeature([Patient])],
   controllers: [PatientController],
   providers: [PatientService, PatientGateway],
-  exports: [PatientService,TypeOrmModule],
+  exports: [PatientService, TypeOrmModule],
 })
 export class PatientModule {}
