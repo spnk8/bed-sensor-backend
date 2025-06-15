@@ -8,5 +8,6 @@ import { Building } from './entities/building.entity';
   imports: [TypeOrmModule.forFeature([Building])],
   controllers: [BuildingController],
   providers: [BuildingService],
+  exports: [BuildingService, TypeOrmModule],
 })
 export class BuildingModule {}

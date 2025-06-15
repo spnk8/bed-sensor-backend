@@ -21,6 +21,8 @@ import { ConfigModule } from '@nestjs/config';
 import { RolesModule } from './roles/roles.module';
 import { SensorsModule } from './sensor/sensor.module';
 import { SensorsTypeModule } from './sensor-type/sensor-type.module';
+import { ProvinceModule } from './province/province.module';
+import { ProfileModule } from './profile/profile.module';
 
 @Module({
   imports: [
@@ -30,7 +32,7 @@ import { SensorsTypeModule } from './sensor-type/sensor-type.module';
       port: 3306,
       username: 'root',
       password: '',
-      database: '8bits',
+      database: 'asdsaa',
       autoLoadEntities: true,
       synchronize: false,
     }),
@@ -43,12 +45,14 @@ import { SensorsTypeModule } from './sensor-type/sensor-type.module';
     SiteModule,
     BuildingModule,
     FloorsModule,
+    ProvinceModule,
+    RolesModule,
+    ProfileModule,
     ConfigModule.forRoot({ isGlobal: true }),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'),
       serveRoot: '/uploads/',
     }),
-    RolesModule,
   ],
   controllers: [AuthController, UsersController, AppController],
   providers: [AuthService, UsersService, AppService],

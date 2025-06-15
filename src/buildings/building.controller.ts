@@ -33,6 +33,11 @@ export class BuildingController {
     return this.service.findOne(id);
   }
 
+    @Get(':id')
+  findBySiteId(@Param('id', ParseIntPipe) id: number) {
+    return this.service.findBySiteId(id);
+  }
+
   @Put(':id')
   update(
     @Param('id', ParseIntPipe) id: number,
