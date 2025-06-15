@@ -3,7 +3,10 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './user/users.module';
 import { PatientModule } from './patient/patient.module';
-import { NotiTemplateModule } from './noti-template/noti-template.module';
+// import { NotiTemplateModule } from './noti-template/noti-template.module';
+import { SiteModule } from './sites/site.module';
+import { BuildingModule } from './buildings/building.module';
+import { FloorsModule } from './floors/floors.module';
 import { AuthController } from './auth/auth.controller';
 import { AuthService } from './auth/auth.service';
 import { UsersController } from './user/users.controller';
@@ -11,10 +14,15 @@ import { UsersService } from './user/users.service';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { DataSource } from 'typeorm/data-source/DataSource';
-import { User } from './user/entities/user.entity';
+//import { User } from './user/entities/user.entity';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
 import { ConfigModule } from '@nestjs/config';
+import { RolesModule } from './roles/roles.module';
+import { SensorsModule } from './sensor/sensor.module';
+import { SensorsTypeModule } from './sensor-type/sensor-type.module';
+import { ProvinceModule } from './province/province.module';
+import { ProfileModule } from './profile/profile.module';
 
 @Module({
   imports: [
@@ -31,7 +39,15 @@ import { ConfigModule } from '@nestjs/config';
     AuthModule,
     UsersModule,
     PatientModule,
-    NotiTemplateModule,
+    // NotiTemplateModule,
+    SensorsModule,
+    SensorsTypeModule,
+    SiteModule,
+    BuildingModule,
+    FloorsModule,
+    ProvinceModule,
+    RolesModule,
+    ProfileModule,
     ConfigModule.forRoot({ isGlobal: true }),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'),

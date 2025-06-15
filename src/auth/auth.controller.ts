@@ -10,10 +10,11 @@ import {
 import { AuthGuard } from './auth.guard';
 import { AuthService } from './auth.service';
 import { AuthUser } from './AuthUser';
+import { SignInDto } from './dto/sign-in.dto';
 
 interface JwtPayload {
   sub: number;
-  email: string;
+  username: string;
   iat?: number;
   exp?: number;
 }
@@ -24,8 +25,8 @@ export class AuthController {
 
   @HttpCode(HttpStatus.OK)
   @Post('login')
-  signIn(@Body() signInDto: Record<string, any>) {
-    return this.authService.signIn(signInDto.email, signInDto.password);
+  signIn(@Body() signInDto: SignInDto) {
+    return this.authService.signIn(signInDto.username, signInDto.password);
   }
 
   @UseGuards(AuthGuard)

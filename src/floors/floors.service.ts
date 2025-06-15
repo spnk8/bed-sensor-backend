@@ -1,0 +1,41 @@
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Floor } from './entities/floor.entity';
+import { CreateFloorDto } from './dto/create-floor.dto';
+import { UpdateFloorDto } from './dto/update-floor.dto';
+
+@Injectable()
+export class FloorsService {
+  constructor(
+    @InjectRepository(Floor)
+    private readonly floorRepo: Repository<Floor>,
+  ) {}
+
+  create(createFloorDto: CreateFloorDto) {
+    const floor = this.floorRepo.create(createFloorDto);
+    return this.floorRepo.save(floor);
+  }
+
+  findAll() {
+    return this.floorRepo.find();
+  }
+
+  async findOne(id: number) {
+    const floor = await this.floorRepo.findOne({ where: { floor_id: id } });
+    if (!floor) throw new NotFoundException(`Floor ${id} not found`);
+    return floor;
+  }
+
+  async update(id: number, updateFloorDto: UpdateFloorDto) {
+    await this.floorRepo.update(id, updateFloorDto);
+    const updated = await this.findOne(id);
+    return updated;
+  }
+
+  async remove(id: number) {
+    const result = await this.floorRepo.delete(id);
+    if (result.affected === 0)
+      throw new NotFoundException(`Floor ${id} not found`);
+  }
+}

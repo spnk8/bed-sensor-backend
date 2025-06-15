@@ -10,7 +10,13 @@ import {
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { ApiTags, ApiOperation, ApiResponse, ApiParam, ApiBearerAuth } from '@nestjs/swagger';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiParam,
+  ApiBearerAuth,
+} from '@nestjs/swagger';
 
 @ApiTags('users') // 📌 แสดงว่า API นี้อยู่ในหมวด "users"
 @ApiBearerAuth() // 📌 ใช้ Authentication แบบ Bearer Token
@@ -43,7 +49,10 @@ export class UsersController {
   @Patch(':id')
   @ApiOperation({ summary: 'Update user details' }) // 📌 คำอธิบาย API
   @ApiParam({ name: 'id', required: true, description: 'User ID' }) // 📌 คำอธิบายพารามิเตอร์
-  @ApiResponse({ status: 200, description: 'User details updated successfully.' }) // 📌 คำอธิบาย Response
+  @ApiResponse({
+    status: 200,
+    description: 'User details updated successfully.',
+  }) // 📌 คำอธิบาย Response
   update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
     return this.usersService.updateUser(Number(id), updateUserDto);
   }
