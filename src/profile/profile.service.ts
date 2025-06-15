@@ -10,10 +10,10 @@ import { ConfigService } from '@nestjs/config';
 import * as path from 'path';
 @Injectable()
 export class ProfileService {
-constructor(
+  constructor(
     @InjectRepository(Profile)
     private profilesRepository: Repository<Profile>,
-    private readonly configService: ConfigService
+    private readonly configService: ConfigService,
   ) {}
   create(createProfileDto: CreateProfileDto) {
     return 'This action adds a new Profile';
@@ -43,7 +43,7 @@ constructor(
     return `This action updates a #${id} Profile`;
   }
 
-async deleteProfile(id: number): Promise<void> {
+  async deleteProfile(id: number): Promise<void> {
     const profile = await this.profilesRepository.findOneBy({ id });
 
     if (!profile) {
@@ -64,43 +64,42 @@ async deleteProfile(id: number): Promise<void> {
   }
 
   async updateProfileImage(id: number, imagePath: string) {
-      const profile = await this.profilesRepository.findOneBy({ id: id });
-  
-      if (!profile) {
-        throw new NotFoundException(`❌ Profile with id ${id} not found`);
-      }
-  
-      // 🔹 ลบรูปเก่า (ถ้ามี)
-      if (profile.photo) {
-        await this.deleteOldImage(profile.photo);
-      }
-  
-      // 🔹 อัปเดตรูปใหม่ในฐานข้อมูล
-      await this.profilesRepository.update(id, { photo: imagePath });
-  
-      const updatedProfile = await this.profilesRepository.findOneBy({
-        id: id,
-      });
-  
-      return updatedProfile;
+    const profile = await this.profilesRepository.findOneBy({ id: id });
+
+    if (!profile) {
+      throw new NotFoundException(`❌ Profile with id ${id} not found`);
     }
 
+    // 🔹 ลบรูปเก่า (ถ้ามี)
+    if (profile.photo) {
+      await this.deleteOldImage(profile.photo);
+    }
 
-    async deleteOldImage(oldImagePath: string) {
-        if (!oldImagePath) return;
-    
-        const imagePath = path.join(
-          __dirname,
-          '../../uploads/profile',
-          path.basename(oldImagePath),
-        );
-    
-        fs.access(imagePath, fs.constants.F_OK, (err) => {
-          if (!err) {
-            fs.unlink(imagePath, (err) => {
-              if (err) console.error('❌ Error deleting old image:', err);
-            });
-          }
+    // 🔹 อัปเดตรูปใหม่ในฐานข้อมูล
+    await this.profilesRepository.update(id, { photo: imagePath });
+
+    const updatedProfile = await this.profilesRepository.findOneBy({
+      id: id,
+    });
+
+    return updatedProfile;
+  }
+
+  async deleteOldImage(oldImagePath: string) {
+    if (!oldImagePath) return;
+
+    const imagePath = path.join(
+      __dirname,
+      '../../uploads/profile',
+      path.basename(oldImagePath),
+    );
+
+    fs.access(imagePath, fs.constants.F_OK, (err) => {
+      if (!err) {
+        fs.unlink(imagePath, (err) => {
+          if (err) console.error('❌ Error deleting old image:', err);
         });
       }
+    });
+  }
 }
