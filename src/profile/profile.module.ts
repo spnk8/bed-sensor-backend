@@ -1,9 +1,13 @@
 import { Module } from '@nestjs/common';
-import { PatientService } from './Patient.service';
-import { PatientController } from './Patient.controller';
+import { ProfileService } from './profile.service';
+import { ProfileController } from './profile.controller';
+import { Profile } from './entities/profile.entity';
+import { TypeOrmModule } from '@nestjs/typeorm/dist/typeorm.module';
 
 @Module({
-  controllers: [PatientController],
-  providers: [PatientService],
+  imports: [TypeOrmModule.forFeature([Profile])],
+  controllers: [ProfileController],
+  providers: [ProfileService],
+    exports: [ProfileService,TypeOrmModule],
 })
-export class PatientModule {}
+export class ProfileModule {}

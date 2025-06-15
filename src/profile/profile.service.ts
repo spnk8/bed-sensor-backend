@@ -16,11 +16,11 @@ constructor(
     private readonly configService: ConfigService
   ) {}
   create(createProfileDto: CreateProfileDto) {
-    return 'This action adds a new Patient';
+    return 'This action adds a new Profile';
   }
 
   findAll() {
-    return `This action returns all Patient`;
+    return `This action returns all Profile`;
   }
 
   async getProfileByID(id: number): Promise<Profile | null> {
@@ -40,14 +40,14 @@ constructor(
   }
 
   update(id: number, updateProfileDto: UpdateProfileDto) {
-    return `This action updates a #${id} Patient`;
+    return `This action updates a #${id} Profile`;
   }
 
-async deletePatient(id: number): Promise<void> {
+async deleteProfile(id: number): Promise<void> {
     const profile = await this.profilesRepository.findOneBy({ id });
 
     if (!profile) {
-      throw new NotFoundException(`Patient with id ${id} not found`);
+      throw new NotFoundException(`Profile with id ${id} not found`);
     }
 
     // ✅ ตรวจสอบว่ามีรูปไหม และลบออกจากเซิร์ฟเวอร์
@@ -67,7 +67,7 @@ async deletePatient(id: number): Promise<void> {
       const profile = await this.profilesRepository.findOneBy({ id: id });
   
       if (!profile) {
-        throw new NotFoundException(`❌ Patient with id ${id} not found`);
+        throw new NotFoundException(`❌ Profile with id ${id} not found`);
       }
   
       // 🔹 ลบรูปเก่า (ถ้ามี)
@@ -78,11 +78,11 @@ async deletePatient(id: number): Promise<void> {
       // 🔹 อัปเดตรูปใหม่ในฐานข้อมูล
       await this.profilesRepository.update(id, { photo: imagePath });
   
-      const updatedPatient = await this.profilesRepository.findOneBy({
+      const updatedProfile = await this.profilesRepository.findOneBy({
         id: id,
       });
   
-      return updatedPatient;
+      return updatedProfile;
     }
 
 

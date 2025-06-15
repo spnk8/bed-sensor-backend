@@ -8,13 +8,13 @@ import { diskStorage } from 'multer';
 import { extname } from 'path';
 import * as fs from 'fs';
 
-@Controller('Patient')
-export class PatientController {
+@Controller('Profile')
+export class ProfileController {
   constructor(private readonly ProfileService: ProfileService) {}
 
   @Post()
-  async create(@Body() createPatientDto: CreateProfileDto) {
-    return await this.ProfileService.create(createPatientDto);
+  async create(@Body() createProfileDto: CreateProfileDto) {
+    return await this.ProfileService.create(createProfileDto);
   }
 
   @Get()
@@ -37,7 +37,7 @@ export class PatientController {
 
   @Delete(':id')
   async remove(@Param('id') id: number) {
-    return await this.ProfileService.deletePatient(id);
+    return await this.ProfileService.deleteProfile(id);
   }
 
    @Post('upload')
@@ -59,7 +59,7 @@ export class PatientController {
       schema: {
         type: 'object',
         properties: {
-          PatientId: { type: 'number', example: 1 },
+          id: { type: 'number', example: 1 },
           image: { type: 'string', format: 'binary' },
         },
       },
