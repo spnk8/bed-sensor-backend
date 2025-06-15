@@ -35,6 +35,7 @@ export class FloorsService {
 
   async remove(id: number) {
     const result = await this.floorRepo.delete(id);
-    if (result.affected === 0) throw new NotFoundException(`Floor ${id} not found`);
+    if (result.affected === 0)
+      throw new NotFoundException(`Floor ${id} not found`);
   }
 }

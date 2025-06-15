@@ -19,6 +19,8 @@ import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
 import { ConfigModule } from '@nestjs/config';
 import { RolesModule } from './roles/roles.module';
+import { SensorsModule } from './sensor/sensor.module';
+import { SensorsTypeModule } from './sensor-type/sensor-type.module';
 import { ProvinceModule } from './province/province.module';
 import { ProfileModule } from './profile/profile.module';
 
@@ -38,6 +40,8 @@ import { ProfileModule } from './profile/profile.module';
     UsersModule,
     PatientModule,
     // NotiTemplateModule,
+    SensorsModule,
+    SensorsTypeModule,
     SiteModule,
     BuildingModule,
     FloorsModule,

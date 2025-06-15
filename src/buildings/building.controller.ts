@@ -1,5 +1,12 @@
 import {
-  Controller, Get, Post, Body, Param, Delete, Put, ParseIntPipe,
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Delete,
+  Put,
+  ParseIntPipe,
 } from '@nestjs/common';
 import { BuildingService } from './building.service';
 import { CreateBuildingDto } from './dto/create-building.dto';
@@ -32,7 +39,10 @@ export class BuildingController {
   }
 
   @Put(':id')
-  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateBuildingDto) {
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: UpdateBuildingDto,
+  ) {
     return this.service.update(id, dto);
   }
 

@@ -17,7 +17,10 @@ export class UpdateBuildingDto extends PartialType(CreateBuildingDto) {
   @ApiProperty({ example: 2, description: 'Hospital site ID (foreign key)' })
   sites_id: number;
 
-  @ApiProperty({ example: 10, description: 'Global reference ID (foreign key)' })
+  @ApiProperty({
+    example: 10,
+    description: 'Global reference ID (foreign key)',
+  })
   global_id: number;
 
   @ApiProperty({
