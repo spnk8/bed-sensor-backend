@@ -8,6 +8,6 @@ import { TypeOrmModule } from '@nestjs/typeorm/dist/typeorm.module';
   imports: [TypeOrmModule.forFeature([Profile])],
   controllers: [ProfileController],
   providers: [ProfileService],
-    exports: [ProfileService,TypeOrmModule],
+  exports: [ProfileService, TypeOrmModule],
 })
 export class ProfileModule {}
