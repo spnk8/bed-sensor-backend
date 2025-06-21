@@ -14,7 +14,7 @@ export class SiteService {
 
   async create(createSiteDto: CreateSiteDto): Promise<Site> {
     const site = this.siteRepository.create(createSiteDto);
-    return this.siteRepository.save(site);
+  return this.siteRepository.save(site);
   }
 
   async findAll(): Promise<Site[]> {

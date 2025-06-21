@@ -16,8 +16,8 @@ export class ProvinceController {
   constructor(private readonly provinceService: ProvinceService) {}
 
   @Post()
-  create(@Body() createProvinceDto: CreateProvinceDto) {
-    return this.provinceService.create(createProvinceDto);
+  create(@Body() dto: CreateProvinceDto) {
+    return this.provinceService.create(dto);
   }
 
   @Get()
@@ -31,11 +31,8 @@ export class ProvinceController {
   }
 
   @Patch(':id')
-  update(
-    @Param('id') id: string,
-    @Body() updateProvinceDto: UpdateProvinceDto,
-  ) {
-    return this.provinceService.update(+id, updateProvinceDto);
+  update(@Param('id') id: string, @Body() dto: UpdateProvinceDto) {
+    return this.provinceService.update(+id, dto);
   }
 
   @Delete(':id')
