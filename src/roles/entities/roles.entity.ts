@@ -1,7 +1,7 @@
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
-export class Role {
+export class Roles {
   @PrimaryGeneratedColumn()
   id: number;
   @Column()
@@ -9,7 +9,7 @@ export class Role {
   @Column()
   desc: string;
   @Column()
-  created_at: number;
+  created_at: string;
   @Column()
   updated_at: string;
   @Column()
