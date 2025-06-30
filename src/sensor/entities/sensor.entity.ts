@@ -13,7 +13,7 @@ export class Sensor {
   @Column()
   hash: string;
   @Column()
-  sensorType_id: number;
+  sensorType_Id: number;
   @Column()
   created_at: Date;
   @Column()

@@ -1,49 +1,21 @@
-import { PartialType, ApiProperty } from '@nestjs/swagger';
+import { PartialType } from '@nestjs/swagger';
 import { CreateSensorDto } from './create-sensor.dto';
+import { IsString, IsOptional } from 'class-validator';
 
 export class UpdateSensorDto extends PartialType(CreateSensorDto) {
-  user_id: number;
+  @IsString()
+  mac: string;
 
-  @ApiProperty({ example: 1, description: 'Role ID of the user' })
-  role_id: number;
-
-  @ApiProperty({ example: 'John Doe', description: 'Full name of the user' })
+  @IsString()
   name: string;
 
-  @ApiProperty({ example: 'password123', description: 'Sensor password' })
-  user_password: string;
+  @IsOptional()
+  @IsString()
+  desc: string;
 
-  @ApiProperty({
-    example: '0891234567',
-    description: 'Phone number of the user',
-  })
-  tel: string;
+  @IsOptional()
+  @IsString()
+  hash: string;
 
-  @ApiProperty({
-    example: '2025-03-22T10:00:00Z',
-    description: 'Date when the user was created',
-    format: 'date-time',
-  })
-  created_date: string;
-
-  @ApiProperty({
-    example: '2025-03-22T12:00:00Z',
-    description: 'Date when the user was last updated',
-    format: 'date-time',
-  })
-  updated_date: string;
-
-  sites_id: number;
-
-  user_name: string;
-
-  last_name: string;
-
-  build_id: number;
-
-  status: string;
-
-  roles_code: string;
-
-  floor_id: number;
+  sensorType_Id: number;
 }

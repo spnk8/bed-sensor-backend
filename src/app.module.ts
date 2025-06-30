@@ -24,6 +24,7 @@ import { SensorsModule } from './sensor/sensor.module';
 import { SensorsTypeModule } from './sensor-type/sensor-type.module';
 import { ProvinceModule } from './province/province.module';
 import { ProfileModule } from './profile/profile.module';
+import { SensorStatusModule } from './sensor-status/sensor-status.module';
 
 @Module({
   imports: [
@@ -41,6 +42,7 @@ import { ProfileModule } from './profile/profile.module';
     UsersModule,
     PatientModule,
     // NotiTemplateModule,
+    SensorStatusModule,
     SensorsModule,
     SensorsTypeModule,
     SiteModule,
