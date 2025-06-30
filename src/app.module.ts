@@ -4,6 +4,7 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './user/users.module';
 import { PatientModule } from './patient/patient.module';
 // import { NotiTemplateModule } from './noti-template/noti-template.module';
+import { SitesTypeModule } from './sites-types/sites-type.module';
 import { SiteModule } from './sites/site.module';
 import { BuildingModule } from './buildings/building.module';
 import { FloorsModule } from './floors/floors.module';
@@ -43,6 +44,7 @@ import { ProfileModule } from './profile/profile.module';
     SensorsModule,
     SensorsTypeModule,
     SiteModule,
+    SitesTypeModule,
     BuildingModule,
     FloorsModule,
     ProvinceModule,
