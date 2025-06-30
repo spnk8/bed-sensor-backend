@@ -24,6 +24,7 @@ import { SensorsTypeModule } from './sensor-type/sensor-type.module';
 import { ProvinceModule } from './province/province.module';
 import { ProfileModule } from './profile/profile.module';
 import { SensorStatusModule } from './sensor-status/sensor-status.module';
+import { MqttModule } from './mqtt/mqtt.module';
 
 @Module({
   imports: [
@@ -31,7 +32,7 @@ import { SensorStatusModule } from './sensor-status/sensor-status.module';
       type: 'mysql',
       host: 'localhost',
       port: 3306,
-      username: 'root',
+      username: '',
       password: '',
       database: '8bits',
       autoLoadEntities: true,
@@ -50,6 +51,7 @@ import { SensorStatusModule } from './sensor-status/sensor-status.module';
     ProvinceModule,
     RolesModule,
     ProfileModule,
+    MqttModule,
     ConfigModule.forRoot({ isGlobal: true }),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'),
