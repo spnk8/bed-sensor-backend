@@ -22,7 +22,7 @@ export class FloorsService {
   }
 
   async findOne(id: number) {
-    const floor = await this.floorRepo.findOne({ where: { floor_id: id } });
+    const floor = await this.floorRepo.findOne({ where: { id: id } });
     if (!floor) throw new NotFoundException(`Floor ${id} not found`);
     return floor;
   }

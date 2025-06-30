@@ -39,6 +39,7 @@ export class ProfileController {
 
   @Get(':id')
   async findOne(@Param('id') id: number) {
+    console.log('Finding profile with ID:', id);
     return await this.ProfileService.getProfileByID(id);
   }
 
