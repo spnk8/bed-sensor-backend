@@ -20,7 +20,7 @@ export class MqttService implements OnModuleInit {
     const macList = sensors.map((sensor) => sensor.mac);
     console.log('MACs from DB:', macList);
 
-    this.client = mqtt.connect('mqtt://pi-f2uj5d2w.local:1883', {
+    this.client = mqtt.connect('mqtt://skez.asuscomm.com:1883', {
       clientId: 'nestjs_' + Math.random().toString(16).substr(2, 8),
       username: 'web',
       password: 'BfXqj5Fx',
