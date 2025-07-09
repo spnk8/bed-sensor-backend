@@ -34,7 +34,7 @@ import { MqttModule } from './mqtt/mqtt.module';
       type: 'mysql',
       host: 'localhost',
       port: 3306,
-      username: '',
+      username: 'root',
       password: '',
       database: '8bits',
       autoLoadEntities: true,
