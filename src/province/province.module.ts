@@ -10,4 +10,3 @@ import { Province } from './entities/province.entity';
   providers: [ProvinceService],
 })
 export class ProvinceModule {}
-

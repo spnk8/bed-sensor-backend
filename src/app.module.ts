@@ -25,6 +25,8 @@ import { SensorsTypeModule } from './sensor-type/sensor-type.module';
 import { ProvinceModule } from './province/province.module';
 import { ProfileModule } from './profile/profile.module';
 import { SensorStatusModule } from './sensor-status/sensor-status.module';
+import { SensorProfileModule } from './sensor-profile/sensor-profile.module';
+import { MqttModule } from './mqtt/mqtt.module';
 
 @Module({
   imports: [
@@ -44,6 +46,7 @@ import { SensorStatusModule } from './sensor-status/sensor-status.module';
     // NotiTemplateModule,
     SensorStatusModule,
     SensorsModule,
+    SensorProfileModule,
     SensorsTypeModule,
     SiteModule,
     SitesTypeModule,
@@ -52,6 +55,7 @@ import { SensorStatusModule } from './sensor-status/sensor-status.module';
     ProvinceModule,
     RolesModule,
     ProfileModule,
+    MqttModule,
     ConfigModule.forRoot({ isGlobal: true }),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'),

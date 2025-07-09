@@ -26,16 +26,16 @@ export class ProfileService {
   }
 
   async findOne(id: number) {
-    const pro = await this.profilesRepository.findOne({ where: { id : id } });
+    const pro = await this.profilesRepository.findOne({ where: { id: id } });
     if (!pro) throw new NotFoundException(`Floor ${id} not found`);
-    return pro;  }
+    return pro;
+  }
 
   async update(id: number, updateProvinceDto: UpdateProfileDto) {
     await this.profilesRepository.update(id, updateProvinceDto);
     const updated = await this.findOne(id);
     return updated;
   }
-
 
   async remove(id: number) {
     const result = await this.profilesRepository.delete(id);

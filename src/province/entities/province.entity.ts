@@ -35,4 +35,3 @@ export class Province {
   @Column({ type: 'tinyint', width: 1, nullable: true })
   geo_id: number;
 }
-

@@ -15,8 +15,6 @@ export class Patient {
   @Column()
   birthDate: Date;
   @Column()
-  created_at: Date;
-  @Column()
   status: number;
   @Column()
   telFam: string;
@@ -40,8 +38,6 @@ export class Patient {
   create_user_id: number;
   @Column()
   update_user_id: number;
-  @Column()
-  updated_at: Date;
   @Column()
   room_id: number;
   @Column()

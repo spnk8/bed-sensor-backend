@@ -34,6 +34,7 @@ export class SitesTypeService {
 
   async remove(id: number) {
     const result = await this.repo.delete(id);
-    if (result.affected === 0) throw new NotFoundException(`SitesType #${id} not found`);
+    if (result.affected === 0)
+      throw new NotFoundException(`SitesType #${id} not found`);
   }
 }
