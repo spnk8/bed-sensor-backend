@@ -20,22 +20,22 @@ export class MqttService implements OnModuleInit {
     const macList = sensors.map((sensor) => sensor.mac);
     console.log('MACs from DB:', macList);
 
-    this.client = mqtt.connect('mqtt://192.168.1.176:1883', {
+    this.client = mqtt.connect('mqtt://pi-f2uj5d2w.local:1883', {
       clientId: 'nestjs_' + Math.random().toString(16).substr(2, 8),
       username: 'web',
       password: 'BfXqj5Fx',
       protocol: 'mqtt',
       protocolVersion: 4,
-      clean: true, //
+      clean: true,
       reconnectPeriod: 1000,
-      connectTimeout: 30 * 1000,
+      connectTimeout: 30000,
     });
 
     this.client.on('connect', () => {
       console.log('✅ Connected to MQTT broker');
 
       macList.forEach((mac) => {
-        const topics = [`bed/${mac}`, `posture/${mac}`, `pre_posture/${mac}`];
+        const topics = [`posture/${mac}`];
         topics.forEach((topic) => {
           this.client.subscribe(topic, { qos: 0 }, (err) => {
             if (err) {
