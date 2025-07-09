@@ -1,4 +1,4 @@
-import { IsString, IsOptional } from 'class-validator';
+import { IsString, IsOptional, IsNumber } from 'class-validator';
 
 export class CreateSensorDto {
   @IsString()
@@ -15,5 +15,6 @@ export class CreateSensorDto {
   @IsString()
   hash: string;
 
+  @IsNumber()
   sensorType_Id: number;
 }

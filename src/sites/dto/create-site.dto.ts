@@ -1,5 +1,5 @@
-import { ApiProperty } from '@nestjs/swagger'
-import { IsString, IsNumber, IsOptional } from 'class-validator'
+import { ApiProperty } from '@nestjs/swagger';
+import { IsString, IsNumber, IsOptional } from 'class-validator';
 
 export class CreateSiteDto {
   @ApiProperty({
@@ -7,7 +7,7 @@ export class CreateSiteDto {
     description: 'ชื่อของสถานที่ (Site name)',
   })
   @IsString()
-  sites_name: string
+  sites_name: string;
 
   @ApiProperty({
     example: 13.7563,
@@ -16,7 +16,7 @@ export class CreateSiteDto {
     format: 'float',
   })
   @IsNumber()
-  lat: number
+  lat: number;
 
   @ApiProperty({
     example: 100.5018,
@@ -25,28 +25,28 @@ export class CreateSiteDto {
     format: 'float',
   })
   @IsNumber()
-  lng: number
+  lng: number;
 
   @ApiProperty({
     example: '123/45 ถ.พหลโยธิน เขตบางเขน กรุงเทพฯ',
     description: 'ที่อยู่ของสถานที่',
   })
   @IsString()
-  address: string
+  address: string;
 
   @ApiProperty({
     example: 1,
     description: 'รหัสประเภทสถานที่ (FK - เป็นเลข id)',
   })
   @IsNumber()
-  sites_type_id: number
+  sites_type_id: number;
 
   @ApiProperty({
     example: 10,
     description: 'รหัสจังหวัด (FK - เป็นเลข id)',
   })
   @IsNumber()
-  prov_id: number
+  prov_id: number;
 
   @ApiProperty({
     example: 'GLOBAL-SITE-001',
@@ -55,5 +55,5 @@ export class CreateSiteDto {
   })
   @IsOptional()
   @IsString()
-  site_global?: string
+  site_global?: string;
 }

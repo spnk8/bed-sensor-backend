@@ -27,5 +27,4 @@ export class Floor {
 
   @UpdateDateColumn()
   updated_at: Date;
-
 }

@@ -1,6 +1,6 @@
 import { PartialType } from '@nestjs/swagger';
 import { CreateSensorDto } from './create-sensor.dto';
-import { IsString, IsOptional } from 'class-validator';
+import { IsString, IsOptional, IsNumber } from 'class-validator';
 
 export class UpdateSensorDto extends PartialType(CreateSensorDto) {
   @IsString()
@@ -17,5 +17,6 @@ export class UpdateSensorDto extends PartialType(CreateSensorDto) {
   @IsString()
   hash: string;
 
+  @IsNumber()
   sensorType_Id: number;
 }

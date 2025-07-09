@@ -1,4 +1,13 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, ParseIntPipe } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  ParseIntPipe,
+} from '@nestjs/common';
 import { SitesTypeService } from './sites-type.service';
 import { CreateSitesTypeDto } from './dto/create-sites-type.dto';
 import { UpdateSitesTypeDto } from './dto/update-sites-type.dto';
@@ -25,7 +34,10 @@ export class SitesTypeController {
   }
 
   @Patch(':id')
-  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateSitesTypeDto) {
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: UpdateSitesTypeDto,
+  ) {
     return this.service.update(id, dto);
   }
 
