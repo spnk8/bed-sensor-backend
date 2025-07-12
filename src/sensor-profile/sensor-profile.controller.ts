@@ -16,23 +16,28 @@ import { UpdateSensorProfileDto } from './dto/update-sensor-profile.dto';
 @ApiBearerAuth() // 📌 ใช้ Authentication แบบ Bearer Token
 @Controller('sensor-profile')
 export class SensorProfileController {
-  constructor(private readonly sensorsService: SensorProfileService) {}
+  constructor(private readonly sensorProfileService: SensorProfileService) {}
 
   @Get()
   findAll() {
-    return this.sensorsService.findAll();
+    return this.sensorProfileService.findAll();
   }
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.sensorsService.findOneByID(+id);
+    return this.sensorProfileService.findOneByID(+id);
+  }
+
+  @Get('bySensor/:sensorId')
+  getBySensorId(@Param('sensorId') sensorId: number) {
+    return this.sensorProfileService.findBySensorId(sensorId);
   }
 
   @Post()
   async create(
     @Body() createSensorProfileDto: CreateSensorProfileDto,
   ): Promise<SensorProfile> {
-    return await this.sensorsService.create(createSensorProfileDto);
+    return await this.sensorProfileService.create(createSensorProfileDto);
   }
 
   @Patch(':id')
@@ -40,11 +45,11 @@ export class SensorProfileController {
     @Param('id') id: string,
     @Body() updateDto: UpdateSensorProfileDto,
   ): Promise<SensorProfile> {
-    return await this.sensorsService.update(+id, updateDto);
+    return await this.sensorProfileService.update(+id, updateDto);
   }
 
   @Delete(':id')
   async remove(@Param('id') id: string): Promise<void> {
-    return await this.sensorsService.remove(+id);
+    return await this.sensorProfileService.remove(+id);
   }
 }

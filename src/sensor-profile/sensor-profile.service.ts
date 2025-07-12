@@ -20,6 +20,13 @@ export class SensorProfileService {
     return this.sensorProfileRepository.findOneBy({ id });
   }
 
+  async findBySensorId(sensorId: number): Promise<SensorProfile | null> {
+    return this.sensorProfileRepository.findOne({
+      where: { sensor: { id: sensorId } },
+      relations: ['sensor'],
+    });
+  }
+
   async create(createDto: CreateSensorProfileDto): Promise<SensorProfile> {
     const newSensor = this.sensorProfileRepository.create({
       ...createDto,
