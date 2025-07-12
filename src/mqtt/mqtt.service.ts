@@ -48,9 +48,7 @@ export class MqttService implements OnModuleInit {
       });
     });
 
-    this.client.on('message', (topic, message) => {
-      console.log(`Message received [${topic}]: ${message.toString()}`);
-    });
+
 
     this.client.on('error', (err) => {
       console.error('❌ MQTT error:', err);

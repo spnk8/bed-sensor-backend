@@ -32,8 +32,8 @@ export class Patient {
   heartRate: number;
   @Column()
   create_date: Date;
-  @Column()
-  update_date: Date;
+  @Column({ name: 'update_date' })
+  updated_date: Date;
   @Column()
   create_user_id: number;
   @Column()
