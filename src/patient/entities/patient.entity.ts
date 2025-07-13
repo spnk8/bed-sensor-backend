@@ -21,8 +21,6 @@ export class Patient {
   @Column()
   image: string;
   @Column()
-  position: number;
-  @Column()
   sex: string;
   @Column()
   remark: string;

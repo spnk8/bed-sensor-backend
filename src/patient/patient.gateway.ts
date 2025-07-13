@@ -5,13 +5,17 @@ import {
 } from '@nestjs/websockets';
 import { Server } from 'socket.io';
 import { PatientService } from './patient.service';
+import { MqttService } from '../mqtt/mqtt.service'; 
 
 @WebSocketGateway({ cors: true })
 export class PatientGateway implements OnGatewayInit {
   @WebSocketServer()
   server: Server;
 
-  constructor(private readonly patientService: PatientService) {}
+  constructor(
+    private readonly patientService: PatientService,
+    private readonly mqttService: MqttService, 
+  ) {}
 
   afterInit() {
     this.startRealTimeUpdates();
@@ -19,17 +23,17 @@ export class PatientGateway implements OnGatewayInit {
 
   private startRealTimeUpdates() {
     setInterval(async () => {
-      const patients = (await this.patientService.getAllPatient()).map(
-        (patient) => ({
-          id: patient.patient_id,
-          oxygen: patient.oxygen,
-          heartRate: patient.heartRate,
-          status: patient.status,
-          position: patient.position,
-        }),
-      );
+      const patients = await this.patientService.getAllPatient();
 
-      this.server.emit('patientVitalsUpdate', patients);
+      const data = patients.map((patient) => ({
+        id: patient.patient_id,
+        oxygen: patient.oxygen,
+        heartRate: patient.heartRate,
+        status: patient.status,
+        position: this.mqttService.patientPositionMap.get(patient.patient_id) ?? null,
+      }));
+
+      this.server.emit('patientVitalsUpdate', data);
     }, 1000);
   }
 }
