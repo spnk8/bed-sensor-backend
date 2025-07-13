@@ -38,7 +38,7 @@ export class SensorsService {
     });
     newSensor.sensor_profile = profile;
     await this.profileRepository.save(profile);
-    console.log('Sensor and profile created:', newSensor, profile);
+    console.log('Sensor and profile created:', newSensor);
     return newSensor;
   }
 
@@ -55,6 +55,7 @@ export class SensorsService {
 
   async remove(id: number): Promise<void> {
     const sensor = await this.sensorRepository.findOneBy({ id });
+    await this.profileRepository.delete({ sensor: { id } });
     if (!sensor) throw new NotFoundException('Sensor not found');
     await this.sensorRepository.remove(sensor);
   }

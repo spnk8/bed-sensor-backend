@@ -79,7 +79,7 @@ export class MqttService implements OnModuleInit {
         if (patientId) {
           this.patientPositionMap.set(patientId, position);
         } else {
-          console.warn(`⚠️ No patient mapped for MAC: ${mac}`);
+          // console.warn(`⚠️ No patient mapped for MAC: ${mac}`);
         }
       } catch (err) {
         console.error('❌ Error while processing MQTT message:', err);

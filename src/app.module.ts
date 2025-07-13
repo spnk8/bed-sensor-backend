@@ -32,10 +32,10 @@ import { MqttModule } from './mqtt/mqtt.module';
   imports: [
     TypeOrmModule.forRoot({
       type: 'mysql',
-      host: 'skez.asuscomm.com',
+      host: 'localhost',
       port: 3306,
       username: 'root',
-      password: '1234',
+      password: '',
       database: '8bits',
       autoLoadEntities: true,
       synchronize: false,

@@ -48,7 +48,7 @@ export class SensorProfileController {
     return await this.sensorProfileService.update(+id, updateDto);
   }
 
-  @Delete(':id')
+  @Delete('bySensor/:id')
   async remove(@Param('id') id: string): Promise<void> {
     return await this.sensorProfileService.remove(+id);
   }
