@@ -41,10 +41,10 @@ export class SensorProfileService {
     id: number,
     updateDto: UpdateSensorProfileDto,
   ): Promise<SensorProfile> {
-    const sensor = await this.sensorProfileRepository.findOneBy({ id });
-    if (!sensor) throw new NotFoundException('Sensor not found');
+    const profile = await this.sensorProfileRepository.findOneBy({ id });
+    if (!profile) throw new NotFoundException('Sensor not found');
 
-    const updated = this.sensorProfileRepository.merge(sensor, {
+    const updated = this.sensorProfileRepository.merge(profile, {
       ...updateDto,
       updated_at: new Date(),
     });

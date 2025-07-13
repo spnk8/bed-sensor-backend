@@ -48,8 +48,6 @@ export class MqttService implements OnModuleInit {
       });
     });
 
-
-
     this.client.on('error', (err) => {
       console.error('❌ MQTT error:', err);
     });

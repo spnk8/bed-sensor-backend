@@ -1,6 +1,7 @@
 import { PartialType } from '@nestjs/swagger';
 import { CreateSensorProfileDto } from './create-sensor-profile.dto';
 import { IsNumber, IsObject } from 'class-validator';
+import { SensorConfig } from '../interface/sensor-profile.interface';
 
 export class UpdateSensorProfileDto extends PartialType(
   CreateSensorProfileDto,
@@ -9,5 +10,5 @@ export class UpdateSensorProfileDto extends PartialType(
   sensorType_Id: number;
 
   @IsObject()
-  config: Record<string, any>;
+  config: SensorConfig;
 }

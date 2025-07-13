@@ -33,7 +33,7 @@ export class Patient {
   @Column()
   create_date: Date;
   @Column({ name: 'update_date' })
-  updated_date: Date;
+  update_date: Date;
   @Column()
   create_user_id: number;
   @Column()
