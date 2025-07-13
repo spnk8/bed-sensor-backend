@@ -5,7 +5,7 @@ import {
 } from '@nestjs/websockets';
 import { Server } from 'socket.io';
 import { PatientService } from './patient.service';
-import { MqttService } from '../mqtt/mqtt.service'; 
+import { MqttService } from '../mqtt/mqtt.service';
 
 @WebSocketGateway({ cors: true })
 export class PatientGateway implements OnGatewayInit {
@@ -14,7 +14,7 @@ export class PatientGateway implements OnGatewayInit {
 
   constructor(
     private readonly patientService: PatientService,
-    private readonly mqttService: MqttService, 
+    private readonly mqttService: MqttService,
   ) {}
 
   afterInit() {
@@ -30,7 +30,8 @@ export class PatientGateway implements OnGatewayInit {
         oxygen: patient.oxygen,
         heartRate: patient.heartRate,
         status: patient.status,
-        position: this.mqttService.patientPositionMap.get(patient.patient_id) ?? null,
+        position:
+          this.mqttService.patientPositionMap.get(patient.patient_id) ?? null,
       }));
 
       this.server.emit('patientVitalsUpdate', data);

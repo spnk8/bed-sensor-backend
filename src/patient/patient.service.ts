@@ -18,10 +18,7 @@ export class PatientService {
     this.startMonitoring();
   }
 
-  private evaluateStatus(
-    oxygen: number,
-    heartRate: number,
-  ): number {
+  private evaluateStatus(oxygen: number, heartRate: number): number {
     const settings = {
       heartRate: { minValue: 60, maxValue: 100 },
       oxygen: { minValue: 90 },
@@ -32,7 +29,7 @@ export class PatientService {
       heartRate < settings.heartRate.minValue ||
       heartRate > settings.heartRate.maxValue;
 
-    return oxygenLow || heartRateAbnormal  ? 1 : 0;
+    return oxygenLow || heartRateAbnormal ? 1 : 0;
   }
 
   private async startMonitoring() {
@@ -44,10 +41,7 @@ export class PatientService {
 
         const newOxygen = this.getRandomValue(patient.oxygen, 80, 100);
         const newHeartRate = this.getRandomValue(patient.heartRate, 60, 120);
-        const newStatus = this.evaluateStatus(
-          newOxygen,
-          newHeartRate,
-        );
+        const newStatus = this.evaluateStatus(newOxygen, newHeartRate);
 
         const updatedPatient = {
           ...patient,

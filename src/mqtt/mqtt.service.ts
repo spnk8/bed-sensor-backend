@@ -69,7 +69,9 @@ export class MqttService implements OnModuleInit {
         const position = parseInt(raw, 10);
 
         if (isNaN(position)) {
-          console.warn(`⚠️ Invalid position value "${raw}" from topic "${topic}"`);
+          console.warn(
+            `⚠️ Invalid position value "${raw}" from topic "${topic}"`,
+          );
           return;
         }
 
