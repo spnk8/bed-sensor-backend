@@ -62,7 +62,7 @@ export class MqttService implements OnModuleInit {
       });
     });
 
-    this.client.on('message', async (topic, payload) => {
+    this.client.on('message', (topic, payload) => {
       try {
         const mac = topic.split('/')[1];
         const raw = payload.toString().trim();
@@ -79,7 +79,7 @@ export class MqttService implements OnModuleInit {
         if (patientId) {
           this.patientPositionMap.set(patientId, position);
         } else {
-          // console.warn(`⚠️ No patient mapped for MAC: ${mac}`);
+          //console.warn(`⚠️ No patient mapped for MAC: ${mac}`);
         }
       } catch (err) {
         console.error('❌ Error while processing MQTT message:', err);
