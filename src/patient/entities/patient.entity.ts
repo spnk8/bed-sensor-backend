@@ -7,10 +7,6 @@ export class Patient {
   @Column()
   sensors_id: number;
   @Column()
-  device_id: number;
-  @Column()
-  broker_id: number;
-  @Column()
   name: string;
   @Column()
   birthDate: Date;
@@ -42,4 +38,6 @@ export class Patient {
   floor_id: number;
   @Column()
   bed_id: number;
+  @Column()
+  admitDate: Date;
 }

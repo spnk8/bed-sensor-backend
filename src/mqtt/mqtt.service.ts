@@ -48,7 +48,7 @@ export class MqttService implements OnModuleInit {
     });
 
     this.client.on('connect', () => {
-      console.log('✅ Connected to MQTT broker');
+      console.log('Connected to MQTT broker');
 
       macList.forEach((mac) => {
         const topic = `posture/${mac}`;
