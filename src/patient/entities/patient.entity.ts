@@ -17,8 +17,6 @@ export class Patient {
   @Column()
   image: string;
   @Column()
-  position: number;
-  @Column()
   sex: string;
   @Column()
   remark: string;
@@ -28,7 +26,7 @@ export class Patient {
   heartRate: number;
   @Column()
   created_date: Date;
-  @Column()
+  @Column({ name: 'updated_date' })
   updated_date: Date;
   @Column()
   create_user_id: number;

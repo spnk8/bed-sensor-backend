@@ -8,6 +8,14 @@ import {
   OneToOne,
 } from 'typeorm';
 import { Sensor } from 'src/sensor/entities/sensor.entity';
+import { Type } from 'class-transformer';
+import {
+  IsString,
+  IsBoolean,
+  IsNumber,
+  IsArray,
+  ValidateNested,
+} from 'class-validator';
 
 @Entity()
 export class SensorProfile {
@@ -29,4 +37,34 @@ export class SensorProfile {
 
   @UpdateDateColumn()
   updated_at: Date;
+}
+
+export class PoseSettingDto {
+  @IsString()
+  name: string;
+
+  @IsString()
+  name_img: string;
+
+  @IsBoolean()
+  active: boolean;
+
+  @IsNumber()
+  delay: number;
+
+  @IsNumber()
+  repeat: number;
+
+  @IsNumber()
+  sensitivity: number;
+}
+
+export class PoseSensorConfigDto {
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => PoseSettingDto)
+  poses: PoseSettingDto[];
+
+  @IsNumber()
+  globalSensitivity: number;
 }

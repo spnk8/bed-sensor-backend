@@ -20,6 +20,13 @@ export class SensorProfileService {
     return this.sensorProfileRepository.findOneBy({ id });
   }
 
+  async findBySensorId(sensorId: number): Promise<SensorProfile | null> {
+    return this.sensorProfileRepository.findOne({
+      where: { sensor: { id: sensorId } },
+      relations: ['sensor'],
+    });
+  }
+
   async create(createDto: CreateSensorProfileDto): Promise<SensorProfile> {
     const newSensor = this.sensorProfileRepository.create({
       ...createDto,
@@ -34,10 +41,10 @@ export class SensorProfileService {
     id: number,
     updateDto: UpdateSensorProfileDto,
   ): Promise<SensorProfile> {
-    const sensor = await this.sensorProfileRepository.findOneBy({ id });
-    if (!sensor) throw new NotFoundException('Sensor not found');
+    const profile = await this.sensorProfileRepository.findOneBy({ id });
+    if (!profile) throw new NotFoundException('Sensor not found');
 
-    const updated = this.sensorProfileRepository.merge(sensor, {
+    const updated = this.sensorProfileRepository.merge(profile, {
       ...updateDto,
       updated_at: new Date(),
     });

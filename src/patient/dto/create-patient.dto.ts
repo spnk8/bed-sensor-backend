@@ -71,7 +71,6 @@ export class CreatePatientDto {
   })
   updated_date: Date;
 
-
   @ApiProperty({ example: 101, description: 'Bed ID assigned to the patient' })
   floor_id: number;
 
