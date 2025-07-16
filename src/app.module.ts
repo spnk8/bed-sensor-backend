@@ -23,6 +23,7 @@ import { SensorsModule } from './sensor/sensor.module';
 import { SensorsTypeModule } from './sensor-type/sensor-type.module';
 import { ProvinceModule } from './province/province.module';
 import { ProfileModule } from './profile/profile.module';
+import { HistoryNotificationModule } from './history_notification/history_notification.module';
 
 @Module({
   imports: [
@@ -32,7 +33,7 @@ import { ProfileModule } from './profile/profile.module';
       port: 3306,
       username: 'root',
       password: '',
-      database: '8bits',
+      database: 'q',
       autoLoadEntities: true,
       synchronize: false,
     }),
@@ -48,11 +49,13 @@ import { ProfileModule } from './profile/profile.module';
     ProvinceModule,
     RolesModule,
     ProfileModule,
+    HistoryNotificationModule,
     ConfigModule.forRoot({ isGlobal: true }),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'),
       serveRoot: '/uploads/',
     }),
+    HistoryNotificationModule,
   ],
   controllers: [AuthController, UsersController, AppController],
   providers: [AuthService, UsersService, AppService],
