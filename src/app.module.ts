@@ -27,6 +27,7 @@ import { ProfileModule } from './profile/profile.module';
 import { SensorStatusModule } from './sensor-status/sensor-status.module';
 import { SensorProfileModule } from './sensor-profile/sensor-profile.module';
 import { SensorTemplatesModule } from './sensor-template/sensor-template.module';
+import { LlmModule } from './llm/llm.module';
 import { MqttModule } from './mqtt/mqtt.module';
 
 @Module({
@@ -45,6 +46,7 @@ import { MqttModule } from './mqtt/mqtt.module';
     UsersModule,
     PatientModule,
     // NotiTemplateModule,
+    LlmModule,
     SensorStatusModule,
     SensorsModule,
     SensorTemplatesModule,
