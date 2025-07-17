@@ -31,7 +31,6 @@ import { LlmModule } from './llm/llm.module';
 import { MqttModule } from './mqtt/mqtt.module';
 import { HistoryNotificationModule } from './history_notification/history_notification.module';
 
-
 @Module({
   imports: [
     TypeOrmModule.forRoot({

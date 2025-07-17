@@ -7,12 +7,14 @@ import { InjectRepository } from '@nestjs/typeorm';
 
 @Injectable()
 export class HistoryNotificationService {
-    constructor(
-      @InjectRepository(HistoryNotification)
-      private historyNotificationRepository: Repository<HistoryNotification>,
-    ) {}
+  constructor(
+    @InjectRepository(HistoryNotification)
+    private historyNotificationRepository: Repository<HistoryNotification>,
+  ) {}
   create(createHistoryNotificationDto: CreateHistoryNotificationDto) {
-    return this.historyNotificationRepository.save(createHistoryNotificationDto);
+    return this.historyNotificationRepository.save(
+      createHistoryNotificationDto,
+    );
   }
 
   findAll() {

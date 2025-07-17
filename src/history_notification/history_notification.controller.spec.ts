@@ -11,7 +11,9 @@ describe('HistoryNotificationController', () => {
       providers: [HistoryNotificationService],
     }).compile();
 
-    controller = module.get<HistoryNotificationController>(HistoryNotificationController);
+    controller = module.get<HistoryNotificationController>(
+      HistoryNotificationController,
+    );
   });
 
   it('should be defined', () => {
