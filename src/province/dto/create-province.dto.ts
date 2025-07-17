@@ -1,10 +1,26 @@
+import { IsOptional, IsString, IsNumber } from 'class-validator';
+
 export class CreateProvinceDto {
-  prov_code: number;
-  prov_name: string;
-  prov_name_th: string;
-  hash: string;
-  remark: string;
-  geo_id: number;
-  created_at: Date;
-  updated_at: Date;
+  @IsString()
+  prov_code: string;
+
+  @IsOptional()
+  @IsString()
+  prov_name?: string;
+
+  @IsOptional()
+  @IsString()
+  prov_name_th?: string;
+
+  @IsOptional()
+  @IsString()
+  hash?: string;
+
+  @IsOptional()
+  @IsString()
+  remark?: string;
+
+  @IsOptional()
+  @IsNumber()
+  geo_id?: number;
 }

@@ -7,23 +7,15 @@ export class Patient {
   @Column()
   sensors_id: number;
   @Column()
-  device_id: number;
-  @Column()
-  broker_id: number;
-  @Column()
   name: string;
   @Column()
   birthDate: Date;
-  @Column()
-  created_at: Date;
   @Column()
   status: number;
   @Column()
   telFam: string;
   @Column()
   image: string;
-  @Column()
-  position: number;
   @Column()
   sex: string;
   @Column()
@@ -33,19 +25,19 @@ export class Patient {
   @Column()
   heartRate: number;
   @Column()
-  create_date: Date;
-  @Column()
-  update_date: Date;
+  created_date: Date;
+  @Column({ name: 'updated_date' })
+  updated_date: Date;
   @Column()
   create_user_id: number;
   @Column()
   update_user_id: number;
-  @Column()
-  updated_at: Date;
   @Column()
   room_id: number;
   @Column()
   floor_id: number;
   @Column()
   bed_id: number;
+  @Column()
+  admitDate: Date;
 }

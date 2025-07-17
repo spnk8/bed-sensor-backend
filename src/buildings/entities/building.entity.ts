@@ -7,7 +7,7 @@ import {
   ManyToOne,
 } from 'typeorm';
 
-@Entity('buildings')
+@Entity('building')
 export class Building {
   @PrimaryGeneratedColumn()
   id: number;

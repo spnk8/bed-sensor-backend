@@ -5,7 +5,7 @@ export class UpdateRoleDto extends PartialType(CreateRoleDto) {
   id: number;
   roles_name: string;
   desc: string;
-  created_at: number;
+  created_at: string;
   updated_at: string;
   roles_code: string;
 }

@@ -13,8 +13,8 @@ import { CreateBuildingDto } from './dto/create-building.dto';
 import { UpdateBuildingDto } from './dto/update-building.dto';
 import { ApiTags } from '@nestjs/swagger';
 
-@ApiTags('buildings')
-@Controller('buildings')
+@ApiTags('building')
+@Controller('building')
 export class BuildingController {
   constructor(private readonly service: BuildingService) {}
 
@@ -28,14 +28,14 @@ export class BuildingController {
     return this.service.findAll();
   }
 
-  @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number) {
-    return this.service.findOne(id);
+  @Get('site/:siteId')
+  findBySiteId(@Param('siteId', ParseIntPipe) siteId: number) {
+    return this.service.findBySiteId(siteId);
   }
 
   @Get(':id')
-  findBySiteId(@Param('id', ParseIntPipe) id: number) {
-    return this.service.findBySiteId(id);
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.service.findOne(id);
   }
 
   @Put(':id')

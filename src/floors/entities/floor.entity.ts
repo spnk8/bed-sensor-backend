@@ -8,10 +8,10 @@ import {
 } from 'typeorm';
 import { Building } from '../../buildings/entities/building.entity';
 
-@Entity('floors')
+@Entity('floor')
 export class Floor {
   @PrimaryGeneratedColumn()
-  floor_id: number;
+  id: number;
 
   @Column({ length: 60 })
   floor_name: string;
@@ -27,7 +27,4 @@ export class Floor {
 
   @UpdateDateColumn()
   updated_at: Date;
-
-  @Column()
-  build_id: number;
 }

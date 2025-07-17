@@ -15,17 +15,37 @@ export class ProfileService {
     private profilesRepository: Repository<Profile>,
     private readonly configService: ConfigService,
   ) {}
+
   create(createProfileDto: CreateProfileDto) {
-    return 'This action adds a new Profile';
+    const profile = this.profilesRepository.create(createProfileDto);
+    return this.profilesRepository.save(profile);
   }
 
   findAll() {
-    return `This action returns all Profile`;
+    return this.profilesRepository.find();
   }
 
-  async getProfileByID(id: number): Promise<Profile | null> {
-    const profile = await this.profilesRepository.findOneBy({ id: id });
+  async findOne(id: number) {
+    const pro = await this.profilesRepository.findOne({ where: { id: id } });
+    if (!pro) throw new NotFoundException(`Floor ${id} not found`);
+    return pro;
+  }
 
+  async update(id: number, updateProvinceDto: UpdateProfileDto) {
+    await this.profilesRepository.update(id, updateProvinceDto);
+    const updated = await this.findOne(id);
+    return updated;
+  }
+
+  async remove(id: number) {
+    const result = await this.profilesRepository.delete(id);
+    if (result.affected === 0)
+      throw new NotFoundException(`Floor ${id} not found`);
+  }
+
+  async getProfileByID(id: number): Promise<Profile> {
+    const profile = await this.profilesRepository.findOneBy({ id: id });
+    console.log('Profile:', profile);
     if (!profile) {
       throw new Error(`User with id ${id} not found`);
     }
@@ -37,10 +57,6 @@ export class ProfileService {
     }
 
     return profile;
-  }
-
-  update(id: number, updateProfileDto: UpdateProfileDto) {
-    return `This action updates a #${id} Profile`;
   }
 
   async deleteProfile(id: number): Promise<void> {

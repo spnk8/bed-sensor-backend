@@ -4,18 +4,6 @@ export class CreatePatientDto {
   @ApiProperty({ example: 101, description: 'Bed ID assigned to the patient' })
   sensors_id: number;
 
-  @ApiProperty({
-    example: 10,
-    description: 'Room ID where the patient is admitted',
-  })
-  device_id: number;
-
-  @ApiProperty({
-    example: 5,
-    description: 'Department ID where the patient is assigned',
-  })
-  broker_id: number;
-
   @ApiProperty({ example: 'John Doe', description: 'Full name of the patient' })
   name: string;
 
@@ -74,16 +62,14 @@ export class CreatePatientDto {
     description: 'Date created',
     format: 'date-time',
   })
-  create_date: Date;
+  created_date: Date;
 
   @ApiProperty({
     example: '2025-03-22T12:00:00Z',
     description: 'Date last updated',
     format: 'date-time',
   })
-  update_date: Date;
-  created_at: Date;
-  updated_at: Date;
+  updated_date: Date;
 
   @ApiProperty({ example: 101, description: 'Bed ID assigned to the patient' })
   floor_id: number;
