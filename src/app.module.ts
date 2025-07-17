@@ -40,7 +40,7 @@ import { MqttModule } from './mqtt/mqtt.module';
       password: '',
       database: '8bits',
       autoLoadEntities: true,
-      synchronize: true,
+      synchronize: false,
     }),
     AuthModule,
     UsersModule,

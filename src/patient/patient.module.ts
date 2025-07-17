@@ -3,7 +3,6 @@ import { PatientService } from './patient.service';
 import { PatientController } from './patient.controller';
 import { PatientGateway } from './patient.gateway';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { User } from 'src/user/entities/user.entity';
 import { Patient } from './entities/patient.entity';
 import { MqttModule } from '../mqtt/mqtt.module';
 

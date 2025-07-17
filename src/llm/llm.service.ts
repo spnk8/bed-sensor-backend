@@ -6,18 +6,18 @@ export class LlmService {
   private readonly ollamaUrl = 'http://127.0.0.1:11434/api/generate';
 
   async summarizePatient(patient: {
-    name: string;
-    sex: string;
-    birthDate: string;
     oxygen: number;
     heartRate: number;
     remark?: string;
   }): Promise<string> {
     const prompt = `
-ผู้ป่วยชื่อ ${patient.name} เพศ ${patient.sex} เกิดเมื่อ ${patient.birthDate}
-มีค่าออกซิเจน ${patient.oxygen} และอัตราการเต้นของหัวใจ ${patient.heartRate}
-หมายเหตุเพิ่มเติม: ${patient.remark ?? 'ไม่มี'}
-กรุณาสรุปอาการหรือข้อควรระวังของผู้ป่วยนี้เป็นประโยคสั้น ๆ
+ข้อมูลผู้ป่วย:
+- ค่าออกซิเจน: ${patient.oxygen}
+- อัตราการเต้นของหัวใจ: ${patient.heartRate}
+- หมายเหตุ: ${patient.remark ?? 'ไม่มี'}
+
+กรุณาสรุปเฉพาะ "ใจความสำคัญ" ของอาการหรือข้อควรระวัง ให้เป็นประโยคสั้นที่สุด ไม่เกิน 1 บรรทัด ภาษาไทย
+ตัวอย่าง: "ผู้ป่วยมีอาการออกซิเจนต่ำ ควรเฝ้าระวังอาการหายใจลำบาก" หรือ "ผู้ป่วยมีอัตราการเต้นของหัวใจสูง ควรตรวจสอบสาเหตุ" หรือ "ไม่มีอาการผิดปกติที่สำคัญ"
 `;
 
     interface OllamaResponse {
