@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsNumber, IsUUID } from 'class-validator';
+import { IsString, IsNumber, IsOptional } from 'class-validator';
 
 export class CreateSiteDto {
   @ApiProperty({
@@ -35,17 +35,25 @@ export class CreateSiteDto {
   address: string;
 
   @ApiProperty({
-    example: 'type-001',
-    description: 'รหัสประเภทสถานพยาบาล (FK)',
+    example: 1,
+    description: 'รหัสประเภทสถานที่ (FK - เป็นเลข id)',
   })
-  @IsUUID()
+  @IsNumber()
   sites_type_id: number;
 
-  @ApiProperty({ example: 'province-001', description: 'รหัสจังหวัด (FK)' })
-  @IsUUID()
+  @ApiProperty({
+    example: 10,
+    description: 'รหัสจังหวัด (FK - เป็นเลข id)',
+  })
+  @IsNumber()
   prov_id: number;
 
-  @ApiProperty({ example: 'GLOBAL-SITE-001', description: 'Global site ID' })
+  @ApiProperty({
+    example: 'GLOBAL-SITE-001',
+    description: 'Global site ID (optional)',
+    required: false,
+  })
+  @IsOptional()
   @IsString()
-  site_global: string;
+  site_global?: string;
 }

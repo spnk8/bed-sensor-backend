@@ -1,32 +1,37 @@
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  CreateDateColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
-@Entity()
-
+@Entity('province')
 export class Province {
-      @PrimaryGeneratedColumn()
-    id: number;
-      @Column()
+  @PrimaryGeneratedColumn({ type: 'tinyint', unsigned: true })
+  id: number;
 
-  prov_code: number;
-    @Column()
+  @Column({ type: 'varchar', length: 4, nullable: false })
+  prov_code: string;
 
+  @Column({ type: 'varchar', length: 60, nullable: true })
   prov_name: string;
-    @Column()
 
+  @Column({ type: 'varchar', length: 60, nullable: true })
   prov_name_th: string;
-    @Column()
 
+  @Column({ type: 'varchar', length: 255, nullable: true })
   hash: string;
-    @Column()
 
+  @Column({ type: 'varchar', length: 255, nullable: true })
   remark: string;
-    @Column()
 
-  geo_id: number;
-    @Column()
-
+  @CreateDateColumn({ type: 'datetime' })
   created_at: Date;
-    @Column()
 
+  @UpdateDateColumn({ type: 'datetime' })
   updated_at: Date;
+
+  @Column({ type: 'tinyint', width: 1, nullable: true })
+  geo_id: number;
 }

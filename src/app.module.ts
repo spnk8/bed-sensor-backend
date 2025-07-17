@@ -4,6 +4,7 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './user/users.module';
 import { PatientModule } from './patient/patient.module';
 // import { NotiTemplateModule } from './noti-template/noti-template.module';
+import { SitesTypeModule } from './sites-types/sites-type.module';
 import { SiteModule } from './sites/site.module';
 import { BuildingModule } from './buildings/building.module';
 import { FloorsModule } from './floors/floors.module';
@@ -24,6 +25,11 @@ import { SensorsTypeModule } from './sensor-type/sensor-type.module';
 import { ProvinceModule } from './province/province.module';
 import { ProfileModule } from './profile/profile.module';
 import { HistoryNotificationModule } from './history_notification/history_notification.module';
+import { SensorStatusModule } from './sensor-status/sensor-status.module';
+import { SensorProfileModule } from './sensor-profile/sensor-profile.module';
+import { SensorTemplatesModule } from './sensor-template/sensor-template.module';
+import { LlmModule } from './llm/llm.module';
+import { MqttModule } from './mqtt/mqtt.module';
 
 @Module({
   imports: [
@@ -33,7 +39,7 @@ import { HistoryNotificationModule } from './history_notification/history_notifi
       port: 3306,
       username: 'root',
       password: '',
-      database: 'q',
+      database: '8bits',
       autoLoadEntities: true,
       synchronize: false,
     }),
@@ -41,15 +47,21 @@ import { HistoryNotificationModule } from './history_notification/history_notifi
     UsersModule,
     PatientModule,
     // NotiTemplateModule,
+    LlmModule,
+    SensorStatusModule,
     SensorsModule,
+    SensorTemplatesModule,
+    SensorProfileModule,
     SensorsTypeModule,
     SiteModule,
+    SitesTypeModule,
     BuildingModule,
     FloorsModule,
     ProvinceModule,
     RolesModule,
     ProfileModule,
     HistoryNotificationModule,
+    MqttModule,
     ConfigModule.forRoot({ isGlobal: true }),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'),

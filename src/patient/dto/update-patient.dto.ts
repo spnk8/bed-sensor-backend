@@ -10,20 +10,6 @@ export class UpdatePatientDto extends PartialType(CreatePatientDto) {
   sensors_id?: number;
 
   @ApiProperty({
-    example: 10,
-    description: 'Room ID where the patient is admitted',
-    required: false,
-  })
-  device_id?: number;
-
-  @ApiProperty({
-    example: 5,
-    description: 'Department ID where the patient is assigned',
-    required: false,
-  })
-  broker_id?: number;
-
-  @ApiProperty({
     example: 'John Doe',
     description: 'Full name of the patient',
     required: false,
@@ -108,7 +94,7 @@ export class UpdatePatientDto extends PartialType(CreatePatientDto) {
     format: 'date-time',
     required: false,
   })
-  create_date?: Date;
+  created_date?: Date;
 
   @ApiProperty({
     example: '2025-03-22T12:00:00Z',
@@ -116,11 +102,10 @@ export class UpdatePatientDto extends PartialType(CreatePatientDto) {
     format: 'date-time',
     required: false,
   })
-  update_date?: Date;
-  created_at: Date;
+  updated_date?: Date;
+
   create_user_id: number;
   update_user_id: number;
-  updated_at: Date;
 
   @ApiProperty({
     example: 101,
