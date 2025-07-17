@@ -1,30 +1,33 @@
 // src/patient/patient.controller.ts
 import { Controller, Get, Param } from '@nestjs/common';
 import { LlmService } from 'src/llm/llm.service';
+import { PatientService } from 'src/patient/patient.service';
 
 @Controller('llm-patient')
 export class LLMController {
-  constructor(private readonly llmService: LlmService) {}
+  constructor(
+    private readonly llmService: LlmService,
+    private readonly patientService: PatientService,
+  ) {}
 
   @Get('summary/:id')
   async getSummary(@Param('id') id: string) {
-    // ตัวอย่าง mock data (จริง ๆ ควรโหลดจาก DB)
-    const patient = {
-      id: +id,
-      name: 'นายสมชาย ใจดี',
-      sex: 'ชาย',
-      birthDate: '1965-10-01',
-      oxygen: 88,
-      heartRate: 110,
-      remark: 'เหนื่อยง่าย มีโรคประจำตัว',
-    };
+    const patient = await this.patientService.getPatientByID(+id);
+    if (!patient) {
+      return { summary: 'ไม่พบข้อมูลผู้ป่วย' };
+    }
 
-    const summary = await this.llmService.summarizePatient(patient);
+    const summary = await this.llmService.summarizePatient({
+      remark: patient.remark,
+      oxygen: patient.oxygen,
+      heartRate: patient.heartRate,
+    });
+
     return { summary };
   }
 
   @Get('summary/')
   getAllSummaries() {
-    console.log('Fetching all patient summaries');
+    console.log('all patient summaries');
   }
 }
