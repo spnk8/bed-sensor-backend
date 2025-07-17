@@ -4,7 +4,7 @@ import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 export class Patient {
   @PrimaryGeneratedColumn()
   patient_id: number;
-  @Column()
+  @Column({ name: 'sensor_id' }) 
   sensors_id: number;
   @Column()
   name: string;
@@ -24,9 +24,9 @@ export class Patient {
   oxygen: number;
   @Column()
   heartRate: number;
-  @Column()
+  @Column({ name: 'created_at' })
   created_date: Date;
-  @Column({ name: 'updated_date' })
+  @Column({ name: 'updated_at' })
   updated_date: Date;
   @Column()
   create_user_id: number;

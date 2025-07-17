@@ -9,7 +9,7 @@ import {
 
 @Entity('building')
 export class Building {
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn({ name: 'building_id' })
   id: number;
 
   @Column({ type: 'varchar', length: 60 })

@@ -8,7 +8,7 @@ import {
 
 @Entity('sites')
 export class Site {
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn({ name: 'site_id' })
   id: number;
 
   @Column({ type: 'varchar', length: 60 })

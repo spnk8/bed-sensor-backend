@@ -2,7 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 
 export class CreatePatientDto {
   @ApiProperty({ example: 101, description: 'Bed ID assigned to the patient' })
-  sensors_id: number;
+  sensor_id: number;
 
   @ApiProperty({ example: 'John Doe', description: 'Full name of the patient' })
   name: string;

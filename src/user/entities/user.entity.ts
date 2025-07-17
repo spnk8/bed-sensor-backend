@@ -2,10 +2,8 @@ import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class User {
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn({ name: 'user_id' })
   id: number;
-  @Column()
-  user_id: number;
   @Column()
   profile_id: number;
   @Column()
@@ -21,15 +19,11 @@ export class User {
   @Column()
   build_id: number;
   @Column()
-  created_at: string;
-  @Column()
   status: string;
   @Column()
   role_id: number;
   @Column()
   floor_id: number;
-  @Column()
-  updated_at: string;
   @Column()
   roles_code: string;
 }

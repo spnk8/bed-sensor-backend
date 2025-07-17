@@ -10,7 +10,7 @@ import { Building } from '../../buildings/entities/building.entity';
 
 @Entity('floor')
 export class Floor {
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn({ name: 'floor_id' })
   id: number;
 
   @Column({ length: 60 })

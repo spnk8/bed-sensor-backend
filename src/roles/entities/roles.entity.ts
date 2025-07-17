@@ -2,11 +2,11 @@ import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class Roles {
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn({ name: 'role_id' })
   id: number;
   @Column()
   roles_name: string;
-  @Column()
+  @Column({ name: 'description' })
   desc: string;
   @Column()
   created_at: string;
