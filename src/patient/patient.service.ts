@@ -17,7 +17,7 @@ export class PatientService {
     private readonly configService: ConfigService,
     private readonly mqttService: MqttService,
   ) {
-    this.startMonitoring();
+
   }
 
   private evaluateStatus(oxygen: number, heartRate: number): number {
@@ -34,36 +34,7 @@ export class PatientService {
     return oxygenLow || heartRateAbnormal ? 1 : 0;
   }
 
-  private async startMonitoring() {
-    setInterval(async () => {
-      const patients = await this.patientsRepository.find();
 
-      for (const patient of patients) {
-        if (!patient.patient_id) continue;
-
-        const newOxygen = this.getRandomValue(patient.oxygen, 80, 100);
-        const newHeartRate = this.getRandomValue(patient.heartRate, 60, 120);
-        const newStatus = this.evaluateStatus(newOxygen, newHeartRate);
-
-        const updatedPatient = {
-          ...patient,
-          oxygen: newOxygen,
-          heartRate: newHeartRate,
-          status: newStatus, // ✅ ใส่ status ที่ประเมินแล้ว
-          updated_date: new Date(),
-        };
-
-        try {
-          await this.patientsRepository.save(updatedPatient);
-        } catch (error) {
-          console.error(
-            `❌ Failed to update patient ID ${patient.patient_id}:`,
-            error,
-          );
-        }
-      }
-    }, 1000);
-  }
 
   private getRandomValue(current: number, min: number, max: number): number {
     const change = Math.floor(Math.random() * 5) - 2;

@@ -5,110 +5,60 @@ import { Sensor } from '../sensor/entities/sensor.entity';
 import { Patient } from '../patient/entities/patient.entity';
 import * as mqtt from 'mqtt';
 
-/**
- *  MQTT ▸ posture/<mac>
- *    •  -1  → offline
- *    •   0‑4 → posture, add +1 → 1‑5
- */
+const PREFIX: Record<number, string> = { 1: 'posture', 2: 'spo2', 3: 'heartrate' };
+type Update = (pid: number, sid: number, v: number) => void;
+
 @Injectable()
 export class MqttService implements OnModuleInit {
   private client!: mqtt.MqttClient;
-
-  /** patientId -> mapped position (-1 | 1‑5) */
-  public readonly patientPositionMap = new Map<number, number>();
-
-  /** mac -> patientId  */
-  private macToPatientIdMap = new Map<string, number>();
-
-  /** mac -> last message time (ms) */
-  private sensorLastSeen = new Map<string, number>();
+  private readonly map = new Map<number, Map<number, number>>();
+  private readonly bind = new Map<string, { pid: number; sid: number; topic: string }>();
+  private readonly listeners: Update[] = [];
 
   constructor(
-    @InjectRepository(Sensor)
-    private readonly sensorRepository: Repository<Sensor>,
-    @InjectRepository(Patient)
-    private readonly patientRepository: Repository<Patient>,
+    @InjectRepository(Sensor) private readonly sRepo: Repository<Sensor>,
+    @InjectRepository(Patient) private readonly pRepo: Repository<Patient>,
   ) {}
 
-  /* ------------------------------------------------------------------ */
-  async onModuleInit() {
-    await this.buildMacMaps();
-    this.initMqttClient();
+  async onModuleInit() { await this.build(); this.init(); }
+  onUpdate(cb: Update) { this.listeners.push(cb); }
+  getVital(pid: number, sid: number) { return this.map.get(pid)?.get(sid) ?? -1; }
+
+  async reloadSensorSubscriptions() {
+    await this.build();
+    if (!this.client?.connected) return;
+    this.client.unsubscribe('#', () => {
+      for (const { topic } of this.bind.values()) this.client.subscribe(topic);
+    });
   }
 
-  /* ------------------------------------------------------------------ */
-  /** map mac ➜ patientId  (once at startup, call again after sensor CRUD) */
-  private async buildMacMaps() {
-    const sensors = await this.sensorRepository.find({ where: { mac: Not(IsNull()) } });
-    for (const sensor of sensors) {
-      const patient = await this.patientRepository.findOne({
-        where: { sensors_id: sensor.id },
-      });
-      if (patient) {
-        this.macToPatientIdMap.set(sensor.mac, patient.patient_id);
-      }
+  private async build() {
+    this.bind.clear();
+    const sensors = await this.sRepo.find({ where: { mac: Not(IsNull()) } });
+    for (const s of sensors) {
+      const p = await this.pRepo.findOne({ where: { sensors_id: s.id } });
+      if (!p) continue;
+      const sid = s.sensorType_Id ?? 1;
+      const prefix = PREFIX[sid]; if (!prefix) continue;
+      const topic = `${prefix}/${s.mac}`;
+      this.bind.set(s.mac, { pid: p.patient_id, sid, topic });
+      if (!this.map.has(p.patient_id)) this.map.set(p.patient_id, new Map());
+      this.map.get(p.patient_id)!.set(sid, -1);
     }
   }
 
-  /* ------------------------------------------------------------------ */
-  private initMqttClient() {
+  private init() {
     this.client = mqtt.connect('mqtt://localhost:1883', {
       clientId: 'nestjs_' + Math.random().toString(16).slice(2, 10),
-      username: 'web',
-      password: 'BfXqj5Fx',
-      clean: true,
-      reconnectPeriod: 1_000,
-      connectTimeout: 30_000,
+      username: 'web', password: 'BfXqj5Fx', reconnectPeriod: 1_000, connectTimeout: 30_000,
     });
-
-    /* --- connected --------------------------------------------------- */
-    this.client.on('connect', () => {
-      console.log('✅ connected to MQTT broker');
-
-      for (const mac of this.macToPatientIdMap.keys()) {
-        this.client.subscribe(`posture/${mac}`);
-        // start as offline; retained value will overwrite if sensor online
-        const patientId = this.macToPatientIdMap.get(mac)!;
-        this.patientPositionMap.set(patientId, -1);
-      }
-    });
-
-    /* --- incoming messages ------------------------------------------- */
-    this.client.on('message', (topic, payload) => {
-      const mac = topic.split('/')[1];
-      this.sensorLastSeen.set(mac, Date.now());
-
-      const raw = payload.toString().trim();
-      const num = parseInt(raw, 10);
-      if (isNaN(num)) {
-        console.warn(`⚠️ invalid payload "${raw}" from ${topic}`);
-        return;
-      }
-
-      const patientId = this.macToPatientIdMap.get(mac);
-      if (!patientId) return;
-
-      const position = num === -1 ? -1 : num + 1; // -1 stays, 0‑4 → 1‑5
-      this.patientPositionMap.set(patientId, position);
-    });
-
-    this.client.on('error', (err) => console.error('❌ MQTT error:', err));
-  }
-
-  /* ------------------------------------------------------------------ */
-  /** call after adding/removing sensors to refresh subscriptions */
-  async reloadSensorSubscriptions() {
-    await this.buildMacMaps();
-
-    if (!this.client.connected) return;
-    // unsubscribe all current, then subscribe new set
-    this.client.unsubscribe('#', () => {
-      for (const mac of this.macToPatientIdMap.keys()) {
-        this.client.subscribe(`posture/${mac}`);
-        const patientId = this.macToPatientIdMap.get(mac)!;
-        if (!this.patientPositionMap.has(patientId))
-          this.patientPositionMap.set(patientId, -1);
-      }
+    this.client.on('connect', () => { for (const { topic } of this.bind.values()) this.client.subscribe(topic); });
+    this.client.on('message', (t, b) => {
+      const mac = t.split('/')[1]; const m = this.bind.get(mac); if (!m) return;
+      const n = parseInt(b.toString().trim(), 10); if (Number.isNaN(n)) return;
+      const v = m.sid === 1 && n !== -1 ? n + 1 : n;
+      this.map.get(m.pid)!.set(m.sid, v);
+      for (const fn of this.listeners) fn(m.pid, m.sid, v);
     });
   }
 }

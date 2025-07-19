@@ -20,10 +20,6 @@ export class Patient {
   sex: string;
   @Column()
   remark: string;
-  @Column()
-  oxygen: number;
-  @Column()
-  heartRate: number;
   @Column({ name: 'created_at' })
   created_date: Date;
   @Column({ name: 'updated_at' })
