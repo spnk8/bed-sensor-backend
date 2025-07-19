@@ -5,6 +5,7 @@ import { Patient } from './entities/patient.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ConfigService } from '@nestjs/config';
+import { MqttService } from '../mqtt/mqtt.service';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -14,6 +15,7 @@ export class PatientService {
     @InjectRepository(Patient)
     private patientsRepository: Repository<Patient>,
     private readonly configService: ConfigService,
+    private readonly mqttService: MqttService,
   ) {
     this.startMonitoring();
   }
@@ -95,8 +97,10 @@ export class PatientService {
     return patient;
   }
 
-  updatePatient(id: number, updatePatientDto: UpdatePatientDto) {
-    return this.patientsRepository.update(id, updatePatientDto);
+  async updatePatient(id: number, updatePatientDto: UpdatePatientDto) {
+    const result = await this.patientsRepository.update(id, updatePatientDto);
+    await this.mqttService.reloadSensorSubscriptions(); // ต้องมีบรรทัดนี้
+    return result;
   }
 
   async deletePatient(patient_id: number): Promise<void> {

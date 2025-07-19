@@ -2,14 +2,12 @@
 import { Module } from '@nestjs/common';
 import { LlmService } from './llm.service';
 import { LLMController } from './llm.controller';
-import { PatientService } from 'src/patient/patient.service';
-import { Patient } from 'src/patient/entities/patient.entity';
-import { TypeOrmModule } from '@nestjs/typeorm';
+import { PatientModule } from '../patient/patient.module'; // <-- ต้อง import Module
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Patient])],
-  providers: [LlmService, PatientService],
+  imports: [PatientModule], 
+  providers: [LlmService],
   controllers: [LLMController],
-  exports: [LlmService, TypeOrmModule],
+  exports: [LlmService],
 })
 export class LlmModule {}
