@@ -1,18 +1,19 @@
-import { Injectable, OnModuleInit } from '@nestjs/common';
+import { Injectable, OnModuleInit, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, Not, IsNull } from 'typeorm';
 import { Sensor } from '../sensor/entities/sensor.entity';
 import { Patient } from '../patient/entities/patient.entity';
 import * as mqtt from 'mqtt';
 
-const PREFIX: Record<number, string> = { 1: 'posture', 2: 'spo2', 3: 'heartrate' };
-type Update = (pid: number, sid: number, v: number) => void;
+const PREFIX: Record<number, string> = { 1: 'posture', 3: 'spo2', 2: 'heartrate' };
+type Update = (patientId: number, sensorTypeId: number, value: number) => void;
 
 @Injectable()
 export class MqttService implements OnModuleInit {
+  private readonly logger = new Logger(MqttService.name);
   private client!: mqtt.MqttClient;
-  private readonly map = new Map<number, Map<number, number>>();
-  private readonly bind = new Map<string, { pid: number; sid: number; topic: string }>();
+  private readonly vitalMap = new Map<number, Map<number, number>>();
+  private readonly binding = new Map<string, { pid: number; sid: number; topic: string }>();
   private readonly listeners: Update[] = [];
 
   constructor(
@@ -20,45 +21,72 @@ export class MqttService implements OnModuleInit {
     @InjectRepository(Patient) private readonly pRepo: Repository<Patient>,
   ) {}
 
-  async onModuleInit() { await this.build(); this.init(); }
-  onUpdate(cb: Update) { this.listeners.push(cb); }
-  getVital(pid: number, sid: number) { return this.map.get(pid)?.get(sid) ?? -1; }
+  async onModuleInit() {
+    await this.buildBindings();
+    this.initMqtt();
+  }
+
+  onUpdate(fn: Update) {
+    this.listeners.push(fn);
+  }
+
+  getVital(pid: number, sid: number) {
+    return this.vitalMap.get(pid)?.get(sid) ?? -1;
+  }
 
   async reloadSensorSubscriptions() {
-    await this.build();
+    await this.buildBindings();
     if (!this.client?.connected) return;
     this.client.unsubscribe('#', () => {
-      for (const { topic } of this.bind.values()) this.client.subscribe(topic);
+      for (const { topic } of this.binding.values()) this.client.subscribe(topic);
+      this.logger.verbose(`Resubscribed to ${this.binding.size} topics`);
     });
   }
 
-  private async build() {
-    this.bind.clear();
-    const sensors = await this.sRepo.find({ where: { mac: Not(IsNull()) } });
-    for (const s of sensors) {
-      const p = await this.pRepo.findOne({ where: { sensors_id: s.id } });
-      if (!p) continue;
+  private async buildBindings() {
+    this.binding.clear();
+    this.vitalMap.clear();
+    const sensors = await this.sRepo.find({
+      where: { mac: Not(IsNull()) },
+      select: ['id', 'mac', 'sensorType_Id', 'patientId'],
+    });
+    sensors.forEach((s) => {
+      if (!s.patientId) return;
       const sid = s.sensorType_Id ?? 1;
-      const prefix = PREFIX[sid]; if (!prefix) continue;
+      const prefix = PREFIX[sid];
+      if (!prefix) return;
       const topic = `${prefix}/${s.mac}`;
-      this.bind.set(s.mac, { pid: p.patient_id, sid, topic });
-      if (!this.map.has(p.patient_id)) this.map.set(p.patient_id, new Map());
-      this.map.get(p.patient_id)!.set(sid, -1);
-    }
+      this.binding.set(s.mac, { pid: s.patientId, sid, topic });
+      if (!this.vitalMap.has(s.patientId)) this.vitalMap.set(s.patientId, new Map());
+      this.vitalMap.get(s.patientId)!.set(sid, -1);
+      this.logger.debug(`Bind sensor ${s.id} (${s.mac}) → patient ${s.patientId} (${topic})`);
+    });
+    this.logger.log(`Build bindings: ${this.binding.size} sensors, ${this.vitalMap.size} patients`);
   }
 
-  private init() {
+  private initMqtt() {
     this.client = mqtt.connect('mqtt://localhost:1883', {
       clientId: 'nestjs_' + Math.random().toString(16).slice(2, 10),
-      username: 'web', password: 'BfXqj5Fx', reconnectPeriod: 1_000, connectTimeout: 30_000,
+      username: 'web',
+      password: 'BfXqj5Fx',
+      reconnectPeriod: 1000,
+      connectTimeout: 30000,
     });
-    this.client.on('connect', () => { for (const { topic } of this.bind.values()) this.client.subscribe(topic); });
-    this.client.on('message', (t, b) => {
-      const mac = t.split('/')[1]; const m = this.bind.get(mac); if (!m) return;
-      const n = parseInt(b.toString().trim(), 10); if (Number.isNaN(n)) return;
-      const v = m.sid === 1 && n !== -1 ? n + 1 : n;
-      this.map.get(m.pid)!.set(m.sid, v);
-      for (const fn of this.listeners) fn(m.pid, m.sid, v);
+    this.client.on('connect', () => {
+      for (const { topic } of this.binding.values()) this.client.subscribe(topic);
+      this.logger.log(`MQTT connected — subscribed to ${this.binding.size} topics`);
+    });
+    this.client.on('reconnect', () => this.logger.warn('MQTT reconnecting…'));
+    this.client.on('error', (err) => this.logger.error(`MQTT error: ${err.message}`));
+    this.client.on('message', (topic, payload) => {
+      const [, mac] = topic.split('/');
+      const bind = this.binding.get(mac);
+      if (!bind) return;
+      const raw = parseInt(payload.toString().trim(), 10);
+      if (Number.isNaN(raw)) return;
+      const value = bind.sid === 1 && raw !== -1 ? raw + 1 : raw;
+      this.vitalMap.get(bind.pid)!.set(bind.sid, value);
+      this.listeners.forEach((fn) => fn(bind.pid, bind.sid, value));
     });
   }
 }
