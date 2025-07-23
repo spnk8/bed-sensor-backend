@@ -5,8 +5,8 @@ export class HistoryNotification {
   Id: number;
   @Column()
   Patient_Id: number;
-  @Column()
-  Noti_time: string;
+  @Column({ type: 'datetime' }) // ✅ กำหนด type เป็น datetime อย่างชัดเจน
+  Noti_time: Date; // ✅ เปลี่ยนจาก string เป็น Date
   @Column()
   Noti_type: string;
   @Column()

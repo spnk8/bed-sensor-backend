@@ -28,6 +28,16 @@ export class PatientGateway implements OnGatewayInit {
   async afterInit() {
     const ps = await this.pSvc.getAllPatient();
     
+    // ✅ Set up notification callbacks
+    this.notificationService.setNotificationCreatedCallback((notification) => {
+      this.server.emit('new-notification', notification);
+    });
+
+    this.notificationService.setNotificationConfirmedCallback((patientId, sensorTypeId) => {
+      // ตรวจสอบเงื่อนไขใหม่หลังจากยืนยัน notification
+      void this.recheckPatientCondition(patientId, sensorTypeId);
+    });
+    
     const init = ps.map((p) => ({
       id: p.patient_id,
       status: p.status,
@@ -160,5 +170,59 @@ export class PatientGateway implements OnGatewayInit {
     }
 
     this.server.emit('patientVitalsUpdate', updatedVitals);
+  }
+
+  // ✅ ฟังก์ชันตรวจสอบเงื่อนไขใหม่หลังจากยืนยัน notification
+  private async recheckPatientCondition(patientId: number, sensorTypeId: number) {
+    const patients = await this.pSvc.getAllPatient();
+    const patient = patients.find(p => p.patient_id === patientId);
+    
+    if (!patient) return;
+
+    const currentVitals = {
+      position: this.mqtt.getVital(patientId, 1),
+      oxygen: this.mqtt.getVital(patientId, 2),
+      heartRate: this.mqtt.getVital(patientId, 3),
+    };
+
+    const patientName = patient.name;
+    const roomId = patient.room_id;
+    const bedId = patient.bed_id;
+
+    // ตรวจสอบเฉพาะ sensor type ที่ยืนยันไป
+    switch (sensorTypeId) {
+      case 1: // BedSensor
+        if (currentVitals.position === -1) {
+          void this.notificationService.createSensorAlert(
+            patientId, patientName, 1, 'BedSensor', 'connection_lost', -1, null, undefined, roomId, bedId,
+          );
+        }
+        break;
+      
+      case 2: // SpO2
+        if (currentVitals.oxygen === -1) {
+          void this.notificationService.createSensorAlert(
+            patientId, patientName, 2, 'SpO2', 'connection_lost', -1, null, undefined, roomId, bedId,
+          );
+        } else if (currentVitals.oxygen !== -1 && currentVitals.oxygen < 95) {
+          void this.notificationService.createSensorAlert(
+            patientId, patientName, 2, 'SpO2', 'low_oxygen', currentVitals.oxygen, { threshold_low: 95 }, undefined, roomId, bedId,
+          );
+        }
+        break;
+      
+      case 3: // HeartRate
+        if (currentVitals.heartRate === -1) {
+          void this.notificationService.createSensorAlert(
+            patientId, patientName, 3, 'HeartRate', 'connection_lost', -1, null, undefined, roomId, bedId,
+          );
+        } else if (currentVitals.heartRate !== -1 && (currentVitals.heartRate < 60 || currentVitals.heartRate > 100)) {
+          const alertType = currentVitals.heartRate < 60 ? 'low_heartrate' : 'high_heartrate';
+          void this.notificationService.createSensorAlert(
+            patientId, patientName, 3, 'HeartRate', alertType, currentVitals.heartRate, { threshold_low: 60, threshold_high: 100 }, undefined, roomId, bedId,
+          );
+        }
+        break;
+    }
   }
 }

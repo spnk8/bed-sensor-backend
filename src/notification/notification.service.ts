@@ -35,9 +35,14 @@ export class NotificationService {
 
   // เพิ่ม callback สำหรับ real-time notification
   private onNotificationCreated?: (notification: NotificationItem) => void;
+  private onNotificationConfirmed?: (patientId: number, sensorTypeId: number) => void;
 
   setNotificationCreatedCallback(callback: (notification: NotificationItem) => void) {
     this.onNotificationCreated = callback;
+  }
+
+  setNotificationConfirmedCallback(callback: (patientId: number, sensorTypeId: number) => void) {
+    this.onNotificationConfirmed = callback;
   }
 
   async create(
@@ -214,7 +219,11 @@ export class NotificationService {
           message = `BedSensor`;
           details = `ตำแหน่ง: ${sensorValue.position || sensorValue}, การแจ้งเตือน: ${alertType}`;
           break;
-        case 2: // HeartRate
+        case 2: // SpO2 (ถูกต้องแล้ว)
+          message = `SpO2`;
+          details = `ระดับออกซิเจนในเลือด: ${sensorValue}% (ต่ำกว่า ${setting.config.threshold_low}%)`;
+          break;
+        case 3: // HeartRate (ถูกต้องแล้ว)
           if (sensorValue < setting.config.threshold_low) {
             message = `HeartRate`;
             details = `อัตราการเต้นของหัวใจ: ${sensorValue} bpm (ต่ำกว่า ${setting.config.threshold_low} bpm)`;
@@ -222,10 +231,6 @@ export class NotificationService {
             message = `HeartRate`;
             details = `อัตราการเต้นของหัวใจ: ${sensorValue} bpm (สูงกว่า ${setting.config.threshold_high} bpm)`;
           }
-          break;
-        case 3: // Spo2
-          message = `SpO2`;
-          details = `ระดับออกซิเจนในเลือด: ${sensorValue}% (ต่ำกว่า ${setting.config.threshold_low}%)`;
           break;
         default:
           message = `${sensor_type_name}`;
@@ -266,17 +271,21 @@ export class NotificationService {
     }
 
     try {
+      // เก็บข้อมูลของ notification ที่จะลบ เพื่อใช้ตรวจสอบใหม่
+      const patientId = notification.patient_id;
+      const sensorTypeId = notification.sensor_type_id;
+
       // บันทึกลง history_notification
       await this.historyNotificationService.create({
         Patient_Id: notification.patient_id,
-        Noti_time: new Date().toISOString(),
-        Noti_type: notification.sensor_type_name,
-        Noti_desc: notification.message,
+        Noti_time: new Date(), // ✅ ส่ง Date object แทน ISO string
+        Noti_type: notification.sensor_type_name, // ประเภท sensor
+        Noti_desc: notification.details || notification.message, // ✅ ใช้ details เป็นหลัก
         Noti_id: notification.id,
         Noti_setting_id: notification.metadata?.setting_id || 0,
         Status: 1, // 1 = confirmed
         Sensor_id: notification.sensor_type_id,
-        Sensor_type: notification.sensor_type_name,
+        Sensor_type: notification.sensor_type_name, // ต้องตรงกับ Noti_type
         Device_id: notification.metadata?.device_id || '',
         User_id: user_id || notification.user_id || 0,
         Patient_indate: new Date(),
@@ -287,6 +296,11 @@ export class NotificationService {
 
       // ลบ notification จาก memory
       this.remove(id);
+
+      // ✅ เรียก callback เพื่อให้ระบบตรวจสอบเงื่อนไขใหม่
+      if (this.onNotificationConfirmed) {
+        this.onNotificationConfirmed(patientId, sensorTypeId);
+      }
 
       return { success: true, message: 'Notification confirmed and saved to history' };
     } catch (error) {
