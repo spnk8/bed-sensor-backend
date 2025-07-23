@@ -1,4 +1,4 @@
-import { Column, Entity, PrimaryGeneratedColumn,OneToMany } from 'typeorm';
+import { Column, Entity, PrimaryGeneratedColumn, OneToMany } from 'typeorm';
 import { Sensor } from 'src/sensor/entities/sensor.entity';
 @Entity()
 export class Patient {

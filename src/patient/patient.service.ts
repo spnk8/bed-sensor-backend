@@ -6,6 +6,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ConfigService } from '@nestjs/config';
 import { MqttService } from '../mqtt/mqtt.service';
+import { NotificationSettingService } from '../notification-setting/notification-setting.service';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -16,34 +17,24 @@ export class PatientService {
     private patientsRepository: Repository<Patient>,
     private readonly configService: ConfigService,
     private readonly mqttService: MqttService,
-  ) {
+    private readonly notificationSettingService: NotificationSettingService,
+  ) {}
 
-  }
+  async create(createPatientDto: CreatePatientDto): Promise<Patient> {
+    // สร้าง patient ใหม่
+    const newPatient = await this.patientsRepository.save(createPatientDto);
 
-  private evaluateStatus(oxygen: number, heartRate: number): number {
-    const settings = {
-      heartRate: { minValue: 60, maxValue: 100 },
-      oxygen: { minValue: 90 },
-    };
+    // สร้าง notification settings เริ่มต้นสำหรับ patient ใหม่
+    try {
+      await this.notificationSettingService.createDefaultNotificationSettings(
+        newPatient.patient_id,
+      );
+    } catch (error) {
+      console.error('❌ Error creating default notification settings:', error);
+      // ไม่ throw error เพราะไม่ต้องการให้การสร้าง patient ล้มเหลว
+    }
 
-    const oxygenLow = oxygen < settings.oxygen.minValue;
-    const heartRateAbnormal =
-      heartRate < settings.heartRate.minValue ||
-      heartRate > settings.heartRate.maxValue;
-
-    return oxygenLow || heartRateAbnormal ? 1 : 0;
-  }
-
-
-
-  private getRandomValue(current: number, min: number, max: number): number {
-    const change = Math.floor(Math.random() * 5) - 2;
-    const newValue = current + change;
-    return Math.min(max, Math.max(min, newValue));
-  }
-
-  create(createPatientDto: CreatePatientDto): Promise<Patient> {
-    return this.patientsRepository.save(createPatientDto);
+    return newPatient;
   }
 
   getAllPatient(): Promise<Patient[]> {
@@ -80,7 +71,6 @@ export class PatientService {
       throw new NotFoundException(`Patient with id ${patient_id} not found`);
     }
 
-    // ✅ ตรวจสอบว่ามีรูปไหม และลบออกจากเซิร์ฟเวอร์
     if (patient.image) {
       const imagePath = path.join(
         __dirname,
@@ -90,6 +80,13 @@ export class PatientService {
       if (fs.existsSync(imagePath)) {
         fs.unlinkSync(imagePath);
       }
+    }
+
+    // ลบ notification settings ของ patient
+    try {
+      await this.notificationSettingService.removeByPatientId(patient_id);
+    } catch (error) {
+      console.error('❌ Error removing notification settings:', error);
     }
 
     await this.patientsRepository.remove(patient);
@@ -106,7 +103,7 @@ export class PatientService {
 
     // 🔹 ลบรูปเก่า (ถ้ามี)
     if (patient.image) {
-      await this.deleteOldImage(patient.image);
+      this.deleteOldImage(patient.image);
     }
 
     // 🔹 อัปเดตรูปใหม่ในฐานข้อมูล
@@ -119,7 +116,7 @@ export class PatientService {
     return updatedPatient;
   }
 
-  async deleteOldImage(oldImagePath: string) {
+  deleteOldImage(oldImagePath: string) {
     if (!oldImagePath) return;
 
     const imagePath = path.join(

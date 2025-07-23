@@ -30,6 +30,7 @@ import { SensorTemplatesModule } from './sensor-template/sensor-template.module'
 import { LlmModule } from './llm/llm.module';
 import { MqttModule } from './mqtt/mqtt.module';
 import { HistoryNotificationModule } from './history_notification/history_notification.module';
+import { NotificationSettingModule } from './notification-setting/notification-setting.module';
 
 @Module({
   imports: [
@@ -62,6 +63,7 @@ import { HistoryNotificationModule } from './history_notification/history_notifi
     ProfileModule,
     MqttModule,
     HistoryNotificationModule,
+    NotificationSettingModule,
     ConfigModule.forRoot({ isGlobal: true }),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'),

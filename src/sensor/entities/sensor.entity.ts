@@ -1,5 +1,12 @@
 import { SensorProfile } from 'src/sensor-profile/entities/sensor-profile.entity';
-import { Column, Entity, OneToOne, PrimaryGeneratedColumn, JoinColumn,ManyToOne } from 'typeorm';
+import {
+  Column,
+  Entity,
+  OneToOne,
+  PrimaryGeneratedColumn,
+  JoinColumn,
+  ManyToOne,
+} from 'typeorm';
 import { Patient } from 'src/patient/entities/patient.entity';
 
 @Entity()

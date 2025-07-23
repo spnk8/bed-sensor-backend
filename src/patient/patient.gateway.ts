@@ -26,10 +26,10 @@ export class PatientGateway implements OnGatewayInit {
       oxygen: this.mqtt.getVital(p.patient_id, 2),
       heartRate: this.mqtt.getVital(p.patient_id, 3),
     }));
-    
+
     // Send initial data with the event name that frontend expects
     this.server.emit('patientVitalsUpdate', init);
-    
+
     // Handle real-time updates and send complete patient vitals array
     this.mqtt.onUpdate(() => {
       void this.updateAllVitals();
@@ -45,7 +45,7 @@ export class PatientGateway implements OnGatewayInit {
       oxygen: this.mqtt.getVital(p.patient_id, 2),
       heartRate: this.mqtt.getVital(p.patient_id, 3),
     }));
-    
+
     this.server.emit('patientVitalsUpdate', updatedVitals);
   }
 }
