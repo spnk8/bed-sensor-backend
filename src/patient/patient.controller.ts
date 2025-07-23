@@ -13,8 +13,7 @@ import { PatientService } from './patient.service';
 import { CreatePatientDto } from './dto/create-patient.dto';
 import { UpdatePatientDto } from './dto/update-patient.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { diskStorage } from 'multer';
-import { extname } from 'path';
+import { memoryStorage } from 'multer';
 import * as fs from 'fs';
 import {
   ApiTags,
@@ -76,14 +75,7 @@ export class PatientController {
   @Post('upload')
   @UseInterceptors(
     FileInterceptor('image', {
-      storage: diskStorage({
-        destination: './uploads/temp', // 🔹 เก็บใน temp ก่อน
-        filename: (req, file, callback) => {
-          const uniqueSuffix =
-            Date.now() + '-' + Math.round(Math.random() * 1e9);
-          callback(null, uniqueSuffix + extname(file.originalname));
-        },
-      }),
+      storage: memoryStorage(), // 🔹 เก็บใน RAM แทนการเขียนลงดิสก์
     }),
   )
   @ApiOperation({ summary: 'Upload patient image' })
@@ -106,19 +98,26 @@ export class PatientController {
       throw new Error('❌ No file uploaded');
     }
 
-    const tempFilePath = `/uploads/temp/${file.filename}`;
+    // 🔹 สร้างชื่อไฟล์ใหม่
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
+    const fileExtension = file.originalname.split('.').pop();
+    const filename = `${uniqueSuffix}.${fileExtension}`;
+    
+    // 🔹 สร้างโฟลเดอร์ patient ถ้าไม่มี
+    const patientDir = './uploads/patient';
+    if (!fs.existsSync(patientDir)) {
+      fs.mkdirSync(patientDir, { recursive: true });
+    }
+    
+    // 🔹 เขียนไฟล์จาก memory buffer ลงดิสก์
+    const finalFilePath = `/uploads/patient/${filename}`;
+    fs.writeFileSync(`./uploads/patient/${filename}`, file.buffer);
 
+    // 🔹 ถ้ามี patientId ให้อัพเดท database ด้วย
     if (patientId) {
-      const finalFilePath = `/uploads/${file.filename}`;
-      fs.renameSync(
-        `./uploads/temp/${file.filename}`,
-        `./uploads/${file.filename}`,
-      );
-
       await this.patientService.updatePatientImage(patientId, finalFilePath);
-      return { imageUrl: finalFilePath };
     }
 
-    return { imageUrl: tempFilePath };
+    return { imageUrl: finalFilePath };
   }
 }

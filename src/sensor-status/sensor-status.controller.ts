@@ -21,8 +21,7 @@ import {
   ApiBody,
   ApiResponse,
 } from '@nestjs/swagger';
-import { diskStorage } from 'multer';
-import { extname } from 'path';
+import { memoryStorage } from 'multer';
 import * as fs from 'fs';
 
 @ApiBearerAuth() // 📌 ใช้ Authentication แบบ Bearer Token
@@ -63,14 +62,7 @@ export class SensorStatusController {
   @Post('upload')
   @UseInterceptors(
     FileInterceptor('image', {
-      storage: diskStorage({
-        destination: './uploads/temp', // 🔹 เก็บใน temp ก่อน
-        filename: (req, file, callback) => {
-          const uniqueSuffix =
-            Date.now() + '-' + Math.round(Math.random() * 1e9);
-          callback(null, uniqueSuffix + extname(file.originalname));
-        },
-      }),
+      storage: memoryStorage(), // 🔹 เก็บใน RAM แทนการเขียนลงดิสก์
     }),
   )
   @ApiOperation({ summary: 'Upload sensor image' })
@@ -93,19 +85,26 @@ export class SensorStatusController {
       throw new Error('❌ No file uploaded');
     }
 
-    const tempFilePath = `/uploads/temp/${file.filename}`;
+    // 🔹 สร้างชื่อไฟล์ใหม่
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
+    const fileExtension = file.originalname.split('.').pop();
+    const filename = `${uniqueSuffix}.${fileExtension}`;
+    
+    // 🔹 สร้างโฟลเดอร์ sensor ถ้าไม่มี
+    const sensorDir = './uploads/sensor';
+    if (!fs.existsSync(sensorDir)) {
+      fs.mkdirSync(sensorDir, { recursive: true });
+    }
+    
+    // 🔹 เขียนไฟล์จาก memory buffer ลงดิสก์
+    const finalFilePath = `/uploads/sensor/${filename}`;
+    fs.writeFileSync(`./uploads/sensor/${filename}`, file.buffer);
 
+    // 🔹 ถ้ามี statusId ให้อัพเดท database ด้วย
     if (statusId) {
-      const finalFilePath = `/uploads/${file.filename}`;
-      fs.renameSync(
-        `./uploads/temp/${file.filename}`,
-        `./uploads/${file.filename}`,
-      );
-
       await this.sensorStatusService.updateSensorImage(statusId, finalFilePath);
-      return { imageUrl: finalFilePath };
     }
 
-    return { imageUrl: tempFilePath };
+    return { imageUrl: finalFilePath };
   }
 }
