@@ -5,7 +5,11 @@ import { Sensor } from '../sensor/entities/sensor.entity';
 import { Patient } from '../patient/entities/patient.entity';
 import * as mqtt from 'mqtt';
 
-const PREFIX: Record<number, string> = { 1: 'posture', 3: 'spo2', 2: 'heartrate' };
+const PREFIX: Record<number, string> = {
+  1: 'posture',
+  3: 'spo2',
+  2: 'heartrate',
+};
 type Update = (patientId: number, sensorTypeId: number, value: number) => void;
 
 @Injectable()
@@ -13,7 +17,10 @@ export class MqttService implements OnModuleInit {
   private readonly logger = new Logger(MqttService.name);
   private client!: mqtt.MqttClient;
   private readonly vitalMap = new Map<number, Map<number, number>>();
-  private readonly binding = new Map<string, { pid: number; sid: number; topic: string }>();
+  private readonly binding = new Map<
+    string,
+    { pid: number; sid: number; topic: string }
+  >();
   private readonly listeners: Update[] = [];
 
   constructor(
@@ -38,7 +45,8 @@ export class MqttService implements OnModuleInit {
     await this.buildBindings();
     if (!this.client?.connected) return;
     this.client.unsubscribe('#', () => {
-      for (const { topic } of this.binding.values()) this.client.subscribe(topic);
+      for (const { topic } of this.binding.values())
+        this.client.subscribe(topic);
       this.logger.verbose(`Resubscribed to ${this.binding.size} topics`);
     });
   }
@@ -57,11 +65,16 @@ export class MqttService implements OnModuleInit {
       if (!prefix) return;
       const topic = `${prefix}/${s.mac}`;
       this.binding.set(s.mac, { pid: s.patientId, sid, topic });
-      if (!this.vitalMap.has(s.patientId)) this.vitalMap.set(s.patientId, new Map());
+      if (!this.vitalMap.has(s.patientId))
+        this.vitalMap.set(s.patientId, new Map());
       this.vitalMap.get(s.patientId)!.set(sid, -1);
-      this.logger.debug(`Bind sensor ${s.id} (${s.mac}) → patient ${s.patientId} (${topic})`);
+      this.logger.debug(
+        `Bind sensor ${s.id} (${s.mac}) → patient ${s.patientId} (${topic})`,
+      );
     });
-    this.logger.log(`Build bindings: ${this.binding.size} sensors, ${this.vitalMap.size} patients`);
+    this.logger.log(
+      `Build bindings: ${this.binding.size} sensors, ${this.vitalMap.size} patients`,
+    );
   }
 
   private initMqtt() {
@@ -73,11 +86,16 @@ export class MqttService implements OnModuleInit {
       connectTimeout: 30000,
     });
     this.client.on('connect', () => {
-      for (const { topic } of this.binding.values()) this.client.subscribe(topic);
-      this.logger.log(`MQTT connected — subscribed to ${this.binding.size} topics`);
+      for (const { topic } of this.binding.values())
+        this.client.subscribe(topic);
+      this.logger.log(
+        `MQTT connected — subscribed to ${this.binding.size} topics`,
+      );
     });
     this.client.on('reconnect', () => this.logger.warn('MQTT reconnecting…'));
-    this.client.on('error', (err) => this.logger.error(`MQTT error: ${err.message}`));
+    this.client.on('error', (err) =>
+      this.logger.error(`MQTT error: ${err.message}`),
+    );
     this.client.on('message', (topic, payload) => {
       const [, mac] = topic.split('/');
       const bind = this.binding.get(mac);
