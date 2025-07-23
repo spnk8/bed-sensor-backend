@@ -1,0 +1,375 @@
+import { Injectable, Inject, forwardRef } from '@nestjs/common';
+import { CreateNotificationDto } from './dto/create-notification.dto';
+import { UpdateNotificationDto } from './dto/update-notification.dto';
+import { NotificationStatus } from './entities/notification.entity';
+import { NotificationSettingService } from '../notification-setting/notification-setting.service';
+import { HistoryNotificationService } from '../history_notification/history_notification.service';
+
+export interface NotificationItem {
+  id: number;
+  patient_id: number;
+  patient_name: string;
+  sensor_type_id: number;
+  sensor_type_name: string;
+  message: string;
+  details?: string;
+  status: NotificationStatus;
+  user_id?: number;
+  room_id?: number;
+  bed_id?: number;
+  metadata?: any;
+  created_at: Date;
+  updated_at: Date;
+}
+
+@Injectable()
+export class NotificationService {
+  private notifications: NotificationItem[] = [];
+  private idCounter = 1;
+
+  constructor(
+    private readonly notificationSettingService: NotificationSettingService,
+    @Inject(forwardRef(() => HistoryNotificationService))
+    private readonly historyNotificationService: HistoryNotificationService,
+  ) {}
+
+  // เพิ่ม callback สำหรับ real-time notification
+  private onNotificationCreated?: (notification: NotificationItem) => void;
+
+  setNotificationCreatedCallback(callback: (notification: NotificationItem) => void) {
+    this.onNotificationCreated = callback;
+  }
+
+  async create(
+    createNotificationDto: CreateNotificationDto,
+  ): Promise<NotificationItem> {
+    const notification: NotificationItem = {
+      id: this.idCounter++,
+      ...createNotificationDto,
+      status: createNotificationDto.status || NotificationStatus.UNREAD,
+      created_at: new Date(),
+      updated_at: new Date(),
+    };
+
+    this.notifications.unshift(notification); // เพิ่มที่ด้านหน้าเพื่อให้ล่าสุดอยู่บน
+
+    // ส่ง real-time notification ทันที
+    if (this.onNotificationCreated) {
+      this.onNotificationCreated(notification);
+    }
+
+    return notification;
+  }
+
+  async findAll(): Promise<NotificationItem[]> {
+    return [...this.notifications]; // return copy
+  }
+
+  async findOne(id: number): Promise<NotificationItem | null> {
+    return this.notifications.find(n => n.id === id) || null;
+  }
+
+  async findByPatientId(patient_id: number): Promise<NotificationItem[]> {
+    return this.notifications.filter(n => n.patient_id === patient_id);
+  }
+
+  async findByUserId(user_id: number): Promise<NotificationItem[]> {
+    return this.notifications.filter(n => n.user_id === user_id);
+  }
+
+  async findByStatus(status: NotificationStatus): Promise<NotificationItem[]> {
+    return this.notifications.filter(n => n.status === status);
+  }
+
+  async getUnreadCount(user_id?: number): Promise<number> {
+    if (user_id) {
+      return this.notifications.filter(n => 
+        n.status === NotificationStatus.UNREAD && n.user_id === user_id
+      ).length;
+    }
+    return this.notifications.filter(n => n.status === NotificationStatus.UNREAD).length;
+  }
+
+  async markAsRead(id: number): Promise<void> {
+    const notification = this.notifications.find(n => n.id === id);
+    if (notification) {
+      notification.status = NotificationStatus.READ;
+      notification.updated_at = new Date();
+    }
+  }
+
+  async markAsReadByIds(ids: number[]): Promise<void> {
+    this.notifications.forEach(notification => {
+      if (ids.includes(notification.id)) {
+        notification.status = NotificationStatus.READ;
+        notification.updated_at = new Date();
+      }
+    });
+  }
+
+  async markAllAsRead(user_id?: number): Promise<void> {
+    this.notifications.forEach(notification => {
+      if (notification.status === NotificationStatus.UNREAD) {
+        if (!user_id || notification.user_id === user_id) {
+          notification.status = NotificationStatus.READ;
+          notification.updated_at = new Date();
+        }
+      }
+    });
+  }
+
+  async dismiss(id: number): Promise<void> {
+    const notification = this.notifications.find(n => n.id === id);
+    if (notification) {
+      notification.status = NotificationStatus.DISMISSED;
+      notification.updated_at = new Date();
+    }
+  }
+
+  async update(id: number, updateNotificationDto: UpdateNotificationDto): Promise<void> {
+    const notification = this.notifications.find(n => n.id === id);
+    if (notification) {
+      Object.assign(notification, updateNotificationDto);
+      notification.updated_at = new Date();
+    }
+  }
+
+  async remove(id: number): Promise<void> {
+    const index = this.notifications.findIndex(n => n.id === id);
+    if (index !== -1) {
+      this.notifications.splice(index, 1);
+    }
+  }
+
+  // Clear old notifications (สำหรับ cleanup)
+  clearOldNotifications(olderThanHours: number = 24): void {
+    const cutoffTime = new Date();
+    cutoffTime.setHours(cutoffTime.getHours() - olderThanHours);
+    
+    this.notifications = this.notifications.filter(n => 
+      n.created_at > cutoffTime
+    );
+  }
+
+  // Get memory usage info
+  getMemoryInfo(): { count: number; estimatedSizeKB: number } {
+    const count = this.notifications.length;
+    const estimatedSizeKB = Math.round((JSON.stringify(this.notifications).length / 1024));
+    return { count, estimatedSizeKB };
+  }
+
+  // สำหรับสร้าง notification จาก sensor data พร้อมตรวจสอบ setting
+  async createSensorAlert(
+    patient_id: number,
+    patient_name: string,
+    sensor_type_id: number,
+    sensor_type_name: string,
+    alertType: string,
+    sensorValue: any,
+    threshold: any,
+    user_id?: number,
+    room_id?: number,
+    bed_id?: number,
+  ): Promise<NotificationItem | null> {
+    // ตรวจสอบว่ามี notification ที่ยังไม่ได้ยืนยันของ patient และ sensor type เดียวกันหรือไม่
+    const existingNotification = this.notifications.find(
+      (n) =>
+        n.patient_id === patient_id &&
+        n.sensor_type_id === sensor_type_id &&
+        n.status === NotificationStatus.UNREAD,
+    );
+
+    // ถ้ามี notification ที่ยังไม่ได้ยืนยัน ไม่สร้างใหม่
+    if (existingNotification) {
+      return null;
+    }
+
+    // ตรวจสอบ notification setting ของ patient และ sensor type นี้
+    const setting = await this.notificationSettingService.findByPatientAndSensorType(
+      patient_id,
+      sensor_type_id,
+    );
+
+    // ถ้าไม่มี setting หรือ setting ปิดการแจ้งเตือน ไม่สร้าง notification
+    if (!setting || !setting.enabled) {
+      return null;
+    }
+
+    // ตรวจสอบเงื่อนไขตาม setting
+    if (!this.shouldCreateNotification(sensorValue, alertType, setting)) {
+      return null;
+    }
+
+    let message = '';
+    let details = '';
+
+    // กรณี sensor หลุดการเชื่อมต่อ (ค่า = -1)
+    if (sensorValue === -1) {
+      message = `${sensor_type_name}`;
+      details = `หลุดการเชื่อมต่อ`;
+    } else {
+      // กรณีปกติ - ตรวจสอบตาม sensor type
+      switch (sensor_type_id) {
+        case 1: // BedSensor
+          message = `BedSensor`;
+          details = `ตำแหน่ง: ${sensorValue.position || sensorValue}, การแจ้งเตือน: ${alertType}`;
+          break;
+        case 2: // HeartRate
+          if (sensorValue < setting.config.threshold_low) {
+            message = `HeartRate`;
+            details = `อัตราการเต้นของหัวใจ: ${sensorValue} bpm (ต่ำกว่า ${setting.config.threshold_low} bpm)`;
+          } else if (sensorValue > setting.config.threshold_high) {
+            message = `HeartRate`;
+            details = `อัตราการเต้นของหัวใจ: ${sensorValue} bpm (สูงกว่า ${setting.config.threshold_high} bpm)`;
+          }
+          break;
+        case 3: // Spo2
+          message = `SpO2`;
+          details = `ระดับออกซิเจนในเลือด: ${sensorValue}% (ต่ำกว่า ${setting.config.threshold_low}%)`;
+          break;
+        default:
+          message = `${sensor_type_name}`;
+          details = `ค่า: ${JSON.stringify(sensorValue)}, ${alertType}`;
+      }
+    }
+
+    const createNotificationDto: CreateNotificationDto = {
+      patient_id,
+      patient_name,
+      sensor_type_id,
+      sensor_type_name,
+      message,
+      details,
+      user_id,
+      room_id,
+      bed_id,
+      metadata: {
+        alertType,
+        sensorValue,
+        threshold: {
+          threshold_low: setting.config?.threshold_low,
+          threshold_high: setting.config?.threshold_high,
+        },
+        timestamp: new Date(),
+        setting_id: setting.id,
+      },
+    };
+
+    return this.create(createNotificationDto);
+  }
+
+  // ยืนยัน notification และบันทึกลง history
+  async confirmNotification(id: number, user_id?: number): Promise<{ success: boolean; message: string }> {
+    const notification = this.notifications.find(n => n.id === id);
+    if (!notification) {
+      return { success: false, message: 'Notification not found' };
+    }
+
+    try {
+      // บันทึกลง history_notification
+      await this.historyNotificationService.create({
+        Patient_Id: notification.patient_id,
+        Noti_time: new Date().toISOString(),
+        Noti_type: notification.sensor_type_name,
+        Noti_desc: notification.message,
+        Noti_id: notification.id,
+        Noti_setting_id: notification.metadata?.setting_id || 0,
+        Status: 1, // 1 = confirmed
+        Sensor_id: notification.sensor_type_id,
+        Sensor_type: notification.sensor_type_name,
+        Device_id: notification.metadata?.device_id || '',
+        User_id: user_id || notification.user_id || 0,
+        Patient_indate: new Date(),
+        Patient_remark: notification.details || '',
+        Patient_department: '',
+        Patient_room_num: 0,
+      });
+
+      // ลบ notification จาก memory
+      this.remove(id);
+
+      return { success: true, message: 'Notification confirmed and saved to history' };
+    } catch (error) {
+      console.error('Error confirming notification:', error);
+      return { success: false, message: 'Failed to confirm notification' };
+    }
+  }
+
+  // ยืนยัน notification หลายรายการพร้อมกัน
+  async confirmNotificationsBulk(ids: number[], user_id?: number): Promise<{ success: boolean; message: string; results: any[] }> {
+    const results: Array<{ id: number; success: boolean; message: string }> = [];
+    
+    for (const id of ids) {
+      const result = await this.confirmNotification(id, user_id);
+      results.push({ id, ...result });
+    }
+
+    const successCount = results.filter(r => r.success).length;
+    const failCount = results.filter(r => !r.success).length;
+
+    return {
+      success: failCount === 0,
+      message: `Confirmed ${successCount} notifications, ${failCount} failed`,
+      results
+    };
+  }
+
+  // ยกเลิก notification เมื่อ sensor กลับมาเชื่อมต่อปกติ
+  async cancelSensorAlert(patient_id: number, sensor_type_id: number): Promise<void> {
+    const existingNotification = this.notifications.find(
+      (n) =>
+        n.patient_id === patient_id &&
+        n.sensor_type_id === sensor_type_id &&
+        n.status === NotificationStatus.UNREAD,
+    );
+
+    if (existingNotification) {
+      // เปลี่ยนสถานะเป็น READ (ยกเลิก)
+      existingNotification.status = NotificationStatus.READ;
+      existingNotification.updated_at = new Date();
+
+      // ส่ง callback เพื่ออัปเดต real-time
+      if (this.onNotificationCreated) {
+        this.onNotificationCreated(existingNotification);
+      }
+    }
+  }
+
+  // ตรวจสอบเงื่อนไขการสร้าง notification ตาม setting
+  private shouldCreateNotification(
+    sensorValue: any,
+    alertType: string,
+    setting: any,
+  ): boolean {
+    // ตรวจสอบเงื่อนไข threshold
+    return this.checkThresholdCondition(sensorValue, alertType, setting);
+  }
+
+  // ตรวจสอบเงื่อนไข threshold
+  private checkThresholdCondition(
+    sensorValue: any,
+    alertType: string,
+    setting: any,
+  ): boolean {
+    // กรณี sensor หลุดการเชื่อมต่อ (ค่า = -1)
+    if (sensorValue === -1) {
+      return true; // ให้แจ้งเตือนทุกครั้งเมื่อ sensor หลุด
+    }
+
+    const config = setting.config || {};
+
+    switch (setting.sensor_type_id) {
+      case 1: // BedSensor - แจ้งเตือนเฉพาะเมื่อมี event ที่ผิดปกติ
+        return sensorValue !== 3; // ถ้าไม่ใช่ค่า 3 (ปกติ) ให้แจ้งเตือน
+      case 2: // SpO2
+        return sensorValue < (config.threshold_low || 95);
+      case 3: // HeartRate
+        return (
+          sensorValue < (config.threshold_low || 60) ||
+          sensorValue > (config.threshold_high || 100)
+        );
+      default:
+        return true;
+    }
+  }
+}

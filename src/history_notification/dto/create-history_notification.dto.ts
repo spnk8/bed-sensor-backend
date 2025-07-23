@@ -1,5 +1,4 @@
 export class CreateHistoryNotificationDto {
-  Id: number;
   Patient_Id: number;
   Noti_time: string;
   Noti_type: string;

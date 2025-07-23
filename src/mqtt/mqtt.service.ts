@@ -41,6 +41,33 @@ export class MqttService implements OnModuleInit {
     return this.vitalMap.get(pid)?.get(sid) ?? -1;
   }
 
+  // เพิ่มฟังก์ชันเพื่อตรวจสอบสถานะการเชื่อมต่อ
+  isConnected(): boolean {
+    return this.client?.connected || false;
+  }
+
+  // เพิ่มฟังก์ชันเพื่อดูสถานะ binding
+  getConnectionInfo(): {
+    connected: boolean;
+    bindingsCount: number;
+    patientsCount: number;
+    vitalsData: Array<{ patientId: number; vitals: Record<number, number> }>;
+  } {
+    const vitalsData = Array.from(this.vitalMap.entries()).map(
+      ([patientId, vitals]) => ({
+        patientId,
+        vitals: Object.fromEntries(vitals.entries()),
+      }),
+    );
+
+    return {
+      connected: this.isConnected(),
+      bindingsCount: this.binding.size,
+      patientsCount: this.vitalMap.size,
+      vitalsData,
+    };
+  }
+
   async reloadSensorSubscriptions() {
     await this.buildBindings();
     if (!this.client?.connected) return;
