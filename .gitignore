@@ -15,6 +15,10 @@ lerna-debug.log*
 # OS
 .DS_Store
 
+# Environment variables
+.env
+.env.*
+
 # Tests
 /coverage
 /.nyc_output

@@ -1,7 +1,6 @@
 export class CreateHistoryNotificationDto {
-  Id: number;
   Patient_Id: number;
-  Noti_time: string;
+  Noti_time: Date; // ✅ เปลี่ยนจาก string เป็น Date
   Noti_type: string;
   Noti_desc: string;
   Noti_id: number;

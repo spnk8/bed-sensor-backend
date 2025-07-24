@@ -16,12 +16,19 @@ export class SensorsService {
     private profileRepository: Repository<SensorProfile>,
   ) {}
 
-  findAll() {
-    return this.sensorRepository.find();
+  async findAll() {
+    const result = await this.sensorRepository.find({
+      relations: ['patient'],
+    });
+    console.log('Sensors with patient relations:', result);
+    return result;
   }
 
   findOneByID(id: number) {
-    return this.sensorRepository.findOneBy({ id });
+    return this.sensorRepository.findOne({
+      where: { id },
+      relations: ['patient'],
+    });
   }
 
   async create(createDto: CreateSensorDto): Promise<Sensor> {

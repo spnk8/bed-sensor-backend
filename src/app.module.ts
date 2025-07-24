@@ -30,16 +30,19 @@ import { SensorTemplatesModule } from './sensor-template/sensor-template.module'
 import { LlmModule } from './llm/llm.module';
 import { MqttModule } from './mqtt/mqtt.module';
 import { HistoryNotificationModule } from './history_notification/history_notification.module';
+import { NotificationSettingModule } from './notification-setting/notification-setting.module';
+import { NotificationModule } from './notification/notification.module';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRoot({
       type: 'mysql',
-      host: 'localhost',
-      port: 3306,
-      username: 'root',
-      password: '',
-      database: '8bits',
+      host: process.env.DB_HOST || 'localhost',
+      port: parseInt(process.env.DB_PORT || '3306'),
+      username: process.env.DB_USERNAME || 'root',
+      password: process.env.DB_PASSWORD || '',
+      database: process.env.DB_DATABASE || '8bits',
       autoLoadEntities: true,
       synchronize: false,
     }),
@@ -62,7 +65,8 @@ import { HistoryNotificationModule } from './history_notification/history_notifi
     ProfileModule,
     MqttModule,
     HistoryNotificationModule,
-    ConfigModule.forRoot({ isGlobal: true }),
+    NotificationSettingModule,
+    NotificationModule,
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'),
       serveRoot: '/uploads/',

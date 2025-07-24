@@ -45,12 +45,14 @@ export class ProfileService {
 
   async getProfileByID(id: number): Promise<Profile> {
     const profile = await this.profilesRepository.findOneBy({ id: id });
+    console.log('Finding profile with ID:', id);
     console.log('Profile:', profile);
+    
     if (!profile) {
       throw new Error(`User with id ${id} not found`);
     }
 
-    if (profile.photo) {
+    if (profile.photo && !profile.photo.startsWith('http')) {
       const baseUrl =
         this.configService.get<string>('BASE_URL') ?? 'http://localhost:3000';
       profile.photo = `${baseUrl}${profile.photo}`;
@@ -88,7 +90,7 @@ export class ProfileService {
 
     // 🔹 ลบรูปเก่า (ถ้ามี)
     if (profile.photo) {
-      await this.deleteOldImage(profile.photo);
+      this.deleteOldImage(profile.photo);
     }
 
     // 🔹 อัปเดตรูปใหม่ในฐานข้อมูล
@@ -101,7 +103,7 @@ export class ProfileService {
     return updatedProfile;
   }
 
-  async deleteOldImage(oldImagePath: string) {
+  deleteOldImage(oldImagePath: string) {
     if (!oldImagePath) return;
 
     const imagePath = path.join(

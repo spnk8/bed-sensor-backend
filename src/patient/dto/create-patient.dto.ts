@@ -31,7 +31,7 @@ export class CreatePatientDto {
   telFam: string;
 
   @ApiProperty({
-    example: '/uploads/patient123.jpg',
+    example: '/uploads/patient/patient123.jpg',
     description: 'Patient image path',
   })
   image: string;
