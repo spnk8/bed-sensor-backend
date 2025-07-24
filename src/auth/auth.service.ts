@@ -14,7 +14,7 @@ export class AuthService {
     user_password: string,
   ): Promise<{ access_token: string; data: any }> {
     console.log('Login attempt for user:', user_name);
-    
+
     const user = await this.usersService.getUserByUsername(user_name);
     if (!user || !user.user_password) {
       console.log('User not found or no password:', user_name);
@@ -23,22 +23,22 @@ export class AuthService {
 
     console.log('User found, checking password...');
     console.log('Password hash:', user.user_password.substring(0, 20) + '...');
-    
+
     const isPasswordValid = await bcrypt.compare(
       user_password,
       user.user_password,
     );
-    
+
     console.log('Password valid:', isPasswordValid);
-    
+
     if (!isPasswordValid) {
       console.log('Invalid password for user:', user_name);
       throw new UnauthorizedException('Invalid credentials');
     }
-    
+
     console.log('Login successful for user:', user_name);
     const payload = { sub: user.id, user_name: user.user_name };
-    
+
     // 🔒 ลบรหัสผ่านออกจาก response ก่อนส่งกลับ
     const userResponse = {
       id: user.id,
@@ -54,7 +54,7 @@ export class AuthService {
       roles_code: user.roles_code,
       // ไม่รวม user_password
     };
-    
+
     return {
       access_token: await this.jwtService.signAsync(payload),
       data: userResponse,

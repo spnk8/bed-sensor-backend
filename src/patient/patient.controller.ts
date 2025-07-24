@@ -102,13 +102,13 @@ export class PatientController {
     const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
     const fileExtension = file.originalname.split('.').pop();
     const filename = `${uniqueSuffix}.${fileExtension}`;
-    
+
     // 🔹 สร้างโฟลเดอร์ patient ถ้าไม่มี
     const patientDir = './uploads/patient';
     if (!fs.existsSync(patientDir)) {
       fs.mkdirSync(patientDir, { recursive: true });
     }
-    
+
     // 🔹 เขียนไฟล์จาก memory buffer ลงดิสก์
     const finalFilePath = `/uploads/patient/${filename}`;
     fs.writeFileSync(`./uploads/patient/${filename}`, file.buffer);

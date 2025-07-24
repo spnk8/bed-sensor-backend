@@ -47,7 +47,7 @@ export class ProfileService {
     const profile = await this.profilesRepository.findOneBy({ id: id });
     console.log('Finding profile with ID:', id);
     console.log('Profile:', profile);
-    
+
     if (!profile) {
       throw new Error(`User with id ${id} not found`);
     }

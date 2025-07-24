@@ -111,8 +111,11 @@ export class NotificationGateway
 
     // ส่งไปยัง room ต่าง ๆ
     await this.broadcastNotification(notification);
-    await this.sendNotificationToRoom(`patient_${alertData.patient_id}`, notification);
-    
+    await this.sendNotificationToRoom(
+      `patient_${alertData.patient_id}`,
+      notification,
+    );
+
     if (alertData.user_id) {
       await this.sendNotificationToUser(alertData.user_id, notification);
     }

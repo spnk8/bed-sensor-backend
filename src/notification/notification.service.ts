@@ -35,13 +35,20 @@ export class NotificationService {
 
   // เพิ่ม callback สำหรับ real-time notification
   private onNotificationCreated?: (notification: NotificationItem) => void;
-  private onNotificationConfirmed?: (patientId: number, sensorTypeId: number) => void;
+  private onNotificationConfirmed?: (
+    patientId: number,
+    sensorTypeId: number,
+  ) => void;
 
-  setNotificationCreatedCallback(callback: (notification: NotificationItem) => void) {
+  setNotificationCreatedCallback(
+    callback: (notification: NotificationItem) => void,
+  ) {
     this.onNotificationCreated = callback;
   }
 
-  setNotificationConfirmedCallback(callback: (patientId: number, sensorTypeId: number) => void) {
+  setNotificationConfirmedCallback(
+    callback: (patientId: number, sensorTypeId: number) => void,
+  ) {
     this.onNotificationConfirmed = callback;
   }
 
@@ -71,32 +78,34 @@ export class NotificationService {
   }
 
   async findOne(id: number): Promise<NotificationItem | null> {
-    return this.notifications.find(n => n.id === id) || null;
+    return this.notifications.find((n) => n.id === id) || null;
   }
 
   async findByPatientId(patient_id: number): Promise<NotificationItem[]> {
-    return this.notifications.filter(n => n.patient_id === patient_id);
+    return this.notifications.filter((n) => n.patient_id === patient_id);
   }
 
   async findByUserId(user_id: number): Promise<NotificationItem[]> {
-    return this.notifications.filter(n => n.user_id === user_id);
+    return this.notifications.filter((n) => n.user_id === user_id);
   }
 
   async findByStatus(status: NotificationStatus): Promise<NotificationItem[]> {
-    return this.notifications.filter(n => n.status === status);
+    return this.notifications.filter((n) => n.status === status);
   }
 
   async getUnreadCount(user_id?: number): Promise<number> {
     if (user_id) {
-      return this.notifications.filter(n => 
-        n.status === NotificationStatus.UNREAD && n.user_id === user_id
+      return this.notifications.filter(
+        (n) => n.status === NotificationStatus.UNREAD && n.user_id === user_id,
       ).length;
     }
-    return this.notifications.filter(n => n.status === NotificationStatus.UNREAD).length;
+    return this.notifications.filter(
+      (n) => n.status === NotificationStatus.UNREAD,
+    ).length;
   }
 
   async markAsRead(id: number): Promise<void> {
-    const notification = this.notifications.find(n => n.id === id);
+    const notification = this.notifications.find((n) => n.id === id);
     if (notification) {
       notification.status = NotificationStatus.READ;
       notification.updated_at = new Date();
@@ -104,7 +113,7 @@ export class NotificationService {
   }
 
   async markAsReadByIds(ids: number[]): Promise<void> {
-    this.notifications.forEach(notification => {
+    this.notifications.forEach((notification) => {
       if (ids.includes(notification.id)) {
         notification.status = NotificationStatus.READ;
         notification.updated_at = new Date();
@@ -113,7 +122,7 @@ export class NotificationService {
   }
 
   async markAllAsRead(user_id?: number): Promise<void> {
-    this.notifications.forEach(notification => {
+    this.notifications.forEach((notification) => {
       if (notification.status === NotificationStatus.UNREAD) {
         if (!user_id || notification.user_id === user_id) {
           notification.status = NotificationStatus.READ;
@@ -124,15 +133,18 @@ export class NotificationService {
   }
 
   async dismiss(id: number): Promise<void> {
-    const notification = this.notifications.find(n => n.id === id);
+    const notification = this.notifications.find((n) => n.id === id);
     if (notification) {
       notification.status = NotificationStatus.DISMISSED;
       notification.updated_at = new Date();
     }
   }
 
-  async update(id: number, updateNotificationDto: UpdateNotificationDto): Promise<void> {
-    const notification = this.notifications.find(n => n.id === id);
+  async update(
+    id: number,
+    updateNotificationDto: UpdateNotificationDto,
+  ): Promise<void> {
+    const notification = this.notifications.find((n) => n.id === id);
     if (notification) {
       Object.assign(notification, updateNotificationDto);
       notification.updated_at = new Date();
@@ -140,7 +152,7 @@ export class NotificationService {
   }
 
   async remove(id: number): Promise<void> {
-    const index = this.notifications.findIndex(n => n.id === id);
+    const index = this.notifications.findIndex((n) => n.id === id);
     if (index !== -1) {
       this.notifications.splice(index, 1);
     }
@@ -150,16 +162,18 @@ export class NotificationService {
   clearOldNotifications(olderThanHours: number = 24): void {
     const cutoffTime = new Date();
     cutoffTime.setHours(cutoffTime.getHours() - olderThanHours);
-    
-    this.notifications = this.notifications.filter(n => 
-      n.created_at > cutoffTime
+
+    this.notifications = this.notifications.filter(
+      (n) => n.created_at > cutoffTime,
     );
   }
 
   // Get memory usage info
   getMemoryInfo(): { count: number; estimatedSizeKB: number } {
     const count = this.notifications.length;
-    const estimatedSizeKB = Math.round((JSON.stringify(this.notifications).length / 1024));
+    const estimatedSizeKB = Math.round(
+      JSON.stringify(this.notifications).length / 1024,
+    );
     return { count, estimatedSizeKB };
   }
 
@@ -190,10 +204,11 @@ export class NotificationService {
     }
 
     // ตรวจสอบ notification setting ของ patient และ sensor type นี้
-    const setting = await this.notificationSettingService.findByPatientAndSensorType(
-      patient_id,
-      sensor_type_id,
-    );
+    const setting =
+      await this.notificationSettingService.findByPatientAndSensorType(
+        patient_id,
+        sensor_type_id,
+      );
 
     // ถ้าไม่มี setting หรือ setting ปิดการแจ้งเตือน ไม่สร้าง notification
     if (!setting || !setting.enabled) {
@@ -264,8 +279,11 @@ export class NotificationService {
   }
 
   // ยืนยัน notification และบันทึกลง history
-  async confirmNotification(id: number, user_id?: number): Promise<{ success: boolean; message: string }> {
-    const notification = this.notifications.find(n => n.id === id);
+  async confirmNotification(
+    id: number,
+    user_id?: number,
+  ): Promise<{ success: boolean; message: string }> {
+    const notification = this.notifications.find((n) => n.id === id);
     if (!notification) {
       return { success: false, message: 'Notification not found' };
     }
@@ -302,7 +320,10 @@ export class NotificationService {
         this.onNotificationConfirmed(patientId, sensorTypeId);
       }
 
-      return { success: true, message: 'Notification confirmed and saved to history' };
+      return {
+        success: true,
+        message: 'Notification confirmed and saved to history',
+      };
     } catch (error) {
       console.error('Error confirming notification:', error);
       return { success: false, message: 'Failed to confirm notification' };
@@ -310,26 +331,33 @@ export class NotificationService {
   }
 
   // ยืนยัน notification หลายรายการพร้อมกัน
-  async confirmNotificationsBulk(ids: number[], user_id?: number): Promise<{ success: boolean; message: string; results: any[] }> {
-    const results: Array<{ id: number; success: boolean; message: string }> = [];
-    
+  async confirmNotificationsBulk(
+    ids: number[],
+    user_id?: number,
+  ): Promise<{ success: boolean; message: string; results: any[] }> {
+    const results: Array<{ id: number; success: boolean; message: string }> =
+      [];
+
     for (const id of ids) {
       const result = await this.confirmNotification(id, user_id);
       results.push({ id, ...result });
     }
 
-    const successCount = results.filter(r => r.success).length;
-    const failCount = results.filter(r => !r.success).length;
+    const successCount = results.filter((r) => r.success).length;
+    const failCount = results.filter((r) => !r.success).length;
 
     return {
       success: failCount === 0,
       message: `Confirmed ${successCount} notifications, ${failCount} failed`,
-      results
+      results,
     };
   }
 
   // ยกเลิก notification เมื่อ sensor กลับมาเชื่อมต่อปกติ
-  async cancelSensorAlert(patient_id: number, sensor_type_id: number): Promise<void> {
+  async cancelSensorAlert(
+    patient_id: number,
+    sensor_type_id: number,
+  ): Promise<void> {
     const existingNotification = this.notifications.find(
       (n) =>
         n.patient_id === patient_id &&

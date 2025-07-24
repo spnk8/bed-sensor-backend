@@ -75,7 +75,7 @@ export class PatientService {
       // 🔹 รองรับทั้ง path เก่าและใหม่
       const relativePath = patient.image.replace('/uploads/', '');
       let imagePath: string;
-      
+
       if (relativePath.startsWith('patient/')) {
         // ไฟล์ใหม่ในโฟลเดอร์ patient
         imagePath = path.join(__dirname, '../../uploads', relativePath);
@@ -83,7 +83,7 @@ export class PatientService {
         // ไฟล์เก่าใน root uploads
         imagePath = path.join(__dirname, '../../uploads', relativePath);
       }
-      
+
       if (fs.existsSync(imagePath)) {
         fs.unlinkSync(imagePath);
       }
@@ -129,13 +129,17 @@ export class PatientService {
     // 🔹 รองรับทั้ง path เก่าและใหม่
     const relativePath = oldImagePath.replace('/uploads/', '');
     let imagePath: string;
-    
+
     if (relativePath.startsWith('patient/')) {
       // ไฟล์ใหม่ในโฟลเดอร์ patient
       imagePath = path.join(__dirname, '../../uploads', relativePath);
     } else {
       // ไฟล์เก่าใน root uploads - ใช้ basename เพื่อความปลอดภัย
-      imagePath = path.join(__dirname, '../../uploads', path.basename(oldImagePath));
+      imagePath = path.join(
+        __dirname,
+        '../../uploads',
+        path.basename(oldImagePath),
+      );
     }
 
     fs.access(imagePath, fs.constants.F_OK, (err) => {

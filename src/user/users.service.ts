@@ -21,7 +21,7 @@ export class UsersService {
   // Method to migrate existing plain text passwords to hashed passwords
   async migrateExistingPasswords(): Promise<void> {
     const users = await this.usersRepository.find();
-    
+
     for (const user of users) {
       // Check if password is already hashed (bcrypt hashes start with $2b$)
       if (user.user_password && !user.user_password.startsWith('$2b$')) {

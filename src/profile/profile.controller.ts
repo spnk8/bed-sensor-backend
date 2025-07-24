@@ -85,13 +85,13 @@ export class ProfileController {
     const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
     const fileExtension = file.originalname.split('.').pop();
     const filename = `${uniqueSuffix}.${fileExtension}`;
-    
+
     // 🔹 สร้างโฟลเดอร์ profile ถ้าไม่มี
     const profileDir = './uploads/profile';
     if (!fs.existsSync(profileDir)) {
       fs.mkdirSync(profileDir, { recursive: true });
     }
-    
+
     // 🔹 เขียนไฟล์จาก memory buffer ลงดิสก์
     const finalFilePath = `/uploads/profile/${filename}`;
     fs.writeFileSync(`./uploads/profile/${filename}`, file.buffer);
