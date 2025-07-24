@@ -1,10 +1,9 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { User } from './entities/user.entity';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { InjectRepository } from '@nestjs/typeorm';
-import { IsNull, Repository } from 'typeorm';
-import * as bcrypt from 'bcrypt';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class UsersService {
@@ -48,7 +47,7 @@ export class UsersService {
     private usersRepository: Repository<User>,
   ) {}
 
-  createUser(createUserDto: CreateUserDto): Promise<User> {
+  async createUser(createUserDto: CreateUserDto): Promise<User> {
     return this.usersRepository.save(createUserDto);
   }
 
@@ -67,8 +66,8 @@ export class UsersService {
   // getAllUsers(): User[] {
   //   return this.users;
   // }
-  getUserById(id: number): Promise<User | null> {
-    const user = this.usersRepository.findOneBy({ id: id });
+  async getUserById(id: number): Promise<User | null> {
+    const user = await this.usersRepository.findOneBy({ id: id });
     if (!user) {
       throw new Error(`User with id ${id} not found`);
     }
