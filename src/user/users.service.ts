@@ -46,10 +46,43 @@ export class UsersService {
   }
 
   getAllUsers(): Promise<User[]> {
-    return this.usersRepository.find();
+    return this.usersRepository.find({
+      select: {
+        id: true,
+        profile_id: true,
+        sites_id: true,
+        user_name: true,
+        name: true,
+        last_name: true,
+        build_id: true,
+        status: true,
+        role_id: true,
+        floor_id: true,
+        roles_code: true,
+        // 🔒 ไม่ส่งรหัสผ่านกลับไป frontend
+        user_password: false,
+      },
+    });
   }
   async getUserById(id: number): Promise<User | null> {
-    const user = await this.usersRepository.findOneBy({ id: id });
+    const user = await this.usersRepository.findOne({
+      where: { id: id },
+      select: {
+        id: true,
+        profile_id: true,
+        sites_id: true,
+        user_name: true,
+        name: true,
+        last_name: true,
+        build_id: true,
+        status: true,
+        role_id: true,
+        floor_id: true,
+        roles_code: true,
+        // 🔒 ไม่ส่งรหัสผ่านกลับไป frontend
+        user_password: false,
+      },
+    });
     if (!user) {
       throw new Error(`User with id ${id} not found`);
     }
@@ -57,12 +90,13 @@ export class UsersService {
   }
 
   async getUserByUsername(username: string) {
-    console.log(username);
+    console.log('Looking for user:', username);
     const user = await this.usersRepository.findOneBy({ user_name: username });
     if (!user) {
-      throw new Error(`User with id ${username} not found`);
+      console.log('User not found:', username);
+      return null; // Return null instead of throwing error
     }
-    console.log(user.user_name);
+    console.log('Found user:', user.user_name);
     return user;
   }
   async updateUser(id: number, updateUserDto: UpdateUserDto) {
