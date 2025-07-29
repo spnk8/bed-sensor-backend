@@ -64,4 +64,16 @@ export class UsersController {
   remove(@Param('id') id: string) {
     return this.usersService.deleteUser(Number(id));
   }
+
+  @Post('migrate-passwords')
+  @ApiOperation({
+    summary: 'Migrate existing plain text passwords to hashed passwords',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Password migration completed successfully.',
+  })
+  migratePasswords() {
+    return this.usersService.migrateExistingPasswords();
+  }
 }

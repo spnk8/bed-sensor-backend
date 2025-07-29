@@ -9,7 +9,9 @@ describe('HistoryNotificationService', () => {
       providers: [HistoryNotificationService],
     }).compile();
 
-    service = module.get<HistoryNotificationService>(HistoryNotificationService);
+    service = module.get<HistoryNotificationService>(
+      HistoryNotificationService,
+    );
   });
 
   it('should be defined', () => {

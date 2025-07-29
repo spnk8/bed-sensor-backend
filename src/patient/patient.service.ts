@@ -5,6 +5,8 @@ import { Patient } from './entities/patient.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ConfigService } from '@nestjs/config';
+import { MqttService } from '../mqtt/mqtt.service';
+import { NotificationSettingService } from '../notification-setting/notification-setting.service';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -14,63 +16,25 @@ export class PatientService {
     @InjectRepository(Patient)
     private patientsRepository: Repository<Patient>,
     private readonly configService: ConfigService,
-  ) {
-    this.startMonitoring();
-  }
+    private readonly mqttService: MqttService,
+    private readonly notificationSettingService: NotificationSettingService,
+  ) {}
 
-  private evaluateStatus(oxygen: number, heartRate: number): number {
-    const settings = {
-      heartRate: { minValue: 60, maxValue: 100 },
-      oxygen: { minValue: 90 },
-    };
+  async create(createPatientDto: CreatePatientDto): Promise<Patient> {
+    // สร้าง patient ใหม่
+    const newPatient = await this.patientsRepository.save(createPatientDto);
 
-    const oxygenLow = oxygen < settings.oxygen.minValue;
-    const heartRateAbnormal =
-      heartRate < settings.heartRate.minValue ||
-      heartRate > settings.heartRate.maxValue;
+    // สร้าง notification settings เริ่มต้นสำหรับ patient ใหม่
+    try {
+      await this.notificationSettingService.createDefaultNotificationSettings(
+        newPatient.patient_id,
+      );
+    } catch (error) {
+      console.error('❌ Error creating default notification settings:', error);
+      // ไม่ throw error เพราะไม่ต้องการให้การสร้าง patient ล้มเหลว
+    }
 
-    return oxygenLow || heartRateAbnormal ? 1 : 0;
-  }
-
-  private async startMonitoring() {
-    setInterval(async () => {
-      const patients = await this.patientsRepository.find();
-
-      for (const patient of patients) {
-        if (!patient.patient_id) continue;
-
-        const newOxygen = this.getRandomValue(patient.oxygen, 80, 100);
-        const newHeartRate = this.getRandomValue(patient.heartRate, 60, 120);
-        const newStatus = this.evaluateStatus(newOxygen, newHeartRate);
-
-        const updatedPatient = {
-          ...patient,
-          oxygen: newOxygen,
-          heartRate: newHeartRate,
-          status: newStatus, // ✅ ใส่ status ที่ประเมินแล้ว
-          updated_date: new Date(),
-        };
-
-        try {
-          await this.patientsRepository.save(updatedPatient);
-        } catch (error) {
-          console.error(
-            `❌ Failed to update patient ID ${patient.patient_id}:`,
-            error,
-          );
-        }
-      }
-    }, 1000);
-  }
-
-  private getRandomValue(current: number, min: number, max: number): number {
-    const change = Math.floor(Math.random() * 5) - 2;
-    const newValue = current + change;
-    return Math.min(max, Math.max(min, newValue));
-  }
-
-  create(createPatientDto: CreatePatientDto): Promise<Patient> {
-    return this.patientsRepository.save(createPatientDto);
+    return newPatient;
   }
 
   getAllPatient(): Promise<Patient[]> {
@@ -95,8 +59,10 @@ export class PatientService {
     return patient;
   }
 
-  updatePatient(id: number, updatePatientDto: UpdatePatientDto) {
-    return this.patientsRepository.update(id, updatePatientDto);
+  async updatePatient(id: number, updatePatientDto: UpdatePatientDto) {
+    const result = await this.patientsRepository.update(id, updatePatientDto);
+    await this.mqttService.reloadSensorSubscriptions(); // ต้องมีบรรทัดนี้
+    return result;
   }
 
   async deletePatient(patient_id: number): Promise<void> {
@@ -105,16 +71,29 @@ export class PatientService {
       throw new NotFoundException(`Patient with id ${patient_id} not found`);
     }
 
-    // ✅ ตรวจสอบว่ามีรูปไหม และลบออกจากเซิร์ฟเวอร์
     if (patient.image) {
-      const imagePath = path.join(
-        __dirname,
-        '../../uploads',
-        patient.image.replace('/uploads/', ''),
-      );
+      // 🔹 รองรับทั้ง path เก่าและใหม่
+      const relativePath = patient.image.replace('/uploads/', '');
+      let imagePath: string;
+
+      if (relativePath.startsWith('patient/')) {
+        // ไฟล์ใหม่ในโฟลเดอร์ patient
+        imagePath = path.join(__dirname, '../../uploads', relativePath);
+      } else {
+        // ไฟล์เก่าใน root uploads
+        imagePath = path.join(__dirname, '../../uploads', relativePath);
+      }
+
       if (fs.existsSync(imagePath)) {
         fs.unlinkSync(imagePath);
       }
+    }
+
+    // ลบ notification settings ของ patient
+    try {
+      await this.notificationSettingService.removeByPatientId(patient_id);
+    } catch (error) {
+      console.error('❌ Error removing notification settings:', error);
     }
 
     await this.patientsRepository.remove(patient);
@@ -131,7 +110,7 @@ export class PatientService {
 
     // 🔹 ลบรูปเก่า (ถ้ามี)
     if (patient.image) {
-      await this.deleteOldImage(patient.image);
+      this.deleteOldImage(patient.image);
     }
 
     // 🔹 อัปเดตรูปใหม่ในฐานข้อมูล
@@ -144,14 +123,24 @@ export class PatientService {
     return updatedPatient;
   }
 
-  async deleteOldImage(oldImagePath: string) {
+  deleteOldImage(oldImagePath: string) {
     if (!oldImagePath) return;
 
-    const imagePath = path.join(
-      __dirname,
-      '../../uploads',
-      path.basename(oldImagePath),
-    );
+    // 🔹 รองรับทั้ง path เก่าและใหม่
+    const relativePath = oldImagePath.replace('/uploads/', '');
+    let imagePath: string;
+
+    if (relativePath.startsWith('patient/')) {
+      // ไฟล์ใหม่ในโฟลเดอร์ patient
+      imagePath = path.join(__dirname, '../../uploads', relativePath);
+    } else {
+      // ไฟล์เก่าใน root uploads - ใช้ basename เพื่อความปลอดภัย
+      imagePath = path.join(
+        __dirname,
+        '../../uploads',
+        path.basename(oldImagePath),
+      );
+    }
 
     fs.access(imagePath, fs.constants.F_OK, (err) => {
       if (!err) {

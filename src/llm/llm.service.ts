@@ -29,7 +29,6 @@ export class LlmService {
       prompt,
       stream: false, // สำคัญ: ปิด stream เพื่อให้ NestJS อ่านง่าย
     });
-
     return response.data.response;
   }
 }

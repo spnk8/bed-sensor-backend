@@ -1,11 +1,21 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+} from '@nestjs/common';
 import { HistoryNotificationService } from './history_notification.service';
 import { CreateHistoryNotificationDto } from './dto/create-history_notification.dto';
 import { UpdateHistoryNotificationDto } from './dto/update-history_notification.dto';
 
 @Controller('history-notification')
 export class HistoryNotificationController {
-  constructor(private readonly historyNotificationService: HistoryNotificationService) {}
+  constructor(
+    private readonly historyNotificationService: HistoryNotificationService,
+  ) {}
 
   @Post()
   create(@Body() createHistoryNotificationDto: CreateHistoryNotificationDto) {
