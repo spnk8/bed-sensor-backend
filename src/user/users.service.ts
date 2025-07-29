@@ -3,7 +3,7 @@ import { User } from './entities/user.entity';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Repository,In } from 'typeorm';
 import * as bcrypt from 'bcryptjs';
 
 @Injectable()
@@ -116,4 +116,29 @@ export class UsersService {
     }
     return this.usersRepository.remove(user);
   }
+
+    async getUsersBySite(site_id: string) {
+    console.log('Looking for users from:', site_id);
+    const users = await this.usersRepository.find({ where: { sites_id: Number(site_id), role_id: In([1, 4, 5]) } });
+    if (!users) {
+      console.log('Users not found:', site_id);
+      return null; // Return null instead of throwing error
+    }
+    console.log('Found users from :', site_id+users);
+    return users;
+  }
+
+    async getNurseBySite(site_id: string) {
+    console.log('Looking for users from:', site_id);
+    const users = await this.usersRepository.find({ where: { sites_id: Number(site_id), role_id: In([1,4]) } });
+    if (!users) {
+      console.log('Users not found:', site_id);
+      return null; // Return null instead of throwing error
+    }
+    console.log('Found users from :', site_id+users);
+    return users;
+  }
 }
+
+
+
