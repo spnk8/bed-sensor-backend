@@ -36,7 +36,7 @@ export class MqttService implements OnModuleInit {
       }
     }
 
-    this.client = mqtt.connect('mqtt:192.168.50.248:1883', {
+    this.client = mqtt.connect('mqtt:192.168.0.248:1883', {
       clientId: 'nestjs_' + Math.random().toString(16).substr(2, 8),
       username: 'web',
       password: 'BfXqj5Fx',
@@ -66,7 +66,7 @@ export class MqttService implements OnModuleInit {
       try {
         const mac = topic.split('/')[1];
         const raw = payload.toString().trim();
-        const position = parseInt(raw, 10);
+        const position = parseInt(raw, 10)+ 1;
 
         if (isNaN(position)) {
           console.warn(
@@ -74,7 +74,7 @@ export class MqttService implements OnModuleInit {
           );
           return;
         }
-
+        //console.log(`📩 Received position from MAC ${mac}: ${position}, after adding 1: ${position}`);
         const patientId = this.macToPatientIdMap.get(mac);
         if (patientId) {
           this.patientPositionMap.set(patientId, position);
