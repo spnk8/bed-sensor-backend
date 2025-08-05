@@ -53,7 +53,7 @@ export class UpdateSiteDto extends PartialType(CreateSiteDto) {
     description: 'Global site ID',
     required: false,
   })
-  site_global?: string;
+  site_global?: number;
 
   @ApiProperty({
     example: '2025-05-27T09:00:00Z',

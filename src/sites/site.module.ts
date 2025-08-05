@@ -8,6 +8,5 @@ import { SiteController } from './site.controller';
   imports: [TypeOrmModule.forFeature([Site])],
   controllers: [SiteController],
   providers: [SiteService],
-  exports: [SiteService, TypeOrmModule],
 })
 export class SiteModule {}

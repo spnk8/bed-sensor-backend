@@ -55,5 +55,5 @@ export class CreateSiteDto {
   })
   @IsOptional()
   @IsString()
-  site_global?: string;
+  site_global?: number;
 }
