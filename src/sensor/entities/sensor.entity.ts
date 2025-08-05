@@ -20,18 +20,16 @@ export class Sensor {
     name: 'patient_id',
     type: 'int',
     nullable: true,
-    insert: false,
-    update: false,
   })
-  readonly patientId: number | null;
+  patient_id: number | null;
   @Column()
   mac: string;
   @Column()
   name: string;
   @Column({ name: 'description', nullable: true })
-  desc?: string;
+  desc: string;
   @Column({ nullable: true })
-  hash?: string;
+  hash: string;
   @Column()
   sensorType_Id: number;
   @OneToOne(() => SensorProfile, (profile) => profile.sensor)

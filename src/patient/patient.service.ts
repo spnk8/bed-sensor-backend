@@ -9,12 +9,14 @@ import { MqttService } from '../mqtt/mqtt.service';
 import { NotificationSettingService } from '../notification-setting/notification-setting.service';
 import * as fs from 'fs';
 import * as path from 'path';
+import { SensorsService } from 'src/sensor/sensor.service';
 
 @Injectable()
 export class PatientService {
   constructor(
     @InjectRepository(Patient)
     private patientsRepository: Repository<Patient>,
+    private sensorRepository: SensorsService,
     private readonly configService: ConfigService,
     private readonly mqttService: MqttService,
     private readonly notificationSettingService: NotificationSettingService,
@@ -60,10 +62,30 @@ export class PatientService {
   }
 
   async updatePatient(id: number, updatePatientDto: UpdatePatientDto) {
-    const result = await this.patientsRepository.update(id, updatePatientDto);
-    await this.mqttService.reloadSensorSubscriptions(); // ต้องมีบรรทัดนี้
+    const { sensor_id, ...patientData } = updatePatientDto;
+    // อัปเดตเฉพาะข้อมูล patient
+    const result = await this.patientsRepository.update(id, patientData);
+    const sensor = await this.sensorRepository.findOneByID(sensor_id || 0);
+    // ถ้ามีการส่ง sensors มา
+    if (sensor) {
+      // หา patient instance ตัวจริงสำหรับใช้ผูก
+      const patient = await this.patientsRepository.findOneBy({
+        patient_id: id,
+      });
+      // ผูกเซนเซอร์ใหม่
+      await this.sensorRepository.update(sensor.id, {
+        patient_id: patient?.patient_id || null,
+        patient: patient!,
+      });
+    }
+    await this.mqttService.reloadSensorSubscriptions(); // รีโหลด MQTT
     return result;
   }
+
+  // async updatePatient(id: number, updatePatientDto: UpdatePatientDto) {
+  //   await this.mqttService.reloadSensorSubscriptions(); // ต้องมีบรรทัดนี้
+  //   return this.patientsRepository.update(id, updatePatientDto);
+  // }
 
   async deletePatient(patient_id: number): Promise<void> {
     const patient = await this.patientsRepository.findOneBy({ patient_id });

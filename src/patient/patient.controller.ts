@@ -2,12 +2,12 @@ import {
   Controller,
   Get,
   Post,
-  Patch,
   Delete,
   Param,
   Body,
   UploadedFile,
   UseInterceptors,
+  Put,
 } from '@nestjs/common';
 import { PatientService } from './patient.service';
 import { CreatePatientDto } from './dto/create-patient.dto';
@@ -53,7 +53,7 @@ export class PatientController {
     return await this.patientService.create(createPatientDto);
   }
 
-  @Patch(':id')
+  @Put(':id')
   @ApiOperation({ summary: 'Update patient details' })
   @ApiParam({ name: 'id', type: Number, description: 'Patient ID' })
   @ApiResponse({ status: 200, description: 'Patient updated successfully' })
