@@ -1,9 +1,11 @@
+import { Building } from 'src/buildings/entities/building.entity';
 import {
   Entity,
   Column,
   PrimaryGeneratedColumn,
   CreateDateColumn,
   UpdateDateColumn,
+  OneToMany,
 } from 'typeorm';
 
 @Entity('sites')
@@ -36,5 +38,8 @@ export class Site {
   updated_at: Date;
 
   @Column({ type: 'int' })
-  site_global: string;
+  site_global: number;
+
+  @OneToMany(() => Building, (building) => building.site)
+  buildings: Building[];
 }
