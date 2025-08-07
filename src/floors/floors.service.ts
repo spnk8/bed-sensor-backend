@@ -15,7 +15,7 @@ export class FloorsService {
   create(createFloorDto: CreateFloorDto) {
   const floor = this.floorRepo.create({
     floor_name: createFloorDto.floor_name,
-    floor_name_th: createFloorDto.floor_name_th,
+    floor_name_en: createFloorDto.floor_name_en,
     remark: createFloorDto.remark,
     building: { id: createFloorDto.building_id },  
   });

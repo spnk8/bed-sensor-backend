@@ -5,7 +5,7 @@ export class CreateFloorDto {
   floor_name: string;
 
   @ApiProperty({ example: 'ชั้น 1' })
-  floor_name_th: string;
+  floor_name_en: string;
 
   @ApiProperty({ example: 'Near lobby', required: false })
   remark?: string;

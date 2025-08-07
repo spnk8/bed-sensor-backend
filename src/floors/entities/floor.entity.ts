@@ -18,7 +18,7 @@ export class Floor {
   floor_name: string;
 
   @Column({ length: 60 })
-  floor_name_th: string;
+  floor_name_en: string;
 
   @Column({ length: 255, nullable: true })
   remark: string;
