@@ -1,9 +1,11 @@
 import { IsString, IsOptional, IsNumber } from 'class-validator';
 
 export class CreateSensorDto {
+  @IsOptional()
   @IsString()
   mac: string;
 
+  @IsOptional()
   @IsString()
   name: string;
 
@@ -15,6 +17,11 @@ export class CreateSensorDto {
   @IsString()
   hash: string;
 
+  @IsOptional()
   @IsNumber()
   sensorType_Id: number;
+
+  @IsOptional()
+  @IsNumber()
+  patient_id?: number | null;
 }

@@ -7,6 +7,8 @@ import { Patient } from './entities/patient.entity';
 import { MqttModule } from '../mqtt/mqtt.module';
 import { NotificationSettingModule } from '../notification-setting/notification-setting.module';
 import { NotificationModule } from '../notification/notification.module';
+import { SensorsService } from 'src/sensor/sensor.service';
+import { SensorsModule } from 'src/sensor/sensor.module';
 
 @Module({
   imports: [
@@ -14,9 +16,10 @@ import { NotificationModule } from '../notification/notification.module';
     MqttModule,
     NotificationSettingModule,
     NotificationModule,
+    SensorsModule,
   ],
   controllers: [PatientController],
-  providers: [PatientService, PatientGateway],
+  providers: [PatientService, PatientGateway, SensorsService],
   exports: [PatientService, TypeOrmModule],
 })
 export class PatientModule {}

@@ -20,7 +20,7 @@ export class SensorsService {
     const result = await this.sensorRepository.find({
       relations: ['patient'],
     });
-    console.log('Sensors with patient relations:', result);
+    // console.log('Sensors with patient relations:', result); ลบๆๆๆๆๆ
     return result;
   }
 
@@ -50,13 +50,16 @@ export class SensorsService {
   }
 
   async update(id: number, updateDto: UpdateSensorDto): Promise<Sensor> {
-    const sensor = await this.sensorRepository.findOneBy({ id });
+    const sensor = await this.sensorRepository.findOne({
+      where: { id },
+    });
     if (!sensor) throw new NotFoundException('Sensor not found');
 
     const updated = this.sensorRepository.merge(sensor, {
       ...updateDto,
       updated_at: new Date(),
     });
+    console.log('Updating sensor:', updated);
     return this.sensorRepository.save(updated);
   }
 
