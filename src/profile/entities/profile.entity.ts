@@ -2,7 +2,7 @@ import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class Profile {
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn({ name: 'profile_id' })
   id: number;
   @Column()
   name: string;

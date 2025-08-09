@@ -5,19 +5,20 @@ import {
   ManyToOne,
   CreateDateColumn,
   UpdateDateColumn,
+  JoinColumn,
 } from 'typeorm';
 import { Building } from '../../buildings/entities/building.entity';
 
 @Entity('floor')
 export class Floor {
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn({ name: 'floor_id' })
   id: number;
 
   @Column({ length: 60 })
   floor_name: string;
 
   @Column({ length: 60 })
-  floor_name_th: string;
+  floor_name_en: string;
 
   @Column({ length: 255, nullable: true })
   remark: string;
@@ -27,4 +28,9 @@ export class Floor {
 
   @UpdateDateColumn()
   updated_at: Date;
+
+  @ManyToOne(() => Building, (building) => building.floors, { onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'building_id' })
+  building: Building;
+
 }

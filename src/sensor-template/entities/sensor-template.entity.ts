@@ -7,7 +7,7 @@ import {
 } from 'typeorm';
 @Entity()
 export class SensorTemplate {
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn({ name: 'sensor_template_id' })
   id: number;
 
   @Column()

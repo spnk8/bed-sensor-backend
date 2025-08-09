@@ -19,7 +19,7 @@ import {
 
 @Entity()
 export class SensorProfile {
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn({ name: 'sensor_profile_id' })
   id: number;
 
   @OneToOne(() => Sensor, (sensor) => sensor.sensor_profile)

@@ -13,7 +13,7 @@ import { CreateBuildingDto } from './dto/create-building.dto';
 import { UpdateBuildingDto } from './dto/update-building.dto';
 import { ApiTags } from '@nestjs/swagger';
 
-@ApiTags('building')
+@ApiTags('buildings')
 @Controller('building')
 export class BuildingController {
   constructor(private readonly service: BuildingService) {}

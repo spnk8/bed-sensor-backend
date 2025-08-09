@@ -13,16 +13,21 @@ export class FloorsService {
   ) {}
 
   create(createFloorDto: CreateFloorDto) {
-    const floor = this.floorRepo.create(createFloorDto);
-    return this.floorRepo.save(floor);
+  const floor = this.floorRepo.create({
+    floor_name: createFloorDto.floor_name,
+    floor_name_en: createFloorDto.floor_name_en,
+    remark: createFloorDto.remark,
+    building: { id: createFloorDto.building_id },  
+  });
+  return this.floorRepo.save(floor);
   }
 
   findAll() {
-    return this.floorRepo.find();
+    return this.floorRepo.find({ relations: ['building'] });
   }
 
   async findOne(id: number) {
-    const floor = await this.floorRepo.findOne({ where: { id: id } });
+    const floor = await this.floorRepo.findOne({ where: { id }, relations: ['building'] });
     if (!floor) throw new NotFoundException(`Floor ${id} not found`);
     return floor;
   }

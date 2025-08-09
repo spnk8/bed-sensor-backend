@@ -39,6 +39,22 @@ export class UsersController {
     return this.usersService.getUserById(Number(id));
   }
 
+  @Get('site/:site_id')
+  @ApiOperation({ summary: 'Get users by Site ID' })
+  @ApiParam({ name: 'site_id', required: true, description: 'Site ID' })
+  @ApiResponse({ status: 200, description: 'Return users details.' })
+  AdminFindUsers(@Param('site_id') site_id: string) {
+    return this.usersService.getUsersBySite(site_id);
+  }
+
+  @Get('staff/:site_id')
+  @ApiOperation({ summary: 'Get a user by site_id' }) // 📌 คำอธิบาย API
+  @ApiParam({ name: 'site_id', required: true, description: 'User site_id' }) // 📌 คำอธิบายพารามิเตอร์
+  @ApiResponse({ status: 200, description: 'Return user details.' }) // 📌 คำอธิบาย Response
+  StaffFindUsers(@Param('site_id') site_id: string) {
+    return this.usersService.getNurseBySite(site_id);
+  }
+
   @Post()
   @ApiOperation({ summary: 'Create a new user' }) // 📌 คำอธิบาย API
   @ApiResponse({ status: 201, description: 'User successfully created.' }) // 📌 คำอธิบาย Response
@@ -63,5 +79,17 @@ export class UsersController {
   @ApiResponse({ status: 200, description: 'User deleted successfully.' }) // 📌 คำอธิบาย Response
   remove(@Param('id') id: string) {
     return this.usersService.deleteUser(Number(id));
+  }
+
+  @Post('migrate-passwords')
+  @ApiOperation({
+    summary: 'Migrate existing plain text passwords to hashed passwords',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Password migration completed successfully.',
+  })
+  migratePasswords() {
+    return this.usersService.migrateExistingPasswords();
   }
 }

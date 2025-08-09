@@ -18,11 +18,25 @@ export class SiteService {
   }
 
   async findAll(): Promise<Site[]> {
-    return this.siteRepository.find();
+    return this.siteRepository.find({
+      relations: {
+        buildings: {
+          floors: true,
+        },
+      },
+    });
   }
 
   async findOne(id: number): Promise<Site> {
-    const site = await this.siteRepository.findOne({ where: { id } });
+    const site = await this.siteRepository.findOne({
+      where: { id },
+      relations: {
+        buildings: {
+          floors: true,
+        },
+      },
+    });
+
     if (!site) {
       throw new NotFoundException(`Site with id ${id} not found`);
     }
@@ -31,7 +45,14 @@ export class SiteService {
 
   async update(id: number, updateSiteDto: UpdateSiteDto): Promise<Site> {
     await this.siteRepository.update(id, updateSiteDto);
-    const updated = await this.siteRepository.findOne({ where: { id } });
+    const updated = await this.siteRepository.findOne({
+      where: { id },
+      relations: {
+        buildings: {
+          floors: true,
+        },
+      },
+    });
     if (!updated) {
       throw new NotFoundException(`Site with id ${id} not found`);
     }

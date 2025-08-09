@@ -9,11 +9,11 @@ describe('SiteController', () => {
   let service: SiteService;
 
   const mockSiteService = {
-    create: jest.fn((dto) => ({ id: 1, ...dto })),
-    findAll: jest.fn(() => []),
-    findOne: jest.fn((id) => ({ id })),
-    update: jest.fn((id, dto) => ({ id, ...dto })),
-    remove: jest.fn((id) => undefined),
+    create: jest.fn((dto) => Promise.resolve({ id: 1, ...dto })),
+    findAll: jest.fn(() => Promise.resolve([])),
+    findOne: jest.fn((id) => Promise.resolve({ id })),
+    update: jest.fn((id, dto) => Promise.resolve({ id, ...dto })),
+    remove: jest.fn(() => Promise.resolve(undefined)),
   };
 
   beforeEach(async () => {
@@ -35,7 +35,7 @@ describe('SiteController', () => {
     expect(controller).toBeDefined();
   });
 
-  it('should create a site', () => {
+  it('should create a site', async () => {
     const dto: CreateSiteDto = {
       sites_name: 'Test Site',
       lat: 13.123456,
@@ -43,30 +43,30 @@ describe('SiteController', () => {
       address: '123 Main St',
       sites_type_id: 1,
       prov_id: 1,
-      site_global: 'GLOBAL-001',
+      site_global: 1,
     };
-    expect(controller.create(dto)).toEqual({ id: 1, ...dto });
+    await expect(controller.create(dto)).resolves.toEqual({ id: 1, ...dto });
     expect(service.create).toHaveBeenCalledWith(dto);
   });
 
-  it('should return all sites', () => {
-    expect(controller.findAll()).toEqual([]);
+  it('should return all sites', async () => {
+    await expect(controller.findAll()).resolves.toEqual([]);
     expect(service.findAll).toHaveBeenCalled();
   });
 
-  it('should get one site', () => {
-    expect(controller.findOne(1)).toEqual({ id: 1 });
+  it('should get one site', async () => {
+    await expect(controller.findOne(1)).resolves.toEqual({ id: 1 });
     expect(service.findOne).toHaveBeenCalledWith(1);
   });
 
-  it('should update a site', () => {
+  it('should update a site', async () => {
     const dto: UpdateSiteDto = { sites_name: 'Updated Site' };
-    expect(controller.update(1, dto)).toEqual({ id: 1, ...dto });
+    await expect(controller.update(1, dto)).resolves.toEqual({ id: 1, ...dto });
     expect(service.update).toHaveBeenCalledWith(1, dto);
   });
 
-  it('should remove a site', () => {
-    expect(controller.remove(1)).toBeUndefined();
+  it('should remove a site', async () => {
+    await expect(controller.remove(1)).resolves.toBeUndefined();
     expect(service.remove).toHaveBeenCalledWith(1);
   });
 });

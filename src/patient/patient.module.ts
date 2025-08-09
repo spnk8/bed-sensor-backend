@@ -5,11 +5,21 @@ import { PatientGateway } from './patient.gateway';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Patient } from './entities/patient.entity';
 import { MqttModule } from '../mqtt/mqtt.module';
+import { NotificationSettingModule } from '../notification-setting/notification-setting.module';
+import { NotificationModule } from '../notification/notification.module';
+import { SensorsService } from 'src/sensor/sensor.service';
+import { SensorsModule } from 'src/sensor/sensor.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Patient]), MqttModule],
+  imports: [
+    TypeOrmModule.forFeature([Patient]),
+    MqttModule,
+    NotificationSettingModule,
+    NotificationModule,
+    SensorsModule,
+  ],
   controllers: [PatientController],
-  providers: [PatientService, PatientGateway],
+  providers: [PatientService, PatientGateway, SensorsService],
   exports: [PatientService, TypeOrmModule],
 })
 export class PatientModule {}
