@@ -20,7 +20,7 @@ async function bootstrap() {
 
   // เปิดใช้งาน CORS
   app.enableCors({
-    origin: 'http://localhost:9000', // URL ของ Frontend
+    origin: '*', // URL ของ Frontend
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     allowedHeaders: 'Content-Type, Authorization',
   });
@@ -29,6 +29,6 @@ async function bootstrap() {
   app.use('/uploads', express.static('uploads'));
 
   // ฟังบนพอร์ตที่กำหนด
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT || 3000);
 }
 bootstrap();
