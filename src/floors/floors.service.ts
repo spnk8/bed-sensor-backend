@@ -32,11 +32,17 @@ export class FloorsService {
     return floor;
   }
 
-  async update(id: number, updateFloorDto: UpdateFloorDto) {
-    await this.floorRepo.update(id, updateFloorDto);
-    const updated = await this.findOne(id);
-    return updated;
+async update(id: number, updateFloorDto: UpdateFloorDto) {
+  const { building_id, ...rest } = updateFloorDto;
+  const updateData: any = { ...rest };
+
+  if (building_id !== undefined) {
+    updateData.building = { id: building_id };
   }
+
+  await this.floorRepo.update(id, updateData);
+  return this.findOne(id);
+}
 
   async remove(id: number) {
     const result = await this.floorRepo.delete(id);
