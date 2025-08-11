@@ -27,6 +27,17 @@ export class NotificationGateway
     this.notificationService.setNotificationCreatedCallback((notification) => {
       void this.broadcastNotification(notification);
     });
+
+    // ตั้งค่า callback สำหรับเมื่อมีการยืนยัน notification
+    this.notificationService.setNotificationConfirmedCallback(
+      async (patientId: number, sensorTypeId: number) => {
+        // ส่งสัญญาณไปยัง PatientGateway ให้ตรวจสอบเงื่อนไขใหม่
+        this.server.emit('recheckSensorCondition', {
+          patient_id: patientId,
+          sensor_type_id: sensorTypeId,
+        });
+      },
+    );
   }
 
   handleConnection(client: Socket) {
