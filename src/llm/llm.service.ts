@@ -1,8 +1,18 @@
 import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import axios from 'axios';
+
 @Injectable()
 export class LlmService {
-  private readonly ollamaUrl = 'http://127.0.0.1:11434/api/generate';
+  constructor(private configService: ConfigService) {}
+
+  private get ollamaUrl(): string {
+    return this.configService.get<string>('OLLAMA_URL', 'http://127.0.0.1:11434/api/generate');
+  }
+
+  private get ollamaModel(): string {
+    return this.configService.get<string>('OLLAMA_MODEL', 'llama2');
+  }
 
   async summarizePatient(patient: { remark?: string }): Promise<string> {
     const prompt = `
@@ -17,7 +27,7 @@ export class LlmService {
       response: string;
     }
     const response = await axios.post<OllamaResponse>(this.ollamaUrl, {
-      model: 'mistral', // หรือ 'llama3', 'phi3'
+      model: this.ollamaModel, // ใช้ model จาก environment variable
       prompt,
       stream: false, // สำคัญ: ปิด stream เพื่อให้ NestJS อ่านง่าย
     });
