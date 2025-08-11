@@ -2,6 +2,8 @@ import {
   WebSocketGateway,
   WebSocketServer,
   OnGatewayInit,
+  SubscribeMessage,
+  MessageBody,
 } from '@nestjs/websockets';
 import { Server } from 'socket.io';
 import { Injectable } from '@nestjs/common';
@@ -23,22 +25,13 @@ export class PatientGateway implements OnGatewayInit {
     private readonly pSvc: PatientService,
     private readonly mqtt: MqttService,
     private readonly notificationService: NotificationService,
-  ) {}
+  ) {
+    // ✅ ตั้งค่า MQTT service ใน NotificationService เพื่อให้สามารถตรวจสอบ sensor ได้
+    this.notificationService.setMqttService(this.mqtt);
+  }
 
   async afterInit() {
     const ps = await this.pSvc.getAllPatient();
-
-    // ✅ Set up notification callbacks
-    this.notificationService.setNotificationCreatedCallback((notification) => {
-      this.server.emit('new-notification', notification);
-    });
-
-    this.notificationService.setNotificationConfirmedCallback(
-      (patientId, sensorTypeId) => {
-        // ตรวจสอบเงื่อนไขใหม่หลังจากยืนยัน notification
-        void this.recheckPatientCondition(patientId, sensorTypeId);
-      },
-    );
 
     const init = ps.map((p) => ({
       id: p.patient_id,
@@ -343,5 +336,13 @@ export class PatientGateway implements OnGatewayInit {
         }
         break;
     }
+  }
+
+  // ✅ WebSocket handler สำหรับการตรวจสอบเงื่อนไขใหม่หลังยืนยัน notification
+  @SubscribeMessage('recheckSensorCondition')
+  async handleRecheckSensorCondition(
+    @MessageBody() data: { patient_id: number; sensor_type_id: number }
+  ) {
+    await this.recheckPatientCondition(data.patient_id, data.sensor_type_id);
   }
 }

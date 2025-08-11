@@ -39,6 +39,11 @@ export class NotificationService {
     patientId: number,
     sensorTypeId: number,
   ) => void;
+  private mqttService?: any; // สำหรับเข้าถึง sensor data ล่าสุด
+
+  setMqttService(mqttService: any) {
+    this.mqttService = mqttService;
+  }
 
   setNotificationCreatedCallback(
     callback: (notification: NotificationItem) => void,
@@ -320,6 +325,13 @@ export class NotificationService {
         this.onNotificationConfirmed(patientId, sensorTypeId);
       }
 
+      // ✅ ตรวจสอบเงื่อนไขใหม่ทันทีหลังจากยืนยัน notification
+      if (this.mqttService) {
+        setTimeout(() => {
+          void this.recheckSensorCondition(patientId, sensorTypeId);
+        }, 1000); // รอ 1 วินาทีให้ระบบประมวลผลเสร็จ
+      }
+
       return {
         success: true,
         message: 'Notification confirmed and saved to history',
@@ -374,6 +386,42 @@ export class NotificationService {
       if (this.onNotificationCreated) {
         this.onNotificationCreated(existingNotification);
       }
+    }
+  }
+
+  // ✅ ตรวจสอบเงื่อนไข sensor ใหม่หลังจากยืนยัน notification
+  private async recheckSensorCondition(patientId: number, sensorTypeId: number) {
+    if (!this.mqttService) return;
+
+    try {
+      // ดึงค่า sensor ปัจจุบัน
+      const currentValue = this.mqttService.getVital(patientId, sensorTypeId);
+      
+      // ดึง notification setting
+      const setting = await this.notificationSettingService.findByPatientAndSensorType(
+        patientId,
+        sensorTypeId,
+      );
+
+      if (!setting || !setting.enabled) return;
+
+      // ตรวจสอบว่าค่าปัจจุบันยังเป็นปัญหาหรือไม่
+      const shouldAlert = this.shouldCreateNotification(currentValue, 'recheck', setting);
+      
+      if (shouldAlert) {
+        // สร้าง notification ใหม่ทันที
+        await this.createSensorAlert(
+          patientId,
+          setting.patient?.name || 'Unknown',
+          sensorTypeId,
+          setting.sensorType?.name || 'Unknown',
+          'persistent_condition',
+          currentValue,
+          setting.config,
+        );
+      }
+    } catch (error) {
+      console.error('Error rechecking sensor condition:', error);
     }
   }
 

@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, Not, IsNull } from 'typeorm';
 import { Sensor } from '../sensor/entities/sensor.entity';
 import { Patient } from '../patient/entities/patient.entity';
+import { ConfigService } from '@nestjs/config';
 import * as mqtt from 'mqtt';
 
 const PREFIX: Record<number, string> = {
@@ -26,6 +27,7 @@ export class MqttService implements OnModuleInit {
   constructor(
     @InjectRepository(Sensor) private readonly sRepo: Repository<Sensor>,
     @InjectRepository(Patient) private readonly pRepo: Repository<Patient>,
+    private readonly configService: ConfigService,
   ) {}
 
   async onModuleInit() {
@@ -105,12 +107,16 @@ export class MqttService implements OnModuleInit {
   }
 
   private initMqtt() {
-    this.client = mqtt.connect('mqtt://localhost:1883', {
-      clientId: 'nestjs_' + Math.random().toString(16).slice(2, 10),
-      username: 'web',
-      password: 'BfXqj5Fx',
-      reconnectPeriod: 1000,
-      connectTimeout: 30000,
+    const mqttHost = this.configService.get<string>('MQTT_HOST', 'localhost');
+    const mqttPort = this.configService.get<number>('MQTT_PORT', 1883);
+    const mqttUrl = `mqtt://${mqttHost}:${mqttPort}`;
+    
+    this.client = mqtt.connect(mqttUrl, {
+      clientId: this.configService.get<string>('MQTT_CLIENT_ID', 'bed-sensor-backend') + '_' + Math.random().toString(16).slice(2, 10),
+      username: this.configService.get<string>('MQTT_USERNAME') || 'web',
+      password: this.configService.get<string>('MQTT_PASSWORD') || 'BfXqj5Fx',
+      reconnectPeriod: this.configService.get<number>('MQTT_RECONNECT_PERIOD', 5000),
+      connectTimeout: this.configService.get<number>('MQTT_CONNECT_TIMEOUT', 30000),
     });
     this.client.on('connect', () => {
       for (const { topic } of this.binding.values())
