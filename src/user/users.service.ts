@@ -4,6 +4,7 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository,In } from 'typeorm';
+import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcryptjs';
 
 @Injectable()
@@ -11,10 +12,11 @@ export class UsersService {
   constructor(
     @InjectRepository(User)
     private usersRepository: Repository<User>,
+    private configService: ConfigService,
   ) {}
 
   private async hashPassword(password: string): Promise<string> {
-    const saltRounds = 10;
+    const saltRounds = this.configService.get<number>('BCRYPT_ROUNDS', 12);
     return await bcrypt.hash(password, saltRounds);
   }
 

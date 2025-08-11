@@ -4,15 +4,21 @@ import { AuthService } from './auth.service';
 import { UsersService } from 'src/user/users.service';
 import { UsersModule } from 'src/user/users.module';
 import { JwtModule } from '@nestjs/jwt';
-import { jwtConstants } from './constants';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 
 @Module({
   imports: [
     UsersModule,
-    JwtModule.register({
+    JwtModule.registerAsync({
       global: true,
-      secret: jwtConstants.secret,
-      signOptions: { expiresIn: '10000s' },
+      imports: [ConfigModule],
+      useFactory: async (configService: ConfigService) => ({
+        secret: configService.get<string>('JWT_SECRET', 'fallback-secret-key-change-in-production'),
+        signOptions: { 
+          expiresIn: configService.get<string>('JWT_EXPIRES_IN', '24h') 
+        },
+      }),
+      inject: [ConfigService],
     }),
   ],
   controllers: [AuthController],
