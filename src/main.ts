@@ -26,7 +26,10 @@ async function bootstrap() {
 
   // เปิดใช้งาน CORS
   app.enableCors({
-    origin: configService.get<string>('CORS_ORIGIN'), // URL ของ Frontend
+    origin: configService.get<string>(
+      'http://localhost:9000',
+      'https://bed-sensor-frontend-f2ddb9.gitlab.io',
+    ), // URL ของ Frontend
     methods: configService.get<string>(
       'CORS_METHODS',
       'GET,HEAD,PUT,PATCH,POST,DELETE',
