@@ -13,13 +13,13 @@ export class FloorsService {
   ) {}
 
   create(createFloorDto: CreateFloorDto) {
-  const floor = this.floorRepo.create({
-    floor_name: createFloorDto.floor_name,
-    floor_name_en: createFloorDto.floor_name_en,
-    remark: createFloorDto.remark,
-    building: { id: createFloorDto.building_id },  
-  });
-  return this.floorRepo.save(floor);
+    const floor = this.floorRepo.create({
+      floor_name: createFloorDto.floor_name,
+      floor_name_en: createFloorDto.floor_name_en,
+      remark: createFloorDto.remark,
+      building: { id: createFloorDto.building_id },
+    });
+    return this.floorRepo.save(floor);
   }
 
   findAll() {
@@ -27,22 +27,25 @@ export class FloorsService {
   }
 
   async findOne(id: number) {
-    const floor = await this.floorRepo.findOne({ where: { id }, relations: ['building'] });
+    const floor = await this.floorRepo.findOne({
+      where: { id },
+      relations: ['building'],
+    });
     if (!floor) throw new NotFoundException(`Floor ${id} not found`);
     return floor;
   }
 
-async update(id: number, updateFloorDto: UpdateFloorDto) {
-  const { building_id, ...rest } = updateFloorDto;
-  const updateData: any = { ...rest };
+  async update(id: number, updateFloorDto: UpdateFloorDto) {
+    const { building_id, ...rest } = updateFloorDto;
+    const updateData: any = { ...rest };
 
-  if (building_id !== undefined) {
-    updateData.building = { id: building_id };
+    if (building_id !== undefined) {
+      updateData.building = { id: building_id };
+    }
+
+    await this.floorRepo.update(id, updateData);
+    return this.findOne(id);
   }
-
-  await this.floorRepo.update(id, updateData);
-  return this.findOne(id);
-}
 
   async remove(id: number) {
     const result = await this.floorRepo.delete(id);

@@ -110,13 +110,22 @@ export class MqttService implements OnModuleInit {
     const mqttHost = this.configService.get<string>('MQTT_HOST', 'localhost');
     const mqttPort = this.configService.get<number>('MQTT_PORT', 1883);
     const mqttUrl = `mqtt://${mqttHost}:${mqttPort}`;
-    
+
     this.client = mqtt.connect(mqttUrl, {
-      clientId: this.configService.get<string>('MQTT_CLIENT_ID', 'bed-sensor-backend') + '_' + Math.random().toString(16).slice(2, 10),
+      clientId:
+        this.configService.get<string>('MQTT_CLIENT_ID', 'bed-sensor-backend') +
+        '_' +
+        Math.random().toString(16).slice(2, 10),
       username: this.configService.get<string>('MQTT_USERNAME') || 'web',
       password: this.configService.get<string>('MQTT_PASSWORD') || 'BfXqj5Fx',
-      reconnectPeriod: this.configService.get<number>('MQTT_RECONNECT_PERIOD', 5000),
-      connectTimeout: this.configService.get<number>('MQTT_CONNECT_TIMEOUT', 30000),
+      reconnectPeriod: this.configService.get<number>(
+        'MQTT_RECONNECT_PERIOD',
+        5000,
+      ),
+      connectTimeout: this.configService.get<number>(
+        'MQTT_CONNECT_TIMEOUT',
+        30000,
+      ),
     });
     this.client.on('connect', () => {
       for (const { topic } of this.binding.values())

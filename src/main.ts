@@ -54,8 +54,14 @@ async function bootstrap() {
 
       return callback(new Error('Not allowed by CORS'));
     },
-    methods: configService.get<string>('CORS_METHODS', 'GET,HEAD,PUT,PATCH,POST,DELETE'),
-    allowedHeaders: configService.get<string>('CORS_ALLOWED_HEADERS', 'Content-Type, Authorization'),
+    methods: configService.get<string>(
+      'CORS_METHODS',
+      'GET,HEAD,PUT,PATCH,POST,DELETE',
+    ),
+    allowedHeaders: configService.get<string>(
+      'CORS_ALLOWED_HEADERS',
+      'Content-Type, Authorization',
+    ),
     credentials: true, // Allow credentials (cookies, authorization headers)
   });
 
@@ -66,8 +72,10 @@ async function bootstrap() {
   // ฟังบนพอร์ตที่กำหนด
   const port = configService.get<number>('PORT', 3000);
   await app.listen(port);
-  
+
   console.log(`🚀 Application is running on: ${await app.getUrl()}`);
-  console.log(`📚 Swagger docs available at: ${await app.getUrl()}/${swaggerPath}`);
+  console.log(
+    `📚 Swagger docs available at: ${await app.getUrl()}/${swaggerPath}`,
+  );
 }
-bootstrap();
+void bootstrap();

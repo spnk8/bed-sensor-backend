@@ -341,7 +341,7 @@ export class PatientGateway implements OnGatewayInit {
   // ✅ WebSocket handler สำหรับการตรวจสอบเงื่อนไขใหม่หลังยืนยัน notification
   @SubscribeMessage('recheckSensorCondition')
   async handleRecheckSensorCondition(
-    @MessageBody() data: { patient_id: number; sensor_type_id: number }
+    @MessageBody() data: { patient_id: number; sensor_type_id: number },
   ) {
     await this.recheckPatientCondition(data.patient_id, data.sensor_type_id);
   }

@@ -38,14 +38,16 @@ export class PatientService {
 
     return newPatient;
   }
-    async getPatientsByFloorID(floor_id): Promise<Patient[]> {    
-      const pas = await this.patientsRepository.find({ where: { floor_id: Number(floor_id)} });
-        if (!pas) {
-          console.log('Users not found:', floor_id);
-          return pas; // Return null instead of throwing error
-        }
-        console.log('Found users from :', floor_id+pas);
-        return pas;
+  async getPatientsByFloorID(floor_id): Promise<Patient[]> {
+    const pas = await this.patientsRepository.find({
+      where: { floor_id: Number(floor_id) },
+    });
+    if (!pas) {
+      console.log('Users not found:', floor_id);
+      return pas; // Return null instead of throwing error
+    }
+    console.log('Found users from :', floor_id + pas);
+    return pas;
   }
 
   getAllPatient(): Promise<Patient[]> {

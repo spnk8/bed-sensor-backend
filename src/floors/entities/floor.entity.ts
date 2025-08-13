@@ -29,8 +29,9 @@ export class Floor {
   @UpdateDateColumn()
   updated_at: Date;
 
-  @ManyToOne(() => Building, (building) => building.floors, { onDelete: 'CASCADE' })
+  @ManyToOne(() => Building, (building) => building.floors, {
+    onDelete: 'CASCADE',
+  })
   @JoinColumn({ name: 'building_id' })
   building: Building;
-
 }
