@@ -8,7 +8,11 @@ import {
 
 @Entity('province')
 export class Province {
-  @PrimaryGeneratedColumn({ name: 'province_id', type: 'tinyint', unsigned: true })
+  @PrimaryGeneratedColumn({
+    name: 'province_id',
+    type: 'tinyint',
+    unsigned: true,
+  })
   id: number;
 
   @Column({ type: 'varchar', length: 4, nullable: false })

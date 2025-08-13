@@ -11,5 +11,5 @@ export class CreateFloorDto {
   remark?: string;
 
   @ApiProperty({ example: 1 })
-  building_id: number; 
+  building_id: number;
 }

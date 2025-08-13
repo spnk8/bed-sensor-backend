@@ -46,14 +46,13 @@ export class PatientController {
     return await this.patientService.getPatientByID(id);
   }
 
-    @Get(':floor/:floor_id')
+  @Get(':floor/:floor_id')
   @ApiOperation({ summary: 'Get patients by Floor ID' })
   @ApiParam({ name: 'floor_id', type: Number, description: 'Floor ID' })
   @ApiResponse({ status: 200, description: 'Patients data retrieved' })
   async findByFloor(@Param('floor_id') floor_id: number) {
     return await this.patientService.getPatientsByFloorID(floor_id);
   }
-
 
   @Post()
   @ApiOperation({ summary: 'Create a new patient' })

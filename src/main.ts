@@ -26,9 +26,15 @@ async function bootstrap() {
 
   // เปิดใช้งาน CORS
   app.enableCors({
-    origin: configService.get<string>('CORS_ORIGIN', 'http://localhost:9000'), // URL ของ Frontend
-    methods: configService.get<string>('CORS_METHODS', 'GET,HEAD,PUT,PATCH,POST,DELETE'),
-    allowedHeaders: configService.get<string>('CORS_ALLOWED_HEADERS', 'Content-Type, Authorization'),
+    origin: configService.get<string>('CORS_ORIGIN'), // URL ของ Frontend
+    methods: configService.get<string>(
+      'CORS_METHODS',
+      'GET,HEAD,PUT,PATCH,POST,DELETE',
+    ),
+    allowedHeaders: configService.get<string>(
+      'CORS_ALLOWED_HEADERS',
+      'Content-Type, Authorization',
+    ),
   });
 
   // เสิร์ฟ static files จากโฟลเดอร์ uploads
@@ -38,8 +44,10 @@ async function bootstrap() {
   // ฟังบนพอร์ตที่กำหนด
   const port = configService.get<number>('PORT', 3000);
   await app.listen(port);
-  
+
   console.log(`🚀 Application is running on: ${await app.getUrl()}`);
-  console.log(`📚 Swagger docs available at: ${await app.getUrl()}/${swaggerPath}`);
+  console.log(
+    `📚 Swagger docs available at: ${await app.getUrl()}/${swaggerPath}`,
+  );
 }
-bootstrap();
+void bootstrap();

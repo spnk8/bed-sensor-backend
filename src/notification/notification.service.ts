@@ -390,24 +390,32 @@ export class NotificationService {
   }
 
   // ✅ ตรวจสอบเงื่อนไข sensor ใหม่หลังจากยืนยัน notification
-  private async recheckSensorCondition(patientId: number, sensorTypeId: number) {
+  private async recheckSensorCondition(
+    patientId: number,
+    sensorTypeId: number,
+  ) {
     if (!this.mqttService) return;
 
     try {
       // ดึงค่า sensor ปัจจุบัน
       const currentValue = this.mqttService.getVital(patientId, sensorTypeId);
-      
+
       // ดึง notification setting
-      const setting = await this.notificationSettingService.findByPatientAndSensorType(
-        patientId,
-        sensorTypeId,
-      );
+      const setting =
+        await this.notificationSettingService.findByPatientAndSensorType(
+          patientId,
+          sensorTypeId,
+        );
 
       if (!setting || !setting.enabled) return;
 
       // ตรวจสอบว่าค่าปัจจุบันยังเป็นปัญหาหรือไม่
-      const shouldAlert = this.shouldCreateNotification(currentValue, 'recheck', setting);
-      
+      const shouldAlert = this.shouldCreateNotification(
+        currentValue,
+        'recheck',
+        setting,
+      );
+
       if (shouldAlert) {
         // สร้าง notification ใหม่ทันที
         await this.createSensorAlert(
