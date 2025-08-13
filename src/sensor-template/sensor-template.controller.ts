@@ -4,8 +4,8 @@ import {
   Delete,
   Get,
   Param,
-  Patch,
   Post,
+  Put,
 } from '@nestjs/common';
 import { SensorTemplateService } from './sensor-templateservice';
 import { ApiBearerAuth } from '@nestjs/swagger/dist/decorators/api-bearer.decorator';
@@ -35,7 +35,7 @@ export class SensorTemplateController {
     return await this.sensorTemplateService.create(createSensorTemplateDto);
   }
 
-  @Patch(':id')
+  @Put(':id')
   async update(
     @Param('id') id: string,
     @Body() updateDto: UpdateSensorTemplateDto,

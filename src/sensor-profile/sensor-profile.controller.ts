@@ -4,8 +4,8 @@ import {
   Delete,
   Get,
   Param,
-  Patch,
   Post,
+  Put,
 } from '@nestjs/common';
 import { SensorProfileService } from './sensor-profile.service';
 import { ApiBearerAuth } from '@nestjs/swagger/dist/decorators/api-bearer.decorator';
@@ -40,7 +40,7 @@ export class SensorProfileController {
     return await this.sensorProfileService.create(createSensorProfileDto);
   }
 
-  @Patch(':id')
+  @Put(':id')
   async update(
     @Param('id') id: string,
     @Body() updateDto: UpdateSensorProfileDto,
