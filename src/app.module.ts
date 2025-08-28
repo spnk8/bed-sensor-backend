@@ -32,6 +32,8 @@ import { MqttModule } from './mqtt/mqtt.module';
 import { HistoryNotificationModule } from './history_notification/history_notification.module';
 import { NotificationSettingModule } from './notification-setting/notification-setting.module';
 import { NotificationModule } from './notification/notification.module';
+import { DepartmentModule } from './department/department.module';
+
 
 @Module({
   imports: [
@@ -67,6 +69,7 @@ import { NotificationModule } from './notification/notification.module';
     HistoryNotificationModule,
     NotificationSettingModule,
     NotificationModule,
+    DepartmentModule,
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'),
       serveRoot: '/uploads/',
