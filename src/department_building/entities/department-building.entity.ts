@@ -23,9 +23,9 @@ export class DepartmentBuilding {
   @UpdateDateColumn()
   updated_at: Date;
 
-//   @ManyToOne(() => Department, (department) => department.departmentBuildings, { eager: true })
-//   @JoinColumn({ name: 'department_id' })
-//   department: Department;
+  @ManyToOne(() => Department, (department) => department.departmentBuildings, { eager: true })
+  @JoinColumn({ name: 'department_id' })
+  department: Department;
 
 //   @ManyToOne(() => Building, (building) => building.departmentBuildings, { eager: true })
 //   @JoinColumn({ name: 'building_id' })

@@ -1,4 +1,5 @@
-import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn, OneToMany } from 'typeorm';
+import { DepartmentBuilding } from 'src/department_building/entities/department-building.entity';
 
 @Entity('departments')
 export class Department {
@@ -13,4 +14,7 @@ export class Department {
 
   @UpdateDateColumn()
   updated_at: Date;
+
+  @OneToMany(() => DepartmentBuilding, (db) => db.department)
+  departmentBuildings: DepartmentBuilding[];
 }
