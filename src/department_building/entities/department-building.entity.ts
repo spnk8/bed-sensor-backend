@@ -31,7 +31,7 @@ export class DepartmentBuilding {
   @JoinColumn({ name: 'building_id' })
   building: Building;
 
-//   @ManyToOne(() => Floor, (floor) => floor.departmentBuildings, { eager: true })
-//   @JoinColumn({ name: 'floor_id' })
-//   floor: Floor;
+  @ManyToOne(() => Floor, (floor) => floor.departmentBuildings, { eager: true })
+  @JoinColumn({ name: 'floor_id' })
+  floor: Floor;
 }
