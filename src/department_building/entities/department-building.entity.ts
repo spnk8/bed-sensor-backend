@@ -1,0 +1,37 @@
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import { Department } from 'src/department/entities/department.entity';
+import { Building } from 'src/buildings/entities/building.entity';
+import { Floor } from 'src/floors/entities/floor.entity';
+
+@Entity('department_building')
+export class DepartmentBuilding {
+  @PrimaryGeneratedColumn()
+  id: number;
+
+  @Column()
+  department_id: number;
+
+  @Column()
+  building_id: number;
+
+  @Column()
+  floor_id: number;
+
+  @CreateDateColumn()
+  created_at: Date;
+
+  @UpdateDateColumn()
+  updated_at: Date;
+
+//   @ManyToOne(() => Department, (department) => department.departmentBuildings, { eager: true })
+//   @JoinColumn({ name: 'department_id' })
+//   department: Department;
+
+//   @ManyToOne(() => Building, (building) => building.departmentBuildings, { eager: true })
+//   @JoinColumn({ name: 'building_id' })
+//   building: Building;
+
+//   @ManyToOne(() => Floor, (floor) => floor.departmentBuildings, { eager: true })
+//   @JoinColumn({ name: 'floor_id' })
+//   floor: Floor;
+}
