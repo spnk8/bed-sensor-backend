@@ -33,6 +33,8 @@ import { HistoryNotificationModule } from './history_notification/history_notifi
 import { NotificationSettingModule } from './notification-setting/notification-setting.module';
 import { NotificationModule } from './notification/notification.module';
 import { DepartmentModule } from './department/department.module';
+import { DepartmentBuildingModule } from './department_building/department-building.module';
+import { BedModule } from './bed/bed.module';
 
 
 @Module({
@@ -70,6 +72,8 @@ import { DepartmentModule } from './department/department.module';
     NotificationSettingModule,
     NotificationModule,
     DepartmentModule,
+    DepartmentBuildingModule,
+    BedModule,
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'),
       serveRoot: '/uploads/',
