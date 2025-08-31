@@ -1,11 +1,12 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, CreateDateColumn, UpdateDateColumn, OneToMany } from 'typeorm';
 import { Department } from 'src/department/entities/department.entity';
 import { Building } from 'src/buildings/entities/building.entity';
 import { Floor } from 'src/floors/entities/floor.entity';
+import { Bed } from 'src/bed/entities/bed.entity';
 
 @Entity('department_building')
 export class DepartmentBuilding {
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn({ name: 'department_building_id' })
   id: number;
 
   @Column()
@@ -34,4 +35,7 @@ export class DepartmentBuilding {
   @ManyToOne(() => Floor, (floor) => floor.departmentBuildings, { eager: true })
   @JoinColumn({ name: 'floor_id' })
   floor: Floor;
+
+  @OneToMany(() => Bed, (bed) => bed.departmentBuilding)
+  beds: Bed[];
 }
