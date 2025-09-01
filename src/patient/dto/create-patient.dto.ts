@@ -82,4 +82,6 @@ export class CreatePatientDto {
   bed_id: number;
 
   sensors?: Sensor[];
+  site_id: number;
+
 }
