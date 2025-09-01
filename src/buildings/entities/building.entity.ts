@@ -1,5 +1,6 @@
 import { Floor } from 'src/floors/entities/floor.entity';
 import { Site } from 'src/sites/entities/site.entity';
+import { DepartmentBuilding } from 'src/department_building/entities/department-building.entity';
 import {
   Entity,
   Column,
@@ -43,4 +44,7 @@ export class Building {
 
   @OneToMany(() => Floor, (floor) => floor.building)
   floors: Floor[];
+
+  @OneToMany(() => DepartmentBuilding, (db) => db.building)
+  departmentBuildings: DepartmentBuilding[];
 }
