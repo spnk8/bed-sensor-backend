@@ -1,4 +1,13 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, ParseIntPipe } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  ParseIntPipe,
+} from '@nestjs/common';
 import { DepartmentBuildingService } from './department-building.service';
 import { CreateDepartmentBuildingDto } from './dto/create-department-building.dto';
 import { UpdateDepartmentBuildingDto } from './dto/update-department-building.dto';
@@ -25,7 +34,10 @@ export class DepartmentBuildingController {
   }
 
   @Patch(':id')
-  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateDepartmentBuildingDto) {
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: UpdateDepartmentBuildingDto,
+  ) {
     return this.service.update(id, dto);
   }
 

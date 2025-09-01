@@ -34,10 +34,7 @@ export class BedController {
   }
 
   @Patch(':id')
-  update(
-    @Param('id', ParseIntPipe) id: number,
-    @Body() dto: UpdateBedDto,
-  ) {
+  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateBedDto) {
     return this.service.update(id, dto);
   }
 

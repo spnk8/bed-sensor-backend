@@ -35,11 +35,11 @@ export class Bed {
   @JoinColumn({ name: 'department_building_id' })
   departmentBuilding: DepartmentBuilding;
 
-//   @ManyToOne(() => Patient, (patient) => patient.beds, { eager: true, nullable: true })
-//   @JoinColumn({ name: 'patient_id' })
-//   patient: Patient;
+  //   @ManyToOne(() => Patient, (patient) => patient.beds, { eager: true, nullable: true })
+  //   @JoinColumn({ name: 'patient_id' })
+  //   patient: Patient;
 
-//   @ManyToOne(() => Sensor, (sensor) => sensor.beds, { eager: true, nullable: true })
-//   @JoinColumn({ name: 'sensor_id' })
-//   sensor: Sensor;
+  //   @ManyToOne(() => Sensor, (sensor) => sensor.beds, { eager: true, nullable: true })
+  //   @JoinColumn({ name: 'sensor_id' })
+  //   sensor: Sensor;
 }

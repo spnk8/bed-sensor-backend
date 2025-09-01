@@ -1,4 +1,13 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, CreateDateColumn, UpdateDateColumn, OneToMany } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  JoinColumn,
+  CreateDateColumn,
+  UpdateDateColumn,
+  OneToMany,
+} from 'typeorm';
 import { Department } from 'src/department/entities/department.entity';
 import { Building } from 'src/buildings/entities/building.entity';
 import { Floor } from 'src/floors/entities/floor.entity';
@@ -24,11 +33,15 @@ export class DepartmentBuilding {
   @UpdateDateColumn()
   updated_at: Date;
 
-  @ManyToOne(() => Department, (department) => department.departmentBuildings, { eager: true })
+  @ManyToOne(() => Department, (department) => department.departmentBuildings, {
+    eager: true,
+  })
   @JoinColumn({ name: 'department_id' })
   department: Department;
 
-  @ManyToOne(() => Building, (building) => building.departmentBuildings, { eager: true })
+  @ManyToOne(() => Building, (building) => building.departmentBuildings, {
+    eager: true,
+  })
   @JoinColumn({ name: 'building_id' })
   building: Building;
 

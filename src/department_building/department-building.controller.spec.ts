@@ -11,7 +11,9 @@ describe('DepartmentBuildingController', () => {
       providers: [DepartmentBuildingService],
     }).compile();
 
-    controller = module.get<DepartmentBuildingController>(DepartmentBuildingController);
+    controller = module.get<DepartmentBuildingController>(
+      DepartmentBuildingController,
+    );
   });
 
   it('should be defined', () => {

@@ -23,7 +23,8 @@ export class DepartmentBuildingService {
 
   async findOne(id: number) {
     const item = await this.repo.findOne({ where: { id } });
-    if (!item) throw new NotFoundException(`DepartmentBuilding #${id} not found`);
+    if (!item)
+      throw new NotFoundException(`DepartmentBuilding #${id} not found`);
     return item;
   }
 

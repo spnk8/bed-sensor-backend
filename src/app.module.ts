@@ -36,7 +36,6 @@ import { DepartmentModule } from './department/department.module';
 import { DepartmentBuildingModule } from './department_building/department-building.module';
 import { BedModule } from './bed/bed.module';
 
-
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
