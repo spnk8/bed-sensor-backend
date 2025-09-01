@@ -40,6 +40,9 @@ export class Site {
   @Column({ type: 'int' })
   site_global: number;
 
+  @Column({ type: 'varchar', nullable: true })
+  name_img: string;
+
   @OneToMany(() => Building, (building) => building.site)
   buildings: Building[];
 }
