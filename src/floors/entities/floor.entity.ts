@@ -6,8 +6,10 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   JoinColumn,
+  OneToMany,
 } from 'typeorm';
 import { Building } from '../../buildings/entities/building.entity';
+import { DepartmentBuilding } from 'src/department_building/entities/department-building.entity';
 
 @Entity('floor')
 export class Floor {
@@ -34,4 +36,7 @@ export class Floor {
   })
   @JoinColumn({ name: 'building_id' })
   building: Building;
+
+  @OneToMany(() => DepartmentBuilding, (db) => db.floor)
+  departmentBuildings: DepartmentBuilding[];
 }
