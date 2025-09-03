@@ -36,6 +36,6 @@ export class Patient {
   admitDate: Date;
   @OneToMany(() => Sensor, (sensor) => sensor.patient)
   sensors: Sensor[];
-  @Column()
+  @Column({ name: 'site_id' })
   site_id: number;
 }

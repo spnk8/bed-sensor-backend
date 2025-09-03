@@ -1,0 +1,10 @@
+# Database Configuration
+DB_HOST=interchange.proxy.rlwy.net
+DB_PORT=27959
+DB_USERNAME=root
+DB_PASSWORD=YCOgTUaTKPyqSaPuDjQwbOEToVHGwLaa
+DB_DATABASE=8bits
+
+# Application Configuration
+BASE_URL=http://localhost:3000
+PORT=3000

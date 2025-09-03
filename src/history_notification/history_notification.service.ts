@@ -4,12 +4,15 @@ import { UpdateHistoryNotificationDto } from './dto/update-history_notification.
 import { HistoryNotification } from './entities/history_notification.entity';
 import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
+import { Patient } from 'src/patient/entities/patient.entity';
 
 @Injectable()
 export class HistoryNotificationService {
   constructor(
     @InjectRepository(HistoryNotification)
     private historyNotificationRepository: Repository<HistoryNotification>,
+    @InjectRepository(Patient)
+    private patientRepository: Repository<Patient>,
   ) {}
   create(createHistoryNotificationDto: CreateHistoryNotificationDto) {
     return this.historyNotificationRepository.save(
@@ -23,6 +26,15 @@ export class HistoryNotificationService {
 
   findOne(id: number) {
     return this.historyNotificationRepository.findOne({ where: { Id: id } });
+  }
+
+    async findBySiteId(site_id: number) {
+    return this.historyNotificationRepository
+      .createQueryBuilder('history')
+      .innerJoin(Patient, 'patient', 'history.Patient_Id = patient.patient_id')
+      .where('patient.site_id = :site_id', { site_id })
+      .select('history')
+      .getMany();
   }
 
   // update(id: number, updateHistoryNotificationDto: UpdateHistoryNotificationDto) {
