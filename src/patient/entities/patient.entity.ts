@@ -38,4 +38,6 @@ export class Patient {
   sensors: Sensor[];
   @Column({ name: 'site_id' })
   site_id: number;
+  @Column()
+  department_id: number;
 }

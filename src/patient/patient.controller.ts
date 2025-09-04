@@ -72,6 +72,15 @@ export class PatientController {
     return await this.patientService.updatePatient(id, updatePatientDto);
   }
 
+  @Get('by-building-department/:building_id/:department_id')
+  async findByBuildingAndDepartment(
+    @Param('building_id') building_id: number,
+    @Param('department_id') department_id: number,
+  ) {
+    return await this.patientService.getPatientsByBuildingAndDepartment(building_id, department_id);
+  }
+
+
   @Delete(':id')
   @ApiOperation({ summary: 'Delete patient' })
   @ApiParam({ name: 'id', type: Number, description: 'Patient ID' })
