@@ -10,6 +10,7 @@ import { NotificationSettingService } from '../notification-setting/notification
 import * as fs from 'fs';
 import * as path from 'path';
 import { SensorsService } from 'src/sensor/sensor.service';
+import { Building } from 'src/buildings/entities/building.entity';
 
 @Injectable()
 export class PatientService {
@@ -20,6 +21,8 @@ export class PatientService {
     private readonly configService: ConfigService,
     private readonly mqttService: MqttService,
     private readonly notificationSettingService: NotificationSettingService,
+        @InjectRepository(Building)
+    private buildingRepository: Repository<Building>,
   ) {}
 
   async create(createPatientDto: CreatePatientDto): Promise<Patient> {
@@ -51,6 +54,17 @@ export class PatientService {
     return pas;
   }
 
+  async getPatientsByBuildingAndDepartment(building_id: number, department_id: number): Promise<Patient[]> {
+    // Find the building to get its site_id
+    const building = await this.buildingRepository.findOneBy({ id: building_id });
+    if (!building) {
+      throw new Error(`Building with id ${building_id} not found`);
+    }
+    // Use the building's site_id to find patients
+    return this.patientsRepository.find({
+      where: { site_id: building.sites_id, department_id },
+    });
+  }
   getAllPatient(): Promise<Patient[]> {
     return this.patientsRepository.find();
   }

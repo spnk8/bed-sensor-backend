@@ -69,4 +69,5 @@ export class UpdateUserDto extends PartialType(CreateUserDto) {
 
   @ApiProperty({ description: 'Floor ID', required: false })
   floor_id?: number;
+  department_id?: number;
 }

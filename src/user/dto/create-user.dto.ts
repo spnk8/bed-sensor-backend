@@ -51,4 +51,5 @@ export class CreateUserDto {
   roles_code: string;
 
   floor_id: number;
+  department_id: number;
 }

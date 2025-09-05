@@ -52,6 +52,7 @@ export class AuthService {
       role_id: user.role_id,
       floor_id: user.floor_id,
       roles_code: user.roles_code,
+      department_id: user.department_id,
       // ไม่รวม user_password
     };
 

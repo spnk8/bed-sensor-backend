@@ -126,4 +126,5 @@ export class UpdatePatientDto extends PartialType(CreatePatientDto) {
   })
   bed_id?: number;
   site_id?: number;
+  department_id?: number;
 }

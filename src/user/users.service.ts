@@ -63,6 +63,7 @@ export class UsersService {
         roles_code: true,
         // 🔒 ไม่ส่งรหัสผ่านกลับไป frontend
         user_password: false,
+        department_id: true,
       },
     });
   }
@@ -83,6 +84,7 @@ export class UsersService {
         roles_code: true,
         // 🔒 ไม่ส่งรหัสผ่านกลับไป frontend
         user_password: false,
+        department_id: true,
       },
     });
     if (!user) {
