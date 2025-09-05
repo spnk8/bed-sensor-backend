@@ -32,7 +32,7 @@ export class HistoryNotificationController {
     return this.historyNotificationService.findOne(+id);
   }
 
-    @Get('site/:site_id')
+  @Get('site/:site_id')
   findBySiteId(@Param('site_id') site_id: string) {
     return this.historyNotificationService.findBySiteId(Number(site_id));
   }

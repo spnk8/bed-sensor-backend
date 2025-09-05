@@ -18,7 +18,10 @@ export class MqttService implements OnModuleInit {
   private readonly logger = new Logger(MqttService.name);
   private client!: mqtt.MqttClient;
   private readonly vitalMap = new Map<number, Map<number, number>>();
-  private readonly binding = new Map<string, { pid: number; sid: number; topic: string }>();
+  private readonly binding = new Map<
+    string,
+    { pid: number; sid: number; topic: string }
+  >();
   private readonly listeners: Update[] = [];
 
   constructor(
@@ -69,7 +72,8 @@ export class MqttService implements OnModuleInit {
     await this.buildBindings();
     if (!this.client?.connected) return;
     this.client.unsubscribe('#', () => {
-      for (const { topic } of this.binding.values()) this.client.subscribe(topic);
+      for (const { topic } of this.binding.values())
+        this.client.subscribe(topic);
       this.logger.verbose(`Resubscribed to ${this.binding.size} topics`);
     });
   }
@@ -89,25 +93,43 @@ export class MqttService implements OnModuleInit {
       if (!prefix) return;
       const topic = `${prefix}/${s.mac}`;
       this.binding.set(s.mac, { pid: s.patient_id, sid, topic });
-      if (!this.vitalMap.has(s.patient_id)) this.vitalMap.set(s.patient_id, new Map());
+      if (!this.vitalMap.has(s.patient_id))
+        this.vitalMap.set(s.patient_id, new Map());
       this.vitalMap.get(s.patient_id)!.set(sid, -1);
-      this.logger.debug(`Bind sensor ${s.id} (${s.mac}) → patient ${s.patient_id} (${topic})`);
+      this.logger.debug(
+        `Bind sensor ${s.id} (${s.mac}) → patient ${s.patient_id} (${topic})`,
+      );
     });
 
-    this.logger.log(`Build bindings: ${this.binding.size} sensors, ${this.vitalMap.size} patients`);
+    this.logger.log(
+      `Build bindings: ${this.binding.size} sensors, ${this.vitalMap.size} patients`,
+    );
   }
 
   private initMqtt() {
     // โหลดค่า env
     const mqttHost = this.configService.get<string>('MQTT_HOST', 'localhost');
     const mqttPort = this.configService.get<number>('MQTT_PORT', 1883);
-    const mqttClientId = this.configService.get<string>('MQTT_CLIENT_ID', 'bed-sensor-backend') + '_' + Math.random().toString(16).slice(2, 10);
-    const mqttUsername = this.configService.get<string>('MQTT_USERNAME') || 'web';
-    const mqttPassword = this.configService.get<string>('MQTT_PASSWORD') || 'BfXqj5Fx';
-    const mqttReconnect = this.configService.get<number>('MQTT_RECONNECT_PERIOD', 5000);
-    const mqttTimeout = this.configService.get<number>('MQTT_CONNECT_TIMEOUT', 30000);
+    const mqttClientId =
+      this.configService.get<string>('MQTT_CLIENT_ID', 'bed-sensor-backend') +
+      '_' +
+      Math.random().toString(16).slice(2, 10);
+    const mqttUsername =
+      this.configService.get<string>('MQTT_USERNAME') || 'web';
+    const mqttPassword =
+      this.configService.get<string>('MQTT_PASSWORD') || 'BfXqj5Fx';
+    const mqttReconnect = this.configService.get<number>(
+      'MQTT_RECONNECT_PERIOD',
+      5000,
+    );
+    const mqttTimeout = this.configService.get<number>(
+      'MQTT_CONNECT_TIMEOUT',
+      30000,
+    );
 
-    this.logger.log(`MQTT Config → host: ${mqttHost}, port: ${mqttPort}, clientId: ${mqttClientId}`);
+    this.logger.log(
+      `MQTT Config → host: ${mqttHost}, port: ${mqttPort}, clientId: ${mqttClientId}`,
+    );
 
     const mqttUrl = `mqtt://${mqttHost}:${mqttPort}`;
 
@@ -120,12 +142,17 @@ export class MqttService implements OnModuleInit {
     });
 
     this.client.on('connect', () => {
-      for (const { topic } of this.binding.values()) this.client.subscribe(topic);
-      this.logger.log(`MQTT connected — subscribed to ${this.binding.size} topics`);
+      for (const { topic } of this.binding.values())
+        this.client.subscribe(topic);
+      this.logger.log(
+        `MQTT connected — subscribed to ${this.binding.size} topics`,
+      );
     });
 
     this.client.on('reconnect', () => this.logger.warn('MQTT reconnecting…'));
-    this.client.on('error', (err) => this.logger.error(`MQTT error: ${err.message}`));
+    this.client.on('error', (err) =>
+      this.logger.error(`MQTT error: ${err.message}`),
+    );
 
     this.client.on('message', (topic, payload) => {
       const [, mac] = topic.split('/');

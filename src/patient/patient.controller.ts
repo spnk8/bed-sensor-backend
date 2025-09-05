@@ -46,6 +46,14 @@ export class PatientController {
     return await this.patientService.getPatientByID(id);
   }
 
+  @Get('site/:site_id')
+  @ApiOperation({ summary: 'Get patients by Site ID' })
+  @ApiParam({ name: 'site_id', type: Number, description: 'Site ID' })
+  @ApiResponse({ status: 200, description: 'Patients data retrieved' })
+  async findBySite(@Param('site_id') site_id: number) {
+    return await this.patientService.getPatientsBySiteID(site_id);
+  }
+
   @Get(':floor/:floor_id')
   @ApiOperation({ summary: 'Get patients by Floor ID' })
   @ApiParam({ name: 'floor_id', type: Number, description: 'Floor ID' })

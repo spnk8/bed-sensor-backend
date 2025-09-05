@@ -28,7 +28,7 @@ export class HistoryNotificationService {
     return this.historyNotificationRepository.findOne({ where: { Id: id } });
   }
 
-    async findBySiteId(site_id: number) {
+  async findBySiteId(site_id: number) {
     return this.historyNotificationRepository
       .createQueryBuilder('history')
       .innerJoin(Patient, 'patient', 'history.Patient_Id = patient.patient_id')

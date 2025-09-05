@@ -38,6 +38,7 @@ export class PatientService {
 
     return newPatient;
   }
+
   async getPatientsByFloorID(floor_id): Promise<Patient[]> {
     const pas = await this.patientsRepository.find({
       where: { floor_id: Number(floor_id) },
@@ -52,6 +53,14 @@ export class PatientService {
 
   getAllPatient(): Promise<Patient[]> {
     return this.patientsRepository.find();
+  }
+
+  async getPatientsBySiteID(site_id: number): Promise<Patient[]> {
+    console.log('Fetching patients for site_id:', site_id);
+    return await this.patientsRepository.find({
+      where: { site_id },
+      // relations: ['sensors'],
+    });
   }
 
   async getPatientByID(patient_id: number): Promise<Patient | null> {
