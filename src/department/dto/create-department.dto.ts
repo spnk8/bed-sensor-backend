@@ -1,6 +1,18 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { IsNotEmpty, IsString, IsArray, ArrayNotEmpty, IsInt } from 'class-validator';
 
 export class CreateDepartmentDto {
-  @ApiProperty({ example: 'ผ่าตัด', description: 'Department name' })
-  name: string;
+  @IsNotEmpty()
+  @IsString()
+  department_name: string;
+
+  @IsArray()
+  @ArrayNotEmpty()
+  @IsInt({ each: true })
+  building_ids: number[];
+
+  @IsArray()
+  @ArrayNotEmpty()
+  @IsInt({ each: true })
+  floor_ids: number[];
 }
+
