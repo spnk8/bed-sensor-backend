@@ -16,6 +16,7 @@ export class DepartmentService {
     private readonly departmentBuildingRepo: Repository<DepartmentBuilding>,
   ) {}
 
+  // สร้าง Department ใหม่
   async create(dto: CreateDepartmentDto) {
     // 1. บันทึก department
     const department = this.departmentRepo.create({
@@ -24,17 +25,17 @@ export class DepartmentService {
     const savedDept = await this.departmentRepo.save(department);
 
     // 2. Mapping building/floor
-    const mappings = dto.building_ids.flatMap((buildingId) =>
-      dto.floor_ids.map((floorId) =>
-        this.departmentBuildingRepo.create({
-          department_id: savedDept.id,
-          building_id: buildingId,
-          floor_id: floorId,
-        }),
-      ),
+    const mappings = (dto.mappings || []).map(m =>
+      this.departmentBuildingRepo.create({
+        department: { id: savedDept.id }, // แทน department_id
+        building: { id: m.building_id },  // แทน building_id
+        floor: m.floor_id ? { id: m.floor_id } : undefined, // floor เป็น optional
+      }),
     );
 
-    await this.departmentBuildingRepo.save(mappings);
+    if (mappings.length > 0) {
+      await this.departmentBuildingRepo.save(mappings);
+    }
 
     return await this.departmentRepo.findOne({
       where: { id: savedDept.id },
@@ -42,12 +43,24 @@ export class DepartmentService {
     });
   }
 
+  // ดึง Department ทั้งหมด
   async findAll() {
-    return this.departmentRepo.find({
+    const depts = await this.departmentRepo.find({
       relations: ['departmentBuildings', 'departmentBuildings.building', 'departmentBuildings.floor'],
     });
+
+    return depts.map(d => ({
+      id: d.id,
+      name: d.name,
+      departmentBuildings: d.departmentBuildings?.map(db => ({
+        id: db.id,
+        building: db.building ? { id: db.building.id, build_name: db.building.build_name } : { id: 0, build_name: '-' },
+        floor: db.floor ? { id: db.floor.id, floor_name: db.floor.floor_name } : { id: 0, floor_name: '-' },
+      })) || [],
+    }));
   }
 
+  // ดึง Department ตาม id
   async findOne(id: number) {
     return this.departmentRepo.findOne({
       where: { id },
@@ -55,32 +68,32 @@ export class DepartmentService {
     });
   }
 
+  // อัปเดต Department
   async update(id: number, dto: UpdateDepartmentDto) {
-    await this.departmentRepo.update(id, { name: dto.department_name });
+    if (dto.department_name) {
+      await this.departmentRepo.update(id, { name: dto.department_name });
+    }
 
-    // clear mapping เดิม
+    // ลบ mapping เดิมทั้งหมด
     await this.departmentBuildingRepo.delete({ department_id: id });
 
-    const buildingIds = dto.building_ids ?? [];
-    const floorIds = dto.floor_ids ?? [];
-    const mappings = buildingIds.flatMap((buildingId) =>
-      floorIds.map((floorId) =>
+    // สร้าง mapping ใหม่
+  const mappings = (dto.mappings || []).map(m =>
     this.departmentBuildingRepo.create({
-      department_id: id,
-      building_id: buildingId,
-      floor_id: floorId,
+      department: { id }, 
+      building: { id: m.building_id }, 
+      floor: m.floor_id ? { id: m.floor_id } : undefined,
     }),
-  ),
-);
+  );
 
-if (mappings.length > 0) {
-  await this.departmentBuildingRepo.save(mappings);
-}
-
+    if (mappings.length > 0) {
+      await this.departmentBuildingRepo.save(mappings);
+    }
 
     return this.findOne(id);
   }
 
+  // ลบ Department
   async remove(id: number) {
     await this.departmentBuildingRepo.delete({ department_id: id });
     return this.departmentRepo.delete(id);

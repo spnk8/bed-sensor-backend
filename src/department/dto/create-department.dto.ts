@@ -1,4 +1,15 @@
-import { IsNotEmpty, IsString, IsArray, ArrayNotEmpty, IsInt } from 'class-validator';
+import { IsNotEmpty, IsString, IsArray, ValidateNested, IsInt, IsOptional } from 'class-validator';
+import { Type } from 'class-transformer';
+
+// Object สำหรับ mapping
+export class DepartmentMappingDto {
+  @IsInt()
+  building_id: number;
+
+  @IsOptional()
+  @IsInt()
+  floor_id?: number | null;
+}
 
 export class CreateDepartmentDto {
   @IsNotEmpty()
@@ -6,13 +17,9 @@ export class CreateDepartmentDto {
   department_name: string;
 
   @IsArray()
-  @ArrayNotEmpty()
-  @IsInt({ each: true })
-  building_ids: number[];
-
-  @IsArray()
-  @ArrayNotEmpty()
-  @IsInt({ each: true })
-  floor_ids: number[];
+  @ValidateNested({ each: true })
+  @Type(() => DepartmentMappingDto)
+  mappings: DepartmentMappingDto[];
 }
+
 
