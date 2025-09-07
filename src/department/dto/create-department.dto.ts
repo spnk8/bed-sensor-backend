@@ -21,5 +21,3 @@ export class CreateDepartmentDto {
   @Type(() => DepartmentMappingDto)
   mappings: DepartmentMappingDto[];
 }
-
-

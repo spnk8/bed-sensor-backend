@@ -1,34 +1,50 @@
-import { Controller, Get, Post, Body, Param, Delete, Put } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, Delete, Put, ParseIntPipe } from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { DepartmentService } from './department.service';
 import { CreateDepartmentDto } from './dto/create-department.dto';
 import { UpdateDepartmentDto } from './dto/update-department.dto';
+import { Department } from './entities/department.entity';
 
+@ApiTags('departments')
 @Controller('departments')
 export class DepartmentController {
   constructor(private readonly departmentService: DepartmentService) {}
 
   @Post()
-  create(@Body() dto: CreateDepartmentDto) {
+  @ApiOperation({ summary: 'สร้าง Department ใหม่ พร้อม mapping building/floor' })
+  @ApiResponse({ status: 201, description: 'Created', type: Department })
+  create(@Body() dto: CreateDepartmentDto): Promise<Department> {
     return this.departmentService.create(dto);
   }
 
   @Get()
-  findAll() {
+  @ApiOperation({ summary: 'ดึง Department ทั้งหมด' })
+  @ApiResponse({ status: 200, description: 'Success', type: [Department] })
+  findAll(): Promise<Department[]> {
     return this.departmentService.findAll();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.departmentService.findOne(+id);
+  @ApiOperation({ summary: 'ดึง Department ตาม ID' })
+  @ApiResponse({ status: 200, description: 'Success', type: Department })
+  findOne(@Param('id', ParseIntPipe) id: number): Promise<Department | null> {
+    return this.departmentService.findOne(id);
   }
 
   @Put(':id')
-  update(@Param('id') id: string, @Body() dto: UpdateDepartmentDto) {
-    return this.departmentService.update(+id, dto);
+  @ApiOperation({ summary: 'อัปเดต Department พร้อม mapping building/floor' })
+  @ApiResponse({ status: 200, description: 'Updated', type: Department })
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: UpdateDepartmentDto,
+  ): Promise<Department | null> {
+    return this.departmentService.update(id, dto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.departmentService.remove(+id);
+  @ApiOperation({ summary: 'ลบ Department พร้อม mapping ทั้งหมด' })
+  @ApiResponse({ status: 200, description: 'Deleted' })
+  remove(@Param('id', ParseIntPipe) id: number): Promise<void> {
+    return this.departmentService.remove(id);
   }
 }

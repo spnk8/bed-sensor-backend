@@ -6,7 +6,8 @@ import { Type } from 'class-transformer';
 export class UpdateDepartmentDto extends PartialType(CreateDepartmentDto) {
   @ApiProperty({ example: 1 })
   @IsInt()
-  id: number;
+  @IsOptional() // อัปเดต id ไม่จำเป็นต้องใส่เสมอ
+  id?: number;
 
   @ApiProperty({ example: '2025-08-29T10:00:00Z', format: 'date-time', required: false })
   @IsOptional()
@@ -22,4 +23,3 @@ export class UpdateDepartmentDto extends PartialType(CreateDepartmentDto) {
   @Type(() => DepartmentMappingDto)
   mappings?: DepartmentMappingDto[];
 }
-
