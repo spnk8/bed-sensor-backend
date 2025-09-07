@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Department } from './entities/department.entity';
@@ -16,37 +16,30 @@ export class DepartmentService {
     private readonly departmentBuildingRepo: Repository<DepartmentBuilding>,
   ) {}
 
-  async create(dto: CreateDepartmentDto) {
-    // 1. บันทึก department
-    const department = this.departmentRepo.create({
-      name: dto.department_name,
-    });
+  // สร้าง Department ใหม่ พร้อม mapping
+  async create(dto: CreateDepartmentDto): Promise<Department> {
+    const department = this.departmentRepo.create({ name: dto.department_name });
     const savedDept = await this.departmentRepo.save(department);
 
-    // 2. Mapping building/floor
-    const mappings = dto.building_ids.flatMap((buildingId) =>
-      dto.floor_ids.map((floorId) =>
-        this.departmentBuildingRepo.create({
-          department_id: savedDept.id,
-          building_id: buildingId,
-          floor_id: floorId,
-        }),
-      ),
+    const mappings = (dto.mappings || []).map(m =>
+      this.departmentBuildingRepo.create({
+        department: savedDept,
+        building: { id: m.building_id },
+        floor: m.floor_id ? { id: m.floor_id } : undefined,
+      }),
     );
 
-    await this.departmentBuildingRepo.save(mappings);
+    if (mappings.length > 0) {
+      await this.departmentBuildingRepo.save(mappings);
+    }
 
-    return await this.departmentRepo.findOne({
-      where: { id: savedDept.id },
-      relations: [
-        'departmentBuildings',
-        'departmentBuildings.building',
-        'departmentBuildings.floor',
-      ],
-    });
+    const dept = await this.findOne(savedDept.id);
+    if (!dept) throw new NotFoundException('Department not found after create');
+    return dept;
   }
 
-  async findAll() {
+  // ดึง Department ทั้งหมด
+  async findAll(): Promise<Department[]> {
     return this.departmentRepo.find({
       relations: [
         'departmentBuildings',
@@ -56,8 +49,9 @@ export class DepartmentService {
     });
   }
 
-  async findOne(id: number) {
-    return this.departmentRepo.findOne({
+  // ดึง Department ตาม id
+  async findOne(id: number): Promise<Department> {
+    const dept = await this.departmentRepo.findOne({
       where: { id },
       relations: [
         'departmentBuildings',
@@ -65,10 +59,18 @@ export class DepartmentService {
         'departmentBuildings.floor',
       ],
     });
+    if (!dept) throw new NotFoundException(`Department with id ${id} not found`);
+    return dept;
   }
 
-  async update(id: number, dto: UpdateDepartmentDto) {
-    await this.departmentRepo.update(id, { name: dto.department_name });
+  // update department พร้อม mapping
+  async update(id: number, dto: UpdateDepartmentDto): Promise<Department> {
+    const dept = await this.findOne(id); // ตรวจสอบว่ามี dept หรือไม่
+
+    if (dto.department_name) {
+      dept.name = dto.department_name;
+      await this.departmentRepo.save(dept);
+    }
 
     // clear mapping เดิม
     await this.departmentBuildingRepo.delete({ department_id: id });
@@ -77,13 +79,13 @@ export class DepartmentService {
     const floorIds = dto.floor_ids ?? [];
     const mappings = buildingIds.flatMap((buildingId) =>
       floorIds.map((floorId) =>
-        this.departmentBuildingRepo.create({
-          department_id: id,
-          building_id: buildingId,
-          floor_id: floorId,
-        }),
-      ),
-    );
+    this.departmentBuildingRepo.create({
+      department_id: id,
+      building_id: buildingId,
+      floor_id: floorId,
+    }),
+  ),
+);
 
     if (mappings.length > 0) {
       await this.departmentBuildingRepo.save(mappings);
@@ -92,8 +94,10 @@ export class DepartmentService {
     return this.findOne(id);
   }
 
-  async remove(id: number) {
-    await this.departmentBuildingRepo.delete({ department_id: id });
-    return this.departmentRepo.delete(id);
+  // ลบ Department พร้อม mapping
+  async remove(id: number): Promise<void> {
+    await this.departmentBuildingRepo.delete({ department: { id } });
+    await this.departmentRepo.delete(id);
+    return; // ให้ตรงกับ void
   }
 }
