@@ -1,4 +1,13 @@
-import { Controller, Get, Post, Body, Param, Delete, Put, ParseIntPipe } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Delete,
+  Put,
+  ParseIntPipe,
+} from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { DepartmentService } from './department.service';
 import { CreateDepartmentDto } from './dto/create-department.dto';
@@ -11,7 +20,9 @@ export class DepartmentController {
   constructor(private readonly departmentService: DepartmentService) {}
 
   @Post()
-  @ApiOperation({ summary: 'สร้าง Department ใหม่ พร้อม mapping building/floor' })
+  @ApiOperation({
+    summary: 'สร้าง Department ใหม่ พร้อม mapping building/floor',
+  })
   @ApiResponse({ status: 201, description: 'Created', type: Department })
   create(@Body() dto: CreateDepartmentDto): Promise<Department> {
     return this.departmentService.create(dto);

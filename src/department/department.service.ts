@@ -18,10 +18,12 @@ export class DepartmentService {
 
   // สร้าง Department ใหม่ พร้อม mapping
   async create(dto: CreateDepartmentDto): Promise<Department> {
-    const department = this.departmentRepo.create({ name: dto.department_name });
+    const department = this.departmentRepo.create({
+      name: dto.department_name,
+    });
     const savedDept = await this.departmentRepo.save(department);
 
-    const mappings = (dto.mappings || []).map(m =>
+    const mappings = (dto.mappings || []).map((m) =>
       this.departmentBuildingRepo.create({
         department: savedDept,
         building: { id: m.building_id },
@@ -59,7 +61,8 @@ export class DepartmentService {
         'departmentBuildings.floor',
       ],
     });
-    if (!dept) throw new NotFoundException(`Department with id ${id} not found`);
+    if (!dept)
+      throw new NotFoundException(`Department with id ${id} not found`);
     return dept;
   }
 
@@ -79,13 +82,13 @@ export class DepartmentService {
     const floorIds = dto.floor_ids ?? [];
     const mappings = buildingIds.flatMap((buildingId) =>
       floorIds.map((floorId) =>
-    this.departmentBuildingRepo.create({
-      department_id: id,
-      building_id: buildingId,
-      floor_id: floorId,
-    }),
-  ),
-);
+        this.departmentBuildingRepo.create({
+          department_id: id,
+          building_id: buildingId,
+          floor_id: floorId,
+        }),
+      ),
+    );
 
     if (mappings.length > 0) {
       await this.departmentBuildingRepo.save(mappings);
