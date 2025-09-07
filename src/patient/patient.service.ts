@@ -21,7 +21,7 @@ export class PatientService {
     private readonly configService: ConfigService,
     private readonly mqttService: MqttService,
     private readonly notificationSettingService: NotificationSettingService,
-        @InjectRepository(Building)
+    @InjectRepository(Building)
     private buildingRepository: Repository<Building>,
   ) {}
 
@@ -54,9 +54,14 @@ export class PatientService {
     return pas;
   }
 
-  async getPatientsByBuildingAndDepartment(building_id: number, department_id: number): Promise<Patient[]> {
+  async getPatientsByBuildingAndDepartment(
+    building_id: number,
+    department_id: number,
+  ): Promise<Patient[]> {
     // Find the building to get its site_id
-    const building = await this.buildingRepository.findOneBy({ id: building_id });
+    const building = await this.buildingRepository.findOneBy({
+      id: building_id,
+    });
     if (!building) {
       throw new Error(`Building with id ${building_id} not found`);
     }

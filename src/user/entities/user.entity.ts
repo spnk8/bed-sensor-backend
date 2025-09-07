@@ -26,6 +26,6 @@ export class User {
   floor_id: number;
   @Column()
   roles_code: string;
-   @Column()
+  @Column()
   department_id: number;
 }

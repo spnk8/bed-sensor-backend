@@ -35,6 +35,7 @@ import { NotificationModule } from './notification/notification.module';
 import { DepartmentModule } from './department/department.module';
 import { DepartmentBuildingModule } from './department_building/department-building.module';
 import { BedModule } from './bed/bed.module';
+import { PatientHistoryModule } from './patient-history/patient-history.module';
 
 @Module({
   imports: [
@@ -53,6 +54,7 @@ import { BedModule } from './bed/bed.module';
     UsersModule,
     PatientModule,
     // NotiTemplateModule,
+    PatientHistoryModule,
     LlmModule,
     SensorStatusModule,
     SensorsModule,

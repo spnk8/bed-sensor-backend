@@ -13,7 +13,7 @@ import { Building } from 'src/buildings/entities/building.entity';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([Patient,Building]),
+    TypeOrmModule.forFeature([Patient, Building]),
     MqttModule,
     NotificationSettingModule,
     NotificationModule,

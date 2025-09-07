@@ -1,4 +1,10 @@
-import { IsNotEmpty, IsString, IsArray, ArrayNotEmpty, IsInt } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsString,
+  IsArray,
+  ArrayNotEmpty,
+  IsInt,
+} from 'class-validator';
 
 export class CreateDepartmentDto {
   @IsNotEmpty()
@@ -15,4 +21,3 @@ export class CreateDepartmentDto {
   @IsInt({ each: true })
   floor_ids: number[];
 }
-

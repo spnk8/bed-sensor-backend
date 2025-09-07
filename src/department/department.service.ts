@@ -38,20 +38,32 @@ export class DepartmentService {
 
     return await this.departmentRepo.findOne({
       where: { id: savedDept.id },
-      relations: ['departmentBuildings', 'departmentBuildings.building', 'departmentBuildings.floor'],
+      relations: [
+        'departmentBuildings',
+        'departmentBuildings.building',
+        'departmentBuildings.floor',
+      ],
     });
   }
 
   async findAll() {
     return this.departmentRepo.find({
-      relations: ['departmentBuildings', 'departmentBuildings.building', 'departmentBuildings.floor'],
+      relations: [
+        'departmentBuildings',
+        'departmentBuildings.building',
+        'departmentBuildings.floor',
+      ],
     });
   }
 
   async findOne(id: number) {
     return this.departmentRepo.findOne({
       where: { id },
-      relations: ['departmentBuildings', 'departmentBuildings.building', 'departmentBuildings.floor'],
+      relations: [
+        'departmentBuildings',
+        'departmentBuildings.building',
+        'departmentBuildings.floor',
+      ],
     });
   }
 
@@ -65,18 +77,17 @@ export class DepartmentService {
     const floorIds = dto.floor_ids ?? [];
     const mappings = buildingIds.flatMap((buildingId) =>
       floorIds.map((floorId) =>
-    this.departmentBuildingRepo.create({
-      department_id: id,
-      building_id: buildingId,
-      floor_id: floorId,
-    }),
-  ),
-);
+        this.departmentBuildingRepo.create({
+          department_id: id,
+          building_id: buildingId,
+          floor_id: floorId,
+        }),
+      ),
+    );
 
-if (mappings.length > 0) {
-  await this.departmentBuildingRepo.save(mappings);
-}
-
+    if (mappings.length > 0) {
+      await this.departmentBuildingRepo.save(mappings);
+    }
 
     return this.findOne(id);
   }

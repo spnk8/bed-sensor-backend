@@ -85,9 +85,11 @@ export class PatientController {
     @Param('building_id') building_id: number,
     @Param('department_id') department_id: number,
   ) {
-    return await this.patientService.getPatientsByBuildingAndDepartment(building_id, department_id);
+    return await this.patientService.getPatientsByBuildingAndDepartment(
+      building_id,
+      department_id,
+    );
   }
-
 
   @Delete(':id')
   @ApiOperation({ summary: 'Delete patient' })
