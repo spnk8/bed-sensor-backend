@@ -66,9 +66,9 @@ export class DepartmentService {
     return dept;
   }
 
-  // update department พร้อม mapping
-  async update(id: number, dto: UpdateDepartmentDto): Promise<Department> {
-    const dept = await this.findOne(id); // ตรวจสอบว่ามี dept หรือไม่
+// update department พร้อม mapping
+async update(id: number, dto: UpdateDepartmentDto): Promise<Department> {
+  const dept = await this.findOne(id); // ตรวจสอบว่ามี dept หรือไม่
 
     if (dto.department_name) {
       dept.name = dto.department_name;
@@ -76,18 +76,15 @@ export class DepartmentService {
     }
 
     // clear mapping เดิม
-    await this.departmentBuildingRepo.delete({ department_id: id });
+    await this.departmentBuildingRepo.delete({ department: { id } });
 
-    const buildingIds = dto.building_ids ?? [];
-    const floorIds = dto.floor_ids ?? [];
-    const mappings = buildingIds.flatMap((buildingId) =>
-      floorIds.map((floorId) =>
-        this.departmentBuildingRepo.create({
-          department_id: id,
-          building_id: buildingId,
-          floor_id: floorId,
-        }),
-      ),
+    // ✅ ใช้ dto.mappings เหมือน create()
+    const mappings = (dto.mappings || []).map((m) =>
+      this.departmentBuildingRepo.create({
+        department: dept,
+        building: { id: m.building_id },
+        floor: m.floor_id ? { id: m.floor_id } : undefined,
+      }),
     );
 
     if (mappings.length > 0) {

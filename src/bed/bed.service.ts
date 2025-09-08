@@ -18,19 +18,36 @@ export class BedService {
   }
 
   findAll() {
-    return this.repo.find();
+    return this.repo.find({
+      relations: [
+        'departmentBuilding',
+        'departmentBuilding.department',
+        'departmentBuilding.building',
+        'departmentBuilding.floor',
+      ],
+    })
   }
 
   async findOne(id: number) {
-    const bed = await this.repo.findOne({ where: { bed_id: id } });
+    const bed = await this.repo.findOne({
+      where: { bed_id: id },
+      relations: [
+        'departmentBuilding',
+        'departmentBuilding.department',
+        'departmentBuilding.building',
+        'departmentBuilding.floor',
+      ],
+    });
     if (!bed) throw new NotFoundException(`Bed #${id} not found`);
     return bed;
   }
 
+
   async update(id: number, dto: UpdateBedDto) {
-    await this.repo.update(id, dto);
+    await this.repo.update({ bed_id: id }, dto);  // ใช้ bed_id ชัดเจน
     return this.findOne(id);
   }
+
 
   async remove(id: number) {
     const result = await this.repo.delete(id);
