@@ -68,32 +68,32 @@ export class DepartmentService {
 
   // update department พร้อม mapping
   async update(id: number, dto: UpdateDepartmentDto): Promise<Department> {
-    const dept = await this.findOne(id); // ตรวจสอบว่ามี dept หรือไม่
+    // const dept = await this.findOne(id); // ตรวจสอบว่ามี dept หรือไม่
 
-    if (dto.department_name) {
-      dept.name = dto.department_name;
-      await this.departmentRepo.save(dept);
-    }
+    // if (dto.department_name) {
+    //   dept.name = dto.department_name;
+    //   await this.departmentRepo.save(dept);
+    // }
 
-    // clear mapping เดิม
-    await this.departmentBuildingRepo.delete({ department_id: id });
+    // // clear mapping เดิม
+    // await this.departmentBuildingRepo.delete({ department_id: id });
 
-    const buildingIds = dto.building_ids ?? [];
-    const floorIds = dto.floor_ids ?? [];
-    const mappings = buildingIds.flatMap((buildingId) =>
-      floorIds.map((floorId) =>
-        this.departmentBuildingRepo.create({
-          department_id: id,
-          building_id: buildingId,
-          floor_id: floorId,
-        }),
-      ),
-    );
+    // const buildingIds = dto.building_ids ?? [];
+    // const floorIds = dto.floor_ids ?? [];
+    // const mappings = buildingIds.flatMap((buildingId) =>
+    //   floorIds.map((floorId) =>
+    //     this.departmentBuildingRepo.create({
+    //       department_id: id,
+    //       building_id: buildingId,
+    //       floor_id: floorId,
+    //     }),
+    //   ),
+    // );
 
-    if (mappings.length > 0) {
-      await this.departmentBuildingRepo.save(mappings);
-    }
-
+    // if (mappings.length > 0) {
+    //   await this.departmentBuildingRepo.save(mappings);
+    // }   มันรันไม่ได้ คอมเม้นท์ไว้ก่อน
+    console.log('Updating department with data:', dto);
     return this.findOne(id);
   }
 

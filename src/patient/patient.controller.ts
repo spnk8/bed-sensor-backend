@@ -54,6 +54,13 @@ export class PatientController {
     return await this.patientService.getPatientsBySiteID(site_id);
   }
 
+  @Get('active/case')
+  @ApiOperation({ summary: 'Get patients active status' })
+  @ApiResponse({ status: 200, description: 'Patients data retrieved' })
+  async findAllActive() {
+    return await this.patientService.findAllPatientActiveCase();
+  }
+
   @Get(':floor/:floor_id')
   @ApiOperation({ summary: 'Get patients by Floor ID' })
   @ApiParam({ name: 'floor_id', type: Number, description: 'Floor ID' })

@@ -11,6 +11,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { SensorsService } from 'src/sensor/sensor.service';
 import { Building } from 'src/buildings/entities/building.entity';
+import { PatientHistoryService } from 'src/patient-history/patient-history.service';
 
 @Injectable()
 export class PatientService {
@@ -21,6 +22,7 @@ export class PatientService {
     private readonly configService: ConfigService,
     private readonly mqttService: MqttService,
     private readonly notificationSettingService: NotificationSettingService,
+    private readonly patientHistoryService: PatientHistoryService,
     @InjectRepository(Building)
     private buildingRepository: Repository<Building>,
   ) {}
@@ -34,6 +36,16 @@ export class PatientService {
       await this.notificationSettingService.createDefaultNotificationSettings(
         newPatient.patient_id,
       );
+      await this.patientHistoryService.create({
+        patient_id: newPatient.patient_id,
+        sensors_id: null,
+        in_date: new Date(),
+        out_date: null,
+        remark: '',
+        status: '0',
+        create_user_id: newPatient.create_user_id,
+        update_user_id: newPatient.update_user_id,
+      });
     } catch (error) {
       console.error('❌ Error creating default notification settings:', error);
       // ไม่ throw error เพราะไม่ต้องการให้การสร้าง patient ล้มเหลว
@@ -209,6 +221,12 @@ export class PatientService {
           if (err) console.error('❌ Error deleting old image:', err);
         });
       }
+    });
+  }
+
+  findAllPatientActiveCase() {
+    return this.patientsRepository.find({
+      where: { status: 1 },
     });
   }
 }

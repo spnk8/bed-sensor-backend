@@ -8,11 +8,11 @@ export class PatientHistory {
   @Column()
   patient_id: number;
 
-  @Column()
-  sensors_id: number;
+  @Column({ nullable: true })
+  sensors_id?: number;
 
   @Column({ type: 'timestamp', nullable: false })
-  in_date?: Date;
+  in_date: Date;
 
   @Column({ type: 'timestamp', nullable: true })
   out_date?: Date;

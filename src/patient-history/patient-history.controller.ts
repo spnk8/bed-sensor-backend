@@ -21,10 +21,14 @@ export class PatientHistoryController {
   create(@Body() dto: CreatePatientHistoryDto) {
     return this.patienthistoryService.create(dto);
   }
-
   @Get()
   findAll() {
     return this.patienthistoryService.findAll();
+  }
+
+  @Get('active-case')
+  findActiveCase() {
+    return this.patienthistoryService.findActiveCase();
   }
 
   @Get(':id')

@@ -13,12 +13,18 @@ export class PatientHistoryService {
   ) {}
 
   create(dto: CreatePatientHistoryDto) {
-    return this.PatientHistoryRepository.save(dto);
+    return this.PatientHistoryRepository.save(dto as PatientHistory);
   }
 
   findAll() {
     return this.PatientHistoryRepository.find({
       where: { status: '1' },
+    });
+  }
+
+  findActiveCase() {
+    return this.PatientHistoryRepository.find({
+      where: { status: '0' },
     });
   }
 
