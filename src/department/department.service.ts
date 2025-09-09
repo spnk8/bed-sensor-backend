@@ -69,12 +69,10 @@ export class DepartmentService {
   // update department พร้อม mapping
   async update(id: number, dto: UpdateDepartmentDto): Promise<Department> {
     const dept = await this.findOne(id); // ตรวจสอบว่ามี dept หรือไม่
-
-    // if (dto.department_name) {
-    //   dept.name = dto.department_name;
-    //   await this.departmentRepo.save(dept);
-    // }
-
+    if (dto.department_name) {
+      dept.name = dto.department_name;
+      await this.departmentRepo.save(dept);
+    }
     // clear mapping เดิม
     await this.departmentBuildingRepo.delete({ department: { id } });
 
@@ -91,9 +89,9 @@ export class DepartmentService {
       await this.departmentBuildingRepo.save(mappings);
     }
 
-    // if (mappings.length > 0) {
-    //   await this.departmentBuildingRepo.save(mappings);
-    // }   มันรันไม่ได้ คอมเม้นท์ไว้ก่อน
+    if (mappings.length > 0) {
+      await this.departmentBuildingRepo.save(mappings);
+    }
     console.log('Updating department with data:', dto);
     return this.findOne(id);
   }
