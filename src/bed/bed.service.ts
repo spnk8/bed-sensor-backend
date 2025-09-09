@@ -25,7 +25,7 @@ export class BedService {
         'departmentBuilding.building',
         'departmentBuilding.floor',
       ],
-    })
+    });
   }
 
   async findOne(id: number) {
@@ -42,12 +42,10 @@ export class BedService {
     return bed;
   }
 
-
   async update(id: number, dto: UpdateBedDto) {
-    await this.repo.update({ bed_id: id }, dto);  // ใช้ bed_id ชัดเจน
+    await this.repo.update({ bed_id: id }, dto); // ใช้ bed_id ชัดเจน
     return this.findOne(id);
   }
-
 
   async remove(id: number) {
     const result = await this.repo.delete(id);
