@@ -9,14 +9,17 @@ import { NotificationSettingModule } from '../notification-setting/notification-
 import { NotificationModule } from '../notification/notification.module';
 import { SensorsService } from 'src/sensor/sensor.service';
 import { SensorsModule } from 'src/sensor/sensor.module';
+import { Building } from 'src/buildings/entities/building.entity';
+import { PatientHistoryModule } from 'src/patient-history/patient-history.module';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([Patient]),
+    TypeOrmModule.forFeature([Patient, Building]),
     MqttModule,
     NotificationSettingModule,
     NotificationModule,
     SensorsModule,
+    PatientHistoryModule,
   ],
   controllers: [PatientController],
   providers: [PatientService, PatientGateway, SensorsService],

@@ -32,6 +32,11 @@ export class HistoryNotificationController {
     return this.historyNotificationService.findOne(+id);
   }
 
+  @Get('site/:site_id')
+  findBySiteId(@Param('site_id') site_id: string) {
+    return this.historyNotificationService.findBySiteId(Number(site_id));
+  }
+
   // @Patch(':id')
   // update(@Param('id') id: string, @Body() updateHistoryNotificationDto: UpdateHistoryNotificationDto) {
   //   return this.historyNotificationService.update(+id, updateHistoryNotificationDto);

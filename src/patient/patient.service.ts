@@ -10,6 +10,8 @@ import { NotificationSettingService } from '../notification-setting/notification
 import * as fs from 'fs';
 import * as path from 'path';
 import { SensorsService } from 'src/sensor/sensor.service';
+import { Building } from 'src/buildings/entities/building.entity';
+import { PatientHistoryService } from 'src/patient-history/patient-history.service';
 
 @Injectable()
 export class PatientService {
@@ -20,6 +22,9 @@ export class PatientService {
     private readonly configService: ConfigService,
     private readonly mqttService: MqttService,
     private readonly notificationSettingService: NotificationSettingService,
+    private readonly patientHistoryService: PatientHistoryService,
+    @InjectRepository(Building)
+    private buildingRepository: Repository<Building>,
   ) {}
 
   async create(createPatientDto: CreatePatientDto): Promise<Patient> {
@@ -31,6 +36,16 @@ export class PatientService {
       await this.notificationSettingService.createDefaultNotificationSettings(
         newPatient.patient_id,
       );
+      await this.patientHistoryService.create({
+        patient_id: newPatient.patient_id,
+        sensors_id: null,
+        in_date: new Date(),
+        out_date: null,
+        remark: '',
+        status: '0',
+        create_user_id: newPatient.create_user_id,
+        update_user_id: newPatient.update_user_id,
+      });
     } catch (error) {
       console.error('❌ Error creating default notification settings:', error);
       // ไม่ throw error เพราะไม่ต้องการให้การสร้าง patient ล้มเหลว
@@ -38,6 +53,7 @@ export class PatientService {
 
     return newPatient;
   }
+
   async getPatientsByFloorID(floor_id): Promise<Patient[]> {
     const pas = await this.patientsRepository.find({
       where: { floor_id: Number(floor_id) },
@@ -50,8 +66,32 @@ export class PatientService {
     return pas;
   }
 
+  async getPatientsByBuildingAndDepartment(
+    building_id: number,
+    department_id: number,
+  ): Promise<Patient[]> {
+    // Find the building to get its site_id
+    const building = await this.buildingRepository.findOneBy({
+      id: building_id,
+    });
+    if (!building) {
+      throw new Error(`Building with id ${building_id} not found`);
+    }
+    // Use the building's site_id to find patients
+    return this.patientsRepository.find({
+      where: { site_id: building.sites_id, department_id },
+    });
+  }
   getAllPatient(): Promise<Patient[]> {
     return this.patientsRepository.find();
+  }
+
+  async getPatientsBySiteID(site_id: number): Promise<Patient[]> {
+    console.log('Fetching patients for site_id:', site_id);
+    return await this.patientsRepository.find({
+      where: { site_id },
+      // relations: ['sensors'],
+    });
   }
 
   async getPatientByID(patient_id: number): Promise<Patient | null> {
@@ -181,6 +221,12 @@ export class PatientService {
           if (err) console.error('❌ Error deleting old image:', err);
         });
       }
+    });
+  }
+
+  findAllPatientActiveCase() {
+    return this.patientsRepository.find({
+      where: { status: 1 },
     });
   }
 }

@@ -46,6 +46,21 @@ export class PatientController {
     return await this.patientService.getPatientByID(id);
   }
 
+  @Get('site/:site_id')
+  @ApiOperation({ summary: 'Get patients by Site ID' })
+  @ApiParam({ name: 'site_id', type: Number, description: 'Site ID' })
+  @ApiResponse({ status: 200, description: 'Patients data retrieved' })
+  async findBySite(@Param('site_id') site_id: number) {
+    return await this.patientService.getPatientsBySiteID(site_id);
+  }
+
+  @Get('active/case')
+  @ApiOperation({ summary: 'Get patients active status' })
+  @ApiResponse({ status: 200, description: 'Patients data retrieved' })
+  async findAllActive() {
+    return await this.patientService.findAllPatientActiveCase();
+  }
+
   @Get(':floor/:floor_id')
   @ApiOperation({ summary: 'Get patients by Floor ID' })
   @ApiParam({ name: 'floor_id', type: Number, description: 'Floor ID' })
@@ -70,6 +85,17 @@ export class PatientController {
     @Body() updatePatientDto: UpdatePatientDto,
   ) {
     return await this.patientService.updatePatient(id, updatePatientDto);
+  }
+
+  @Get('by-building-department/:building_id/:department_id')
+  async findByBuildingAndDepartment(
+    @Param('building_id') building_id: number,
+    @Param('department_id') department_id: number,
+  ) {
+    return await this.patientService.getPatientsByBuildingAndDepartment(
+      building_id,
+      department_id,
+    );
   }
 
   @Delete(':id')

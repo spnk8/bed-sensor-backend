@@ -43,12 +43,10 @@ export class MqttService implements OnModuleInit {
     return this.vitalMap.get(pid)?.get(sid) ?? -1;
   }
 
-  // เพิ่มฟังก์ชันเพื่อตรวจสอบสถานะการเชื่อมต่อ
   isConnected(): boolean {
     return this.client?.connected || false;
   }
 
-  // เพิ่มฟังก์ชันเพื่อดูสถานะ binding
   getConnectionInfo(): {
     connected: boolean;
     bindingsCount: number;
@@ -87,6 +85,7 @@ export class MqttService implements OnModuleInit {
       where: { mac: Not(IsNull()) },
       select: ['id', 'mac', 'sensorType_Id', 'patient_id'],
     });
+
     sensors.forEach((s) => {
       if (!s.patient_id) return;
       const sid = s.sensorType_Id ?? 1;
@@ -101,32 +100,47 @@ export class MqttService implements OnModuleInit {
         `Bind sensor ${s.id} (${s.mac}) → patient ${s.patient_id} (${topic})`,
       );
     });
+
     this.logger.log(
       `Build bindings: ${this.binding.size} sensors, ${this.vitalMap.size} patients`,
     );
   }
 
   private initMqtt() {
+    // โหลดค่า env
     const mqttHost = this.configService.get<string>('MQTT_HOST', 'localhost');
     const mqttPort = this.configService.get<number>('MQTT_PORT', 1883);
+    const mqttClientId =
+      this.configService.get<string>('MQTT_CLIENT_ID', 'bed-sensor-backend') +
+      '_' +
+      Math.random().toString(16).slice(2, 10);
+    const mqttUsername =
+      this.configService.get<string>('MQTT_USERNAME') || 'web';
+    const mqttPassword =
+      this.configService.get<string>('MQTT_PASSWORD') || 'BfXqj5Fx';
+    const mqttReconnect = this.configService.get<number>(
+      'MQTT_RECONNECT_PERIOD',
+      5000,
+    );
+    const mqttTimeout = this.configService.get<number>(
+      'MQTT_CONNECT_TIMEOUT',
+      30000,
+    );
+
+    this.logger.log(
+      `MQTT Config → host: ${mqttHost}, port: ${mqttPort}, clientId: ${mqttClientId}`,
+    );
+
     const mqttUrl = `mqtt://${mqttHost}:${mqttPort}`;
 
     this.client = mqtt.connect(mqttUrl, {
-      clientId:
-        this.configService.get<string>('MQTT_CLIENT_ID', 'bed-sensor-backend') +
-        '_' +
-        Math.random().toString(16).slice(2, 10),
-      username: this.configService.get<string>('MQTT_USERNAME') || 'web',
-      password: this.configService.get<string>('MQTT_PASSWORD') || 'BfXqj5Fx',
-      reconnectPeriod: this.configService.get<number>(
-        'MQTT_RECONNECT_PERIOD',
-        5000,
-      ),
-      connectTimeout: this.configService.get<number>(
-        'MQTT_CONNECT_TIMEOUT',
-        30000,
-      ),
+      clientId: mqttClientId,
+      username: mqttUsername,
+      password: mqttPassword,
+      reconnectPeriod: mqttReconnect,
+      connectTimeout: mqttTimeout,
     });
+
     this.client.on('connect', () => {
       for (const { topic } of this.binding.values())
         this.client.subscribe(topic);
@@ -134,10 +148,12 @@ export class MqttService implements OnModuleInit {
         `MQTT connected — subscribed to ${this.binding.size} topics`,
       );
     });
+
     this.client.on('reconnect', () => this.logger.warn('MQTT reconnecting…'));
     this.client.on('error', (err) =>
       this.logger.error(`MQTT error: ${err.message}`),
     );
+
     this.client.on('message', (topic, payload) => {
       const [, mac] = topic.split('/');
       const bind = this.binding.get(mac);

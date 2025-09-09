@@ -6,6 +6,8 @@ import { ConfigService } from '@nestjs/config';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  const cors = require('cors');
+  app.use(cors());
   const configService = app.get(ConfigService);
 
   // Swagger Configuration
@@ -25,8 +27,35 @@ async function bootstrap() {
   }
 
   // เปิดใช้งาน CORS
+  const corsOrigins = configService.get<string>(
+    'CORS_ORIGIN',
+    'http://localhost:9000',
+  );
+  const allowedOrigins = corsOrigins.split(',').map((origin) => origin.trim());
+
   app.enableCors({
-    origin: configService.get<string>('CORS_ORIGIN'), // URL ของ Frontend
+    origin: (
+      origin: string | undefined,
+      callback: (err: Error | null, allow?: boolean) => void,
+    ) => {
+      // Allow requests with no origin (like mobile apps or curl requests)
+      if (!origin) return callback(null, true);
+
+      // Check if the origin is in the allowed origins list
+      if (allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      // For development, allow localhost origins
+      if (
+        configService.get<string>('NODE_ENV') === 'development' &&
+        origin.includes('localhost')
+      ) {
+        return callback(null, true);
+      }
+
+      return callback(new Error('Not allowed by CORS'));
+    },
     methods: configService.get<string>(
       'CORS_METHODS',
       'GET,HEAD,PUT,PATCH,POST,DELETE',
@@ -35,6 +64,7 @@ async function bootstrap() {
       'CORS_ALLOWED_HEADERS',
       'Content-Type, Authorization',
     ),
+    credentials: true, // Allow credentials (cookies, authorization headers)
   });
 
   // เสิร์ฟ static files จากโฟลเดอร์ uploads

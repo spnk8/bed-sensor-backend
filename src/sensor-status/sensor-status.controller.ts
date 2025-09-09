@@ -4,8 +4,8 @@ import {
   Delete,
   Get,
   Param,
-  Patch,
   Post,
+  Put,
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
@@ -46,7 +46,7 @@ export class SensorStatusController {
     return await this.sensorStatusService.create(createSensorStatusDto);
   }
 
-  @Patch(':id')
+  @Put(':id')
   async update(
     @Param('id') id: string,
     @Body() updateDto: UpdateSensorStatusDto,
