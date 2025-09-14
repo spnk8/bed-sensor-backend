@@ -79,7 +79,7 @@ export class PatientService {
     }
     // Use the building's site_id to find patients
     return this.patientsRepository.find({
-      where: { site_id: building.sites_id, department_id },
+      where: { site_id: building.sites_id, department_id, status: 1 },
     });
   }
   getAllPatient(): Promise<Patient[]> {
