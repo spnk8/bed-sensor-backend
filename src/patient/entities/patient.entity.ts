@@ -13,6 +13,8 @@ export class Patient {
   @Column()
   telFam: string;
   @Column()
+  thaiId: string;
+  @Column()
   image: string;
   @Column()
   sex: string;

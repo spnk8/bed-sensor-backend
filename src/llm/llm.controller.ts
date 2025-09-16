@@ -1,14 +1,14 @@
 import { Controller, Get, Param, Post } from '@nestjs/common';
 import { LlmService } from 'src/llm/llm.service';
 import { PatientService } from 'src/patient/patient.service';
-// import { MqttService } from 'src/mqtt/mqtt.service';
+import { MqttService } from 'src/mqtt/mqtt.service';
 
 @Controller('llm-patient')
 export class LLMController {
   constructor(
     private readonly llmService: LlmService,
     private readonly patientService: PatientService,
-    // private readonly mqtt: MqttService,
+    private readonly mqtt: MqttService,
   ) {}
 
   @Post('summary/:id')
@@ -23,6 +23,8 @@ export class LLMController {
 
     const summary = await this.llmService.summarizePatient({
       remark: patient.remark,
+      // oxygen: oxygen,
+      // heartRate: heartRate,
     });
 
     return { summary };

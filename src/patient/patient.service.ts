@@ -103,11 +103,25 @@ export class PatientService {
       throw new Error(`User with id ${patient_id} not found`);
     }
 
-    if (patient.image) {
-      const baseUrl =
-        this.configService.get<string>('BASE_URL') ?? 'http://localhost:3000';
-      patient.image = `${baseUrl}${patient.image}`;
-    }
+    // if (patient.image) {
+    //   // 🔹 รองรับทั้ง path เก่าและใหม่
+    //   const relativePath = patient.image.replace('/uploads/', '');
+    //   let imagePath: string;
+
+    //   if (relativePath.startsWith('patient/')) {
+    //     // ไฟล์ใหม่ในโฟลเดอร์ patient
+    //     imagePath = path.join(__dirname, '../../uploads', relativePath);
+    //   } else {
+    //     // ไฟล์เก่าใน root uploads
+    //     imagePath = path.join(__dirname, '../../uploads', relativePath);
+    //   }
+    //   if (fs.existsSync(imagePath)) {
+    //     patient.image = `/uploads/${relativePath}`;
+    //   } else {
+    //     console.warn(`Image file does not exist at path: ${imagePath}`);
+    //     patient.image = ''; // หรือกำหนดค่าอื่นที่เหมาะสมเมื่อไฟล์ไม่พบ
+    //   }
+    // }
 
     return patient;
   }
