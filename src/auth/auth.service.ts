@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { ForbiddenException, HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { UsersService } from 'src/user/users.service';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
@@ -9,6 +9,7 @@ export class AuthService {
     private usersService: UsersService,
     private jwtService: JwtService,
   ) {}
+
   async signIn(
     user_name: string,
     user_password: string,
@@ -18,7 +19,17 @@ export class AuthService {
     const user = await this.usersService.getUserByUsername(user_name);
     if (!user || !user.user_password) {
       console.log('User not found or no password:', user_name);
-      throw new UnauthorizedException('Invalid credentials');
+      throw new HttpException(
+        { status: HttpStatus.UNAUTHORIZED, errorType: 'invalid_credentials', message: 'Invalid credentials' },
+        HttpStatus.UNAUTHORIZED,
+      );
+    }
+    if (!user.status) {
+      console.log('User is inactive:', user_name);
+      throw new HttpException(
+        { status: HttpStatus.FORBIDDEN, errorType: 403, message: 'User is inactive' },
+        HttpStatus.FORBIDDEN,
+      );
     }
 
     console.log('User found, checking password...');
@@ -33,13 +44,15 @@ export class AuthService {
 
     if (!isPasswordValid) {
       console.log('Invalid password for user:', user_name);
-      throw new UnauthorizedException('Invalid credentials');
+      throw new HttpException(
+        { status: HttpStatus.UNAUTHORIZED, errorType: 401, message: 'Invalid password' },
+        HttpStatus.UNAUTHORIZED,
+      );
     }
 
     console.log('Login successful for user:', user_name);
     const payload = { sub: user.id, user_name: user.user_name };
 
-    // 🔒 ลบรหัสผ่านออกจาก response ก่อนส่งกลับ
     const userResponse = {
       id: user.id,
       profile_id: user.profile_id,
@@ -53,7 +66,6 @@ export class AuthService {
       floor_id: user.floor_id,
       roles_code: user.roles_code,
       department_id: user.department_id,
-      // ไม่รวม user_password
     };
 
     return {
