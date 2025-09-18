@@ -15,10 +15,11 @@ export class UsersService {
     private configService: ConfigService,
   ) {}
 
-  private async hashPassword(password: string): Promise<string> {
-    const saltRounds = this.configService.get<number>('BCRYPT_ROUNDS', 12);
-    return await bcrypt.hash(password, saltRounds);
-  }
+private async hashPassword(password: string): Promise<string> {
+  const saltRounds = Number(this.configService.get<string>('BCRYPT_ROUNDS') ?? 12);
+  return bcrypt.hash(password, saltRounds);
+}
+
 
   // Method to migrate existing plain text passwords to hashed passwords
   async migrateExistingPasswords(): Promise<void> {
