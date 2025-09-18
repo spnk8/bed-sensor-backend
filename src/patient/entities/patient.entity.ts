@@ -1,5 +1,6 @@
 import { Column, Entity, PrimaryGeneratedColumn, OneToMany } from 'typeorm';
-import { Sensor } from 'src/sensor/entities/sensor.entity';
+import { BedAssignment } from 'src/bed/entities/bed-assignment.entity';
+
 @Entity()
 export class Patient {
   @PrimaryGeneratedColumn()
@@ -36,8 +37,10 @@ export class Patient {
   bed_id: number;
   @Column()
   admitDate: Date;
-  @OneToMany(() => Sensor, (sensor) => sensor.patient)
-  sensors: Sensor[];
+
+  @OneToMany(() => BedAssignment, (assignment) => assignment.patient)
+  bedAssignments: BedAssignment[];
+
   @Column({ name: 'site_id' })
   site_id: number;
   @Column()

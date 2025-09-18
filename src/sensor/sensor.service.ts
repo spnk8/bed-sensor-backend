@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Repository, Not, IsNull } from 'typeorm';
 import { Sensor } from './entities/sensor.entity';
 import { CreateSensorDto } from './dto/create-sensor.dto';
 import { UpdateSensorDto } from './dto/update-sensor.dto';
@@ -18,16 +18,15 @@ export class SensorsService {
 
   async findAll() {
     const result = await this.sensorRepository.find({
-      relations: ['patient'],
+      relations: ['bed', 'bed.departmentBuilding'],
     });
-    // console.log('Sensors with patient relations:', result); ลบๆๆๆๆๆ
     return result;
   }
 
   findOneByID(id: number) {
     return this.sensorRepository.findOne({
       where: { id },
-      relations: ['patient'],
+      relations: ['bed', 'bed.departmentBuilding'],
     });
   }
 
@@ -68,6 +67,65 @@ export class SensorsService {
     await this.profileRepository.delete({ sensor: { id } });
     if (!sensor) throw new NotFoundException('Sensor not found');
     await this.sensorRepository.remove(sensor);
+  }
+
+  // ผูก sensor กับเตียง
+  async assignToBed(sensorId: number, bedId: number): Promise<{ message: string }> {
+    const sensor = await this.sensorRepository.findOne({
+      where: { id: sensorId },
+      relations: ['bed'],
+    });
+
+    if (!sensor) {
+      throw new NotFoundException('ไม่พบ sensor');
+    }
+
+    // ตรวจสอบว่าเตียงนั้นมี sensor type เดียวกันแล้วหรือไม่
+    const existingSensor = await this.sensorRepository.findOne({
+      where: { 
+        bed_id: bedId, 
+        sensorType_Id: sensor.sensorType_Id 
+      },
+    });
+
+    if (existingSensor && existingSensor.id !== sensorId) {
+      throw new Error(`เตียงนี้มี sensor type เดียวกันแล้ว`);
+    }
+
+    await this.sensorRepository.update(sensorId, { bed_id: bedId });
+    
+    return {
+      message: `ผูก sensor ID ${sensorId} กับเตียง ID ${bedId} เรียบร้อยแล้ว`
+    };
+  }
+
+  // ลบการผูก sensor กับเตียง
+  async removeFromBed(sensorId: number): Promise<{ message: string }> {
+    const sensor = await this.sensorRepository.findOneBy({ id: sensorId });
+    if (!sensor) {
+      throw new NotFoundException('ไม่พบ sensor');
+    }
+
+    await this.sensorRepository.update(sensorId, { bed_id: null });
+    
+    return {
+      message: `ลบการผูก sensor ID ${sensorId} กับเตียงเรียบร้อยแล้ว`
+    };
+  }
+
+  // หา sensor ทั้งหมดของเตียง
+  async findByBed(bedId: number) {
+    return this.sensorRepository.find({
+      where: { bed_id: bedId },
+      relations: ['bed', 'bed.departmentBuilding'],
+    });
+  }
+
+  // หา sensor ที่ว่าง (ไม่ได้ผูกกับเตียงใด)
+  async findAvailableSensors() {
+    return this.sensorRepository.find({
+      where: { bed_id: IsNull() },
+    });
   }
 
   getDefaultConfigSensorType(sensorTypeId: number): SensorProfileConfig {

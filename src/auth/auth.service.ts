@@ -56,7 +56,7 @@ export class AuthService {
     const userResponse = {
       id: user.id,
       profile_id: user.profile_id,
-      sites_id: user.sites_id,
+      site_id: user.site_id,
       user_name: user.user_name,
       name: user.name,
       last_name: user.last_name,

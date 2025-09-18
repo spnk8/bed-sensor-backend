@@ -27,7 +27,7 @@ export class Building {
   lng: number;
 
   @Column()
-  sites_id: number;
+  site_id: number;
 
   @Column()
   global_id: number;
@@ -39,7 +39,7 @@ export class Building {
   updated_at: Date;
 
   @ManyToOne(() => Site, (site) => site.buildings)
-  @JoinColumn({ name: 'sites_id' })
+  @JoinColumn({ name: 'site_id' })
   site: Site;
 
   @OneToMany(() => Floor, (floor) => floor.building)

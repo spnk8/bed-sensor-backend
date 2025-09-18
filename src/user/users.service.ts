@@ -53,7 +53,7 @@ private async hashPassword(password: string): Promise<string> {
       select: {
         id: true,
         profile_id: true,
-        sites_id: true,
+        site_id: true,
         user_name: true,
         name: true,
         last_name: true,
@@ -74,7 +74,7 @@ private async hashPassword(password: string): Promise<string> {
       select: {
         id: true,
         profile_id: true,
-        sites_id: true,
+        site_id: true,
         user_name: true,
         name: true,
         last_name: true,
@@ -125,7 +125,7 @@ private async hashPassword(password: string): Promise<string> {
   async getUsersBySite(site_id: string) {
     console.log('Looking for users from:', site_id);
     const users = await this.usersRepository.find({
-      where: { sites_id: Number(site_id), role_id: In([1, 4, 5]) },
+      where: { site_id: Number(site_id), role_id: In([1, 4, 5]) },
     });
     if (!users) {
       console.log('Users not found:', site_id);
@@ -138,7 +138,7 @@ private async hashPassword(password: string): Promise<string> {
   async getNurseBySite(site_id: string) {
     console.log('Looking for users from:', site_id);
     const users = await this.usersRepository.find({
-      where: { sites_id: Number(site_id), role_id: In([1, 4]) },
+      where: { site_id: Number(site_id), role_id: In([1, 4]) },
     });
     if (!users) {
       console.log('Users not found:', site_id);
