@@ -36,6 +36,7 @@ import { DepartmentModule } from './department/department.module';
 import { DepartmentBuildingModule } from './department_building/department-building.module';
 import { BedModule } from './bed/bed.module';
 import { PatientHistoryModule } from './patient-history/patient-history.module';
+import { LlmService } from './llm/llm.service';
 
 @Module({
   imports: [
@@ -81,7 +82,7 @@ import { PatientHistoryModule } from './patient-history/patient-history.module';
     }),
   ],
   controllers: [AuthController, UsersController, AppController],
-  providers: [AuthService, UsersService, AppService],
+  providers: [AuthService, UsersService, AppService, LlmService],
 })
 export class AppModule {
   constructor(private dataSource: DataSource) {}
