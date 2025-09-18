@@ -97,11 +97,36 @@ export class LlmService {
   ///ตัวเก่า =======================
 
   async sendMessage(message: string): Promise<string> {
+    const classificationPrompt = `
+ข้อความ: "${message}"
+
+จงบอกว่า ข้อความนี้เป็นประเภทไหน:
+- "SQL" ถ้าเป็นการถามข้อมูลเชิงโครงสร้าง เช่น นับจำนวน, ดูรายการ, วันที่, ฯลฯ
+- "CHAT" ถ้าเป็นการพูดคุยทั่วไป
+
+ตอบแค่คำว่า SQL หรือ CHAT เท่านั้น
+`;
+    const model = this.genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const result = await model.generateContent(classificationPrompt);
+    const type = result.response.text().trim();
+    console.log('Classification:', type);
+
+    if (type === 'SQL') {
+      return this.genSqlQuery(message);
+    } else {
+      return this.chatMessage(message);
+    }
+  }
+  /// สำหรับตอบคำถามทั่วไป =======================
+  async chatMessage(message: string): Promise<string> {
     const prompt = `
+คุณคือผู้ช่วยที่มีความรู้ทางการแพทย์และสามารถวิเคราะห์ข้อมูลสุขภาพได้ดี
+คุณจะได้รับข้อมูลสุขภาพของผู้ป่วยและต้องสรุปอาการหรือจุดที่ควรระวังอย่างย่อ
 ข้อความจากผู้ใช้:
 ${message}
 คำตอบ:  
-กรุณาตอบคำถามนี้อย่างสุภาพและเป็นมิตร  
+กรุณาตอบคำถามนี้อย่างสุภาพ
+ไม่เกิน 2-4 บรรทัด  
 (ภาษาไทย)
 `;
 
@@ -119,9 +144,9 @@ ${message}
 ฐานข้อมูล hospital_db มีตารางดังนี้:
 
 bed (bed_id, department_building_id, patient_id, sensor_id, created_at, updated_at)
-building (building_id, sites_id, global_id, build_name, lat, lng, created_at, updated_at)
-departments (department_id, department_name, created_at, updated_at)
-department_building (department_building_id, department_Id, building_Id, floor_id, created_at, updated_at)
+building (building_id, sites_id, global_id, build_name, lat, lng, created_at, updated_at) -> ตึก หรือ อาคาร
+departments (department_id, department_name, created_at, updated_at) -> แผนก
+department_building (department_building_id, department_Id, building_Id, floor_id, created_at, updated_at) -> แผนกในตึก
 floor (floor_id, building_id, floor_name, floor_name_en, remark, created_at, updated_at)
 history_notification (Id, Patient_Id, Noti_time, Noti_type, Noti_desc, Noti_id, Noti_setting_id, Status, Sensor_id, Sensor_type, Device_id, User_id, Patient_indate, Patient_remark, Patient_department, Patient_room_num)
 history_patient (history_id, patient_id, sensors_id, in_date, out_date, remark, status, create_user_id, update_user_id, created_at, updated_at)
@@ -129,18 +154,18 @@ master_sensors (sensors_id, sensors_code, sensors_code_bottom, sensors_type, roo
 master_status (id, create_userlogin, update_userlogin, name, name_img, status_group, active, created_at, updated_at)
 notifications (notification_id, user_id, noti_id, sensor_id, active, status, created_at, updated_at)
 notification_setting (id, patient_id, sensor_type_id, enabled, config, updated_at)
-patient (patient_id, name, remark, status, create_user_id, update_user_id, sex, telFam, image, room_id, department_id, site_id, floor_id, birthDate, bed_id, admitDate, created_at, updated_at, thaiId)
+patient (patient_id, name, remark, status, create_user_id, update_user_id, sex, telFam, image, room_id, department_id, site_id, floor_id, birthDate, bed_id, admitDate, created_at, updated_at, thaiId) -> ผู้ป่วย
 profile (profile_id, name, surname, email, line_id, photo, sites_id, created_at, updated_at)
 province (province_id, prov_code, prov_name, prov_name_th, hash, remark, geo_id, created_at, updated_at)
-roles (role_id, roles_name, description, roles_code, created_at, updated_at)
+roles (role_id, roles_name, description, roles_code, created_at, updated_at) -> สิทธิ์การใช้งาน
 roles_assignment (role_assignment_id, roles_id, userlogin_id, created_at, updated_at)
 sensor (sensor_id, sensorType_Id, mac, name, description, hash, created_at, updated_at, patient_id)
 sensor_profile (sensor_profile_id, sensorType_Id, config, sensorId, created_at, updated_at)
-sensor_template (sensor_template_id, sensorType_Id, name, config, created_at, updated_at)
-sensor_type (sensor_type_id, desc, name, created_at, updated_at)
-sites (site_id, sites_type_id, prov_id, sites_name, lat, lng, address, site_global, created_at, updated_at, name_img)
-sites_type (site_type_id, name, remark, created_at, updated_at)
-user (user_id, profile_id, sites_id, user_password, name, last_name, user_name, build_id, status, role_id, floor_id, roles_code, updated_at, created_at, department_id)
+sensor_template (sensor_template_id, sensorType_Id, name, config, created_at, updated_at) -> เทมเพลตการตั้งค่าเซนเซอร์
+sensor_type (sensor_type_id, desc, name, created_at, updated_at) -> ชนิดของเซนเซอร์
+sites (site_id, sites_type_id, prov_id, sites_name, lat, lng, address, site_global, created_at, updated_at, name_img) -> โรงพยาบาล
+sites_type (site_type_id, name, remark, created_at, updated_at) -> ประเภทโรงพยาบาล
+user (user_id, profile_id, sites_id, user_password, name, last_name, user_name, build_id, status, role_id, floor_id, roles_code, updated_at, created_at, department_id) -> พนักงานโรงพยาบาล
 userlogin (userlogin_id, role_id, user_name, user_pwd, status, floor, create_user_id, update_user_id, created_at, updated_at)
 
 คำถาม: ${question}
@@ -155,7 +180,6 @@ SELECT COUNT(*) FROM patients;
     });
     const sqlResult = await sqlModel.generateContent(sqlPrompt);
     const sql = sqlResult.response.text().trim();
-    console.log('Generated SQL:', sql);
 
     if (sql === 'ไม่สามารถทำได้เนื่องจากข้อจำกัดด้านความปลอดภัย') {
       return sql;

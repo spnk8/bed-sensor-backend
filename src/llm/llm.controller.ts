@@ -30,11 +30,9 @@ export class LLMController {
     return { summary };
   }
 
-  @Post('sql')
-  async genSqlQuery(@Body('message') message: string) {
-    console.log('Received message:', message);
-    const geminiMessage = await this.llmService.genSqlQuery(message);
-    console.log('Gemini Message:', geminiMessage);
+  @Post('message')
+  async sendMessageLLM(@Body('message') message: string) {
+    const geminiMessage = await this.llmService.sendMessage(message);
     return { geminiMessage };
   }
 
