@@ -4,6 +4,7 @@ import {
   Column,
   ManyToOne,
   OneToMany,
+  OneToOne,
   JoinColumn,
   CreateDateColumn,
   UpdateDateColumn,
@@ -13,6 +14,7 @@ import { BedAssignment } from './bed-assignment.entity';
 import { BedSensor } from './bed-sensor.entity';
 import { NotificationHistory } from './notification-history.entity';
 import { Sensor } from 'src/sensor/entities/sensor.entity';
+import { Patient } from 'src/patient/entities/patient.entity';
 
 @Entity('bed')
 export class Bed {
@@ -34,6 +36,11 @@ export class Bed {
   @ManyToOne(() => DepartmentBuilding, (db) => db.beds, { eager: true })
   @JoinColumn({ name: 'department_building_id' })
   departmentBuilding: DepartmentBuilding;
+
+  // One-to-One relationship with Patient (this bed.patient_id references patient.patient_id)
+  @OneToOne(() => Patient, (patient) => patient.bed, { eager: true })
+  @JoinColumn({ name: 'patient_id' })
+  patient: Patient;
 
   // One-to-Many relationships with new entities
   @OneToMany(() => BedAssignment, (assignment) => assignment.bed, { cascade: true })

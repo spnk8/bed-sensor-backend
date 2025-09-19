@@ -7,9 +7,9 @@ import { ConfigService } from '@nestjs/config';
 import * as mqtt from 'mqtt';
 
 const PREFIX: Record<number, string> = {
-  1: 'posture',
-  3: 'spo2',
-  2: 'heartrate',
+  1: 'posture',    // sensor_type_id 1 = BedSensor (Position/Posture)
+  2: 'heartrate',  // sensor_type_id 2 = HeartRate (BPM) 
+  3: 'spo2',       // sensor_type_id 3 = SpO2 (Oxygen)
 };
 type Update = (patient_id: number, sensorTypeId: number, value: number) => void;
 

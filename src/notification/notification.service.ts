@@ -457,15 +457,16 @@ export class NotificationService {
     const config = setting.config || {};
 
     switch (setting.sensor_type_id) {
-      case 1: // BedSensor - แจ้งเตือนเฉพาะเมื่อมี event ที่ผิดปกติ
-        return sensorValue !== 3; // ถ้าไม่ใช่ค่า 3 (ปกติ) ให้แจ้งเตือน
-      case 2: // SpO2
-        return sensorValue < (config.threshold_low || 95);
-      case 3: // HeartRate
+      case 1: // BedSensor - แจ้งเตือนเมื่อผู้ป่วยออกจากเตียง หรือ เปลี่ยนท่าทาง
+        // ค่า position: 1=ออกจากเตียง, 2=นอนซ้าย, 3=นอนหงาย, 4=นอนขวา, 5=นั่ง
+        return sensorValue === 1 || sensorValue === 5; // แจ้งเตือนเมื่อออกจากเตียงหรือนั่ง
+      case 2: // HeartRate  
         return (
           sensorValue < (config.threshold_low || 60) ||
           sensorValue > (config.threshold_high || 100)
         );
+      case 3: // SpO2
+        return sensorValue < (config.threshold_low || 95);
       default:
         return true;
     }

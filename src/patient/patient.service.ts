@@ -77,10 +77,16 @@ export class PatientService {
     if (!building) {
       throw new Error(`Building with id ${building_id} not found`);
     }
-    // Use the building's site_id to find patients
-    return this.patientsRepository.find({
-      where: { site_id: building.site_id, department_id, status: 1 },
-    });
+    
+    // Query patients via bed.patient_id (beds that have patients assigned)
+    return this.patientsRepository
+      .createQueryBuilder('patient')
+      .leftJoinAndSelect('patient.bed', 'bed')
+      .where('bed.patient_id = patient.patient_id')
+      .andWhere('patient.site_id = :site_id', { site_id: building.site_id })
+      .andWhere('patient.department_id = :department_id', { department_id })
+      .andWhere('patient.status = :status', { status: 1 })
+      .getMany();
   }
   getAllPatient(): Promise<Patient[]> {
     return this.patientsRepository.find();
@@ -225,8 +231,27 @@ export class PatientService {
   }
 
   findAllPatientActiveCase() {
-    return this.patientsRepository.find({
-      where: { status: 1 },
-    });
+    // Query patients via bed.patient_id (only patients that are assigned to beds)
+    return this.patientsRepository
+      .createQueryBuilder('patient')
+      .leftJoinAndSelect('patient.bed', 'bed')
+      .where('bed.patient_id = patient.patient_id')
+      .andWhere('patient.status = :status', { status: 1 })
+      .getMany();
+  }
+
+  // Helper method to get patient with bed information
+  async findPatientWithBed(patientId: number): Promise<any> {
+    return this.patientsRepository
+      .createQueryBuilder('patient')
+      .innerJoin('bed', 'bed', 'bed.patient_id = patient.patient_id')
+      .select([
+        'patient.*',
+        'bed.bed_id as bed_id',
+        'bed.department_building_id',
+      ])
+      .where('patient.patient_id = :patientId', { patientId })
+      .andWhere('patient.status = :status', { status: 1 })
+      .getRawOne();
   }
 }
