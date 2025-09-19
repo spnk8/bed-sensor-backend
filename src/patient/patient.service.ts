@@ -89,7 +89,9 @@ export class PatientService {
       .getMany();
   }
   getAllPatient(): Promise<Patient[]> {
-    return this.patientsRepository.find();
+    return this.patientsRepository.find({
+      relations: ['bed'], // เพิ่ม relation เพื่อดึงข้อมูล bed ที่ผู้ป่วยนอน
+    });
   }
 
   async getPatientsBySiteID(site_id: number): Promise<Patient[]> {

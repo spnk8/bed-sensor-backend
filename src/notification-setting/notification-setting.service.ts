@@ -47,10 +47,12 @@ export class NotificationSettingService {
     patient_id: number,
     sensor_type_id: number,
   ): Promise<NotificationSetting | null> {
-    return this.notificationSettingRepository.findOne({
+    const setting = await this.notificationSettingRepository.findOne({
       where: { patient_id, sensor_type_id },
       relations: ['patient', 'sensorType'],
     });
+
+    return setting;
   }
 
   async update(
