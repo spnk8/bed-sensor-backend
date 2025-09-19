@@ -23,7 +23,7 @@ export class BuildingService {
 
   async findBySiteId(id: number) {
     const building = await this.buildingRepository.find({
-      where: { sites_id: id },
+      where: { site_id: id },
     });
     if (!building) throw new NotFoundException(`Building #${id} not found`);
     return building;

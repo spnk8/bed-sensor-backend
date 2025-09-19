@@ -50,6 +50,18 @@ import { LlmService } from './llm/llm.service';
       database: process.env.DB_DATABASE || '8bits',
       autoLoadEntities: true,
       synchronize: false,
+      // แก้ไขปัญหาการหลุดการเชื่อมต่อ MySQL
+      extra: {
+        connectionLimit: 10,
+        acquireTimeout: 60000,
+        timeout: 60000,
+        reconnect: true,
+        idleTimeout: 300000,
+        maxReconnect: 3,
+        reconnectTimeout: 2000,
+      },
+      retryAttempts: 3,
+      retryDelay: 3000,
     }),
     AuthModule,
     UsersModule,

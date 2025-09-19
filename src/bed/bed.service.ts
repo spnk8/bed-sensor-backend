@@ -24,6 +24,7 @@ export class BedService {
         'departmentBuilding.department',
         'departmentBuilding.building',
         'departmentBuilding.floor',
+        'sensors',
       ],
     });
   }
@@ -36,6 +37,7 @@ export class BedService {
         'departmentBuilding.department',
         'departmentBuilding.building',
         'departmentBuilding.floor',
+        'sensors',
       ],
     });
     if (!bed) throw new NotFoundException(`Bed #${id} not found`);

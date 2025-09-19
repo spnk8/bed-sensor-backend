@@ -15,7 +15,7 @@ export class Profile {
   @Column()
   photo: string;
   @Column()
-  sites_id: number;
+  site_id: number;
   @Column()
   created_at: Date;
   @Column()

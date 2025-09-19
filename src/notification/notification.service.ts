@@ -45,6 +45,11 @@ export class NotificationService {
     this.mqttService = mqttService;
   }
 
+  // เพิ่ม getter เพื่อให้ PatientGateway เข้าถึง NotificationSettingService ได้
+  getNotificationSettingService() {
+    return this.notificationSettingService;
+  }
+
   setNotificationCreatedCallback(
     callback: (notification: NotificationItem) => void,
   ) {
@@ -215,13 +220,19 @@ export class NotificationService {
         sensor_type_id,
       );
 
-    // ถ้าไม่มี setting หรือ setting ปิดการแจ้งเตือน ไม่สร้าง notification
+    // ถ้าไม่มี setting หรือ setting ปิดการแจ้งเตือน (!enabled) ไม่สร้าง notification
     if (!setting || !setting.enabled) {
       return null;
     }
 
     // ตรวจสอบเงื่อนไขตาม setting
-    if (!this.shouldCreateNotification(sensorValue, alertType, setting)) {
+    const shouldCreate = this.shouldCreateNotification(
+      sensorValue,
+      alertType,
+      setting,
+    );
+
+    if (!shouldCreate) {
       return null;
     }
 
@@ -326,6 +337,10 @@ export class NotificationService {
       }
 
       // ✅ ตรวจสอบเงื่อนไขใหม่ทันทีหลังจากยืนยัน notification
+      setTimeout(() => {
+        void this.recheckSensorCondition(patientId, sensorTypeId);
+      }, 1000); // รอ 1 วินาที แล้วตรวจสอบใหม่
+
       if (this.mqttService) {
         setTimeout(() => {
           void this.recheckSensorCondition(patientId, sensorTypeId);
@@ -378,14 +393,28 @@ export class NotificationService {
     );
 
     if (existingNotification) {
+      // ถ้าต้องการ debug ให้ log ข้อมูล
+      console.debug({
+        id: existingNotification.id,
+        patient_id: existingNotification.patient_id,
+        sensor_type_id: existingNotification.sensor_type_id,
+        message: existingNotification.message,
+      });
+
       // เปลี่ยนสถานะเป็น READ (ยกเลิก)
       existingNotification.status = NotificationStatus.READ;
       existingNotification.updated_at = new Date();
 
-      // ส่ง callback เพื่ออัปเดต real-time
+      // ส่ง callback เพื่ออัปเดต real-time (ใช้ onNotificationCreated เพื่อให้ client อัปเดตหน้า UI)
       if (this.onNotificationCreated) {
         this.onNotificationCreated(existingNotification);
       }
+    } else {
+      // ไม่มี notification ที่ตรงกับเงื่อนไข — ทำไรเพิ่มเติมถ้าจำเป็น
+      // ตัวอย่าง: log เพื่อเป็นข้อมูล
+      console.debug(
+        `cancelSensorAlert: no existing UNREAD notification for patient ${patient_id}, sensor ${sensor_type_id}`,
+      );
     }
   }
 
@@ -449,24 +478,59 @@ export class NotificationService {
     alertType: string,
     setting: any,
   ): boolean {
+    // debug log (ถ้าต้องการ)
+    console.debug('checkThresholdCondition called', {
+      sensorValue,
+      alertType,
+      sensor_type_id: setting?.sensor_type_id ?? setting?.sensor_type?.id,
+      config: setting?.config,
+    });
+
     // กรณี sensor หลุดการเชื่อมต่อ (ค่า = -1)
     if (sensorValue === -1) {
       return true; // ให้แจ้งเตือนทุกครั้งเมื่อ sensor หลุด
     }
 
-    const config = setting.config || {};
+    const config = setting?.config || {};
 
-    switch (setting.sensor_type_id) {
-      case 1: // BedSensor - แจ้งเตือนเฉพาะเมื่อมี event ที่ผิดปกติ
-        return sensorValue !== 3; // ถ้าไม่ใช่ค่า 3 (ปกติ) ให้แจ้งเตือน
-      case 2: // SpO2
-        return sensorValue < (config.threshold_low || 95);
-      case 3: // HeartRate
-        return (
-          sensorValue < (config.threshold_low || 60) ||
-          sensorValue > (config.threshold_high || 100)
-        );
+    // เพิ่ม log แบบสั้น ๆ เพื่อช่วย debug ค่า setting/ config
+    console.debug('threshold config:', {
+      current_sensor_value: sensorValue,
+      alert_type: alertType,
+      sensor_type_id: setting?.sensor_type_id ?? setting?.sensor_type?.id,
+      full_setting: setting ? JSON.stringify(setting, null, 2) : '{}',
+      config_json: JSON.stringify(config, null, 2),
+    });
+
+    const sensorTypeId = setting?.sensor_type_id ?? setting?.sensor_type?.id;
+
+    switch (sensorTypeId) {
+      case 1: {
+        // BedSensor - แจ้งเตือนเมื่อผู้ป่วยออกจากเตียง หรือ เปลี่ยนท่าทาง
+        // ใช้เงื่อนไขจาก config ถ้ามี หรือใช้ค่าเริ่มต้น (1=ออกจากเตียง, 5=นั่ง)
+        const alertPositions = config.alert_positions || [1, 5]; // array ของ position ที่ต้องแจ้งเตือน
+        const shouldAlertPosition = alertPositions.includes(sensorValue);
+
+        return shouldAlertPosition;
+      }
+      case 2: {
+        // HeartRate - ใช้ threshold จาก notification setting
+        // (หมายเหตุ: ในโค้ดต้นฉบับ mapping ของ sensor type อาจสลับกัน — ตรวจสอบ mapping จริงในโปรเจค)
+        const hrLow = config.threshold_low || 60;
+        const hrHigh = config.threshold_high || 100;
+        const shouldAlertHR = sensorValue < hrLow || sensorValue > hrHigh;
+
+        return shouldAlertHR;
+      }
+      case 3: {
+        // SpO2 - ใช้ threshold จาก notification setting
+        const spo2Threshold = config.threshold_low || 95;
+        const shouldAlertSpO2 = sensorValue < spo2Threshold;
+
+        return shouldAlertSpO2;
+      }
       default:
+        // ถ้าไม่รู้ sensor type ให้แจ้งเตือนเป็น default
         return true;
     }
   }

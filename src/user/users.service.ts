@@ -15,12 +15,11 @@ export class UsersService {
     private configService: ConfigService,
   ) {}
 
-  private async hashPassword(password: string): Promise<string> {
-    const saltRounds = Number(
-      this.configService.get<string>('BCRYPT_ROUNDS') ?? 12,
-    );
-    return bcrypt.hash(password, saltRounds);
-  }
+private async hashPassword(password: string): Promise<string> {
+  const saltRounds = Number(this.configService.get<string>('BCRYPT_ROUNDS') ?? 12);
+  return bcrypt.hash(password, saltRounds);
+}
+
 
   // Method to migrate existing plain text passwords to hashed passwords
   async migrateExistingPasswords(): Promise<void> {
@@ -54,7 +53,7 @@ export class UsersService {
       select: {
         id: true,
         profile_id: true,
-        sites_id: true,
+        site_id: true,
         user_name: true,
         name: true,
         last_name: true,
@@ -75,7 +74,7 @@ export class UsersService {
       select: {
         id: true,
         profile_id: true,
-        sites_id: true,
+        site_id: true,
         user_name: true,
         name: true,
         last_name: true,
@@ -126,7 +125,7 @@ export class UsersService {
   async getUsersBySite(site_id: string) {
     console.log('Looking for users from:', site_id);
     const users = await this.usersRepository.find({
-      where: { sites_id: Number(site_id), role_id: In([1, 4, 5]) },
+      where: { site_id: Number(site_id), role_id: In([1, 4, 5]) },
     });
     if (!users) {
       console.log('Users not found:', site_id);
@@ -139,7 +138,7 @@ export class UsersService {
   async getNurseBySite(site_id: string) {
     console.log('Looking for users from:', site_id);
     const users = await this.usersRepository.find({
-      where: { sites_id: Number(site_id), role_id: In([1, 4]) },
+      where: { site_id: Number(site_id), role_id: In([1, 4]) },
     });
     if (!users) {
       console.log('Users not found:', site_id);
