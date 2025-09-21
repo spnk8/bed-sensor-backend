@@ -40,6 +40,13 @@ export class NotificationSettingController {
     return result;
   }
 
+  @Get('department/:department_id')
+  findByDepartment(
+    @Param('department_id', ParseIntPipe) department_id: number,
+  ) {
+    return this.notificationSettingService.findByDepartment(department_id);
+  }
+
   @Get('patient/:patient_id')
   findByPatientId(@Param('patient_id', ParseIntPipe) patient_id: number) {
     return this.notificationSettingService.findByPatientId(patient_id);

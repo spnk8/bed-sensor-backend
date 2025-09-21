@@ -28,6 +28,11 @@ export class BedController {
     return this.service.findAll();
   }
 
+  @Get('department/:departmentId')
+  findByDepartment(@Param('departmentId', ParseIntPipe) departmentId: number) {
+    return this.service.findByDepartment(departmentId);
+  }
+
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.service.findOne(id);
