@@ -3,7 +3,7 @@ import { CreatePatientDto } from './dto/create-patient.dto';
 import { UpdatePatientDto } from './dto/update-patient.dto';
 import { Patient } from './entities/patient.entity';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Repository, Not, IsNull } from 'typeorm';
 import { ConfigService } from '@nestjs/config';
 import { MqttService } from '../mqtt/mqtt.service';
 import { NotificationSettingService } from '../notification-setting/notification-setting.service';
@@ -77,13 +77,79 @@ export class PatientService {
     if (!building) {
       throw new Error(`Building with id ${building_id} not found`);
     }
-    // Use the building's site_id to find patients
-    return this.patientsRepository.find({
-      where: { site_id: building.sites_id, department_id },
+
+    // Query patients via bed.patient_id (beds that have patients assigned)
+    return this.patientsRepository
+      .createQueryBuilder('patient')
+      .leftJoinAndSelect('patient.bed', 'bed')
+      .where('bed.patient_id = patient.patient_id')
+      .andWhere('patient.site_id = :site_id', { site_id: building.site_id })
+      .andWhere('patient.department_id = :department_id', { department_id })
+      .andWhere('patient.status = :status', { status: 1 })
+      .getMany();
+  }
+
+  async getPatientsByDepartment(department_id: number): Promise<Patient[]> {
+    console.log('🔍 [Backend] Searching patients for department_id:', department_id);
+    
+    // ✅ ใช้ find() แบบง่ายๆ พร้อมกับ bed_id filter
+    const patients = await this.patientsRepository.find({
+      where: {
+        department_id: department_id,
+        status: 1, // active patients
+        bed_id: Not(IsNull()), // ✅ ต้องมี bed_id (ไม่เป็น null)
+      },
     });
+    
+    console.log(`📊 [Backend] Found ${patients.length} patients for department ${department_id}`);
+    
+    if (patients.length > 0) {
+      patients.forEach((patient, index) => {
+        console.log(`👤 [Backend] Patient ${index + 1}:`, {
+          name: patient.name,
+          patient_id: patient.patient_id,
+          department_id: patient.department_id,
+          bed_id: patient.bed_id,
+          status: patient.status,
+        });
+      });
+      
+      // 🔍 Debug: ตรวจสอบข้อมูลที่จะส่งกลับไปยัง frontend
+      console.log(
+        '🌐 [Backend] Patient data being sent to frontend:',
+        JSON.stringify(
+          patients.map((p) => ({
+            patient_id: p.patient_id,
+            name: p.name,
+            bed_id: p.bed_id,
+            department_id: p.department_id,
+          })),
+          null,
+          2,
+        ),
+      );
+    } else {
+      console.log('⚠️ [Backend] No patients found matching criteria');
+      
+      // ตรวจสอบว่ามีผู้ป่วยในแผนกนี้หรือไม่ (ไม่สนใจ bed_id และ status)
+      const allPatientsInDept = await this.patientsRepository.find({
+        where: { department_id: department_id },
+      });
+      console.log(`🔍 [Backend] Total patients in department ${department_id} (ignoring bed/status):`, allPatientsInDept.length);
+      
+      // ตรวจสอบ active patients ทั้งหมด
+      const allActivePatients = await this.patientsRepository.find({
+        where: { status: 1 },
+      });
+      console.log(`🔍 [Backend] Total active patients in system:`, allActivePatients.length);
+    }
+    
+    return patients;
   }
   getAllPatient(): Promise<Patient[]> {
-    return this.patientsRepository.find();
+    return this.patientsRepository.find({
+      relations: ['bed'], // เพิ่ม relation เพื่อดึงข้อมูล bed ที่ผู้ป่วยนอน
+    });
   }
 
   async getPatientsBySiteID(site_id: number): Promise<Patient[]> {
@@ -103,11 +169,11 @@ export class PatientService {
       throw new Error(`User with id ${patient_id} not found`);
     }
 
-    if (patient.image) {
-      const baseUrl =
-        this.configService.get<string>('BASE_URL') ?? 'http://localhost:3000';
-      patient.image = `${baseUrl}${patient.image}`;
-    }
+    // if (patient.image) {
+    //   const baseUrl =
+    //     this.configService.get<string>('BASE_URL') ?? 'http://localhost:3000';
+    //   patient.image = `${baseUrl}${patient.image}`;
+    // }
 
     return patient;
   }
@@ -225,8 +291,27 @@ export class PatientService {
   }
 
   findAllPatientActiveCase() {
-    return this.patientsRepository.find({
-      where: { status: 1 },
-    });
+    // Query patients via bed.patient_id (only patients that are assigned to beds)
+    return this.patientsRepository
+      .createQueryBuilder('patient')
+      .leftJoinAndSelect('patient.bed', 'bed')
+      .where('bed.patient_id = patient.patient_id')
+      .andWhere('patient.status = :status', { status: 1 })
+      .getMany();
+  }
+
+  // Helper method to get patient with bed information
+  async findPatientWithBed(patientId: number): Promise<any> {
+    return this.patientsRepository
+      .createQueryBuilder('patient')
+      .innerJoin('bed', 'bed', 'bed.patient_id = patient.patient_id')
+      .select([
+        'patient.*',
+        'bed.bed_id as bed_id',
+        'bed.department_building_id',
+      ])
+      .where('patient.patient_id = :patientId', { patientId })
+      .andWhere('patient.status = :status', { status: 1 })
+      .getRawOne();
   }
 }

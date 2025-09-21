@@ -47,10 +47,23 @@ export class NotificationSettingService {
     patient_id: number,
     sensor_type_id: number,
   ): Promise<NotificationSetting | null> {
-    return this.notificationSettingRepository.findOne({
+    const setting = await this.notificationSettingRepository.findOne({
       where: { patient_id, sensor_type_id },
       relations: ['patient', 'sensorType'],
     });
+
+    return setting;
+  }
+
+  async findByDepartment(
+    department_id: number,
+  ): Promise<NotificationSetting[]> {
+    return this.notificationSettingRepository
+      .createQueryBuilder('notification_setting')
+      .leftJoinAndSelect('notification_setting.patient', 'patient')
+      .leftJoinAndSelect('notification_setting.sensorType', 'sensorType')
+      .where('patient.department_id = :department_id', { department_id })
+      .getMany();
   }
 
   async update(

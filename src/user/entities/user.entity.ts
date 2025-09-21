@@ -7,7 +7,7 @@ export class User {
   @Column()
   profile_id: number;
   @Column()
-  sites_id: number;
+  site_id: number;
   @Column()
   user_name: string;
   @Column()

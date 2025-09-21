@@ -36,6 +36,7 @@ import { DepartmentModule } from './department/department.module';
 import { DepartmentBuildingModule } from './department_building/department-building.module';
 import { BedModule } from './bed/bed.module';
 import { PatientHistoryModule } from './patient-history/patient-history.module';
+import { LlmService } from './llm/llm.service';
 
 @Module({
   imports: [
@@ -49,6 +50,18 @@ import { PatientHistoryModule } from './patient-history/patient-history.module';
       database: process.env.DB_DATABASE || '8bits',
       autoLoadEntities: true,
       synchronize: false,
+      // แก้ไขปัญหาการหลุดการเชื่อมต่อ MySQL
+      extra: {
+        connectionLimit: 10,
+        acquireTimeout: 60000,
+        timeout: 60000,
+        reconnect: true,
+        idleTimeout: 300000,
+        maxReconnect: 3,
+        reconnectTimeout: 2000,
+      },
+      retryAttempts: 3,
+      retryDelay: 3000,
     }),
     AuthModule,
     UsersModule,
@@ -81,7 +94,7 @@ import { PatientHistoryModule } from './patient-history/patient-history.module';
     }),
   ],
   controllers: [AuthController, UsersController, AppController],
-  providers: [AuthService, UsersService, AppService],
+  providers: [AuthService, UsersService, AppService, LlmService],
 })
 export class AppModule {
   constructor(private dataSource: DataSource) {}
