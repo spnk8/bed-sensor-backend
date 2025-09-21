@@ -29,6 +29,25 @@ export class BedService {
     });
   }
 
+  findByDepartment(departmentId: number) {
+    return this.repo.find({
+      where: {
+        departmentBuilding: {
+          department: {
+            id: departmentId,
+          },
+        },
+      },
+      relations: [
+        'departmentBuilding',
+        'departmentBuilding.department',
+        'departmentBuilding.building',
+        'departmentBuilding.floor',
+        'sensors',
+      ],
+    });
+  }
+
   async findOne(id: number) {
     const bed = await this.repo.findOne({
       where: { bed_id: id },
@@ -45,7 +64,7 @@ export class BedService {
   }
 
   async update(id: number, dto: UpdateBedDto) {
-    await this.repo.update({ bed_id: id }, dto); // ใช้ bed_id ชัดเจน
+    await this.repo.update({ bed_id: id }, dto);
     return this.findOne(id);
   }
 
