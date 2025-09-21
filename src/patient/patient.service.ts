@@ -47,8 +47,8 @@ export class PatientService {
         update_user_id: newPatient.update_user_id,
       });
     } catch (error) {
-      console.error('❌ Error creating default notification settings:', error);
-      // ไม่ throw error เพราะไม่ต้องการให้การสร้าง patient ล้มเหลว
+      // console.error('❌ Error creating default notification settings:', error);
+      throw error;
     }
 
     return newPatient;
@@ -59,11 +59,11 @@ export class PatientService {
       where: { floor_id: Number(floor_id) },
     });
     if (!pas) {
-      console.log('Users not found:', floor_id);
-      return pas; // Return null instead of throwing error
+      // console.log('Users not found:', floor_id);
+      return [];
     }
-    console.log('Found users from :', floor_id + pas);
-    return pas;
+    // console.log('Found users from :', floor_id + pas);
+    return patients;
   }
 
   async getPatientsByBuildingAndDepartment(
@@ -90,58 +90,52 @@ export class PatientService {
   }
 
   async getPatientsByDepartment(department_id: number): Promise<Patient[]> {
-    console.log('🔍 [Backend] Searching patients for department_id:', department_id);
+    // console.log('🔍 [Backend] Searching patients for department_id:', department_id);
     
-    // ✅ ใช้ find() แบบง่ายๆ พร้อมกับ bed_id filter
-    const patients = await this.patientsRepository.find({
-      where: {
-        department_id: department_id,
-        status: 1, // active patients
-        bed_id: Not(IsNull()), // ✅ ต้องมี bed_id (ไม่เป็น null)
-      },
+    // ✅ ใช้ query แบบ optimized เฉพาะข้อมูลที่ต้องการ
+    const patients = await this.patientRepository.find({
+      where: { department_id, status: true },
+      relations: ['bed', 'department'], // ดึงเฉพาะ relation ที่จำเป็น
     });
     
-    console.log(`📊 [Backend] Found ${patients.length} patients for department ${department_id}`);
+    // console.log(`📊 [Backend] Found ${patients.length} patients for department ${department_id}`);
     
+    // Debug: แสดงข้อมูลตัวอย่าง (แค่ในโหมด development)
     if (patients.length > 0) {
-      patients.forEach((patient, index) => {
-        console.log(`👤 [Backend] Patient ${index + 1}:`, {
-          name: patient.name,
-          patient_id: patient.patient_id,
-          department_id: patient.department_id,
-          bed_id: patient.bed_id,
-          status: patient.status,
-        });
-      });
+      // patients.forEach((patient, index) => {
+      //   console.log(`👤 [Backend] Patient ${index + 1}:`, {
+      //     name: patient.name,
+      //     patient_id: patient.patient_id,
+      //     department_id: patient.department_id,
+      //     bed_id: patient.bed_id,
+      //     status: patient.status,
+      //   });
+      // });
       
       // 🔍 Debug: ตรวจสอบข้อมูลที่จะส่งกลับไปยัง frontend
-      console.log(
-        '🌐 [Backend] Patient data being sent to frontend:',
-        JSON.stringify(
-          patients.map((p) => ({
-            patient_id: p.patient_id,
-            name: p.name,
-            bed_id: p.bed_id,
-            department_id: p.department_id,
-          })),
-          null,
-          2,
-        ),
-      );
+      // console.log(
+      //   '🌐 [Backend] Patient data being sent to frontend:',
+      //   JSON.stringify(
+      //     patients.map((p) => ({
+      //       patient_id: p.patient_id,
+      //       name: p.name,
+      //       bed_id: p.bed_id,
+      //       department_id: p.department_id,
+      //     })),
+      //     null,
+      //     2,
+      //   ),
+      // );
     } else {
-      console.log('⚠️ [Backend] No patients found matching criteria');
+      // console.log('⚠️ [Backend] No patients found matching criteria');
       
-      // ตรวจสอบว่ามีผู้ป่วยในแผนกนี้หรือไม่ (ไม่สนใจ bed_id และ status)
-      const allPatientsInDept = await this.patientsRepository.find({
-        where: { department_id: department_id },
-      });
-      console.log(`🔍 [Backend] Total patients in department ${department_id} (ignoring bed/status):`, allPatientsInDept.length);
+            // console.log(`🔍 [Backend] Total patients in department ${department_id} (ignoring bed/status):`, allPatientsInDept.length);
       
-      // ตรวจสอบ active patients ทั้งหมด
+      // ตรวจสอบผู้ป่วยที่ active ในระบบทั้งหมด
       const allActivePatients = await this.patientsRepository.find({
-        where: { status: 1 },
+        where: { status: true },
       });
-      console.log(`🔍 [Backend] Total active patients in system:`, allActivePatients.length);
+      // console.log(`🔍 [Backend] Total active patients in system:`, allActivePatients.length);
     }
     
     return patients;
@@ -153,7 +147,7 @@ export class PatientService {
   }
 
   async getPatientsBySiteID(site_id: number): Promise<Patient[]> {
-    console.log('Fetching patients for site_id:', site_id);
+    // console.log('Fetching patients for site_id:', site_id);
     return await this.patientsRepository.find({
       where: { site_id },
       // relations: ['sensors'],
@@ -232,7 +226,7 @@ export class PatientService {
     try {
       await this.notificationSettingService.removeByPatientId(patient_id);
     } catch (error) {
-      console.error('❌ Error removing notification settings:', error);
+      // console.error('❌ Error removing notification settings:', error);
     }
 
     await this.patientsRepository.remove(patient);
@@ -284,7 +278,7 @@ export class PatientService {
     fs.access(imagePath, fs.constants.F_OK, (err) => {
       if (!err) {
         fs.unlink(imagePath, (err) => {
-          if (err) console.error('❌ Error deleting old image:', err);
+          // if (err) console.error('❌ Error deleting old image:', err);
         });
       }
     });

@@ -8,7 +8,106 @@ import { HistoryNotificationService } from '../history_notification/history_noti
 // Global Registry สำหรับ real-time callbacks
 class NotificationCallbackRegistry {
   private static instance: NotificationCallbackRegistry;
-  private onNotificationCreated?: (notification: NotificationItem) => void;
+  private onNotificationCreated?: (notification: NotificationItem)     //    //    // ✅ Check if r    // ✅ Check if r    // ✅ Check if r    // ✅ Check if r    // ✅ Check if recently processed to prevent rapid-fire duplicates
+    if (this.recentlyProcessed.has(recheckKey)) {
+      // console.log(`⏭️ [Backend] Skipping recheck for Patient ${patientId}, SensorType ${sensorTypeId} - recently processed`);
+      return;
+    }
+    
+    // console.log(`🔄 [Backend] Rechecking sensor condition for Patient ${patientId}, SensorType ${sensorTypeId}`);
+    
+    if (!this.mqttService) {
+      // console.log('❌ [Backend] No MQTT service available for recheck');
+      return;
+    }essed to prevent rapid-fire duplicates
+    if (this.recentlyProcessed.has(recheckKey)) {
+      // console.log(`⏭️ [Backend] Skipping recheck for Patient ${patientId}, SensorType ${sensorTypeId} - recently processed`);
+      return;
+    }
+    
+    // console.log(`🔄 [Backend] Rechecking sensor condition for Patient ${patientId}, SensorType ${sensorTypeId}`);
+    
+    if (!this.mqttService) {
+      // console.log('❌ [Backend] No MQTT service available for recheck');
+      return;
+    }
+
+    try {
+      // ✅ Mark as being processed
+      this.recentlyProcessed.add(recheckKey);
+      
+      // ดึงค่า sensor ปัจจุบัน
+      const currentValue = this.mqttService.getVital(patientId, sensorTypeId);
+      // console.log(`📊 [Backend] Current sensor value: ${currentValue}`); prevent rapid-fire duplicates
+    if (this.recentlyProcessed.has(recheckKey)) {
+      // console.log(`⏭️ [Backend] Skipping recheck for Patient ${patientId}, SensorType ${sensorTypeId} - recently processed`);
+      return;
+    }
+    
+    // console.log(`🔄 [Backend] Rechecking sensor condition for Patient ${patientId}, SensorType ${sensorTypeId}`);
+    
+    if (!this.mqttService) {
+      // console.log('❌ [Backend] No MQTT service available for recheck');
+      return;
+    }
+
+    try {
+      // ✅ Mark as being processed
+      this.recentlyProcessed.add(recheckKey);
+      
+      // ดึงค่า sensor ปัจจุบัน
+      const currentValue = this.mqttService.getVital(patientId, sensorTypeId);
+      // console.log(`📊 [Backend] Current sensor value: ${currentValue}`); prevent rapid-fire duplicates
+    if (this.recentlyProcessed.has(recheckKey)) {
+      // console.log(`⏭️ [Backend] Skipping recheck for Patient ${patientId}, SensorType ${sensorTypeId} - recently processed`);
+      return;
+    }
+    
+    // console.log(`🔄 [Backend] Rechecking sensor condition for Patient ${patientId}, SensorType ${sensorTypeId}`);
+    
+    if (!this.mqttService) {
+      // console.log('❌ [Backend] No MQTT service available for recheck');
+      return;
+    }
+
+    try {
+      // ✅ Mark as being processed
+      this.recentlyProcessed.add(recheckKey);
+      
+      // ดึงค่า sensor ปัจจุบัน
+      const currentValue = this.mqttService.getVital(patientId, sensorTypeId);
+      // console.log(`📊 [Backend] Current sensor value: ${currentValue}`); prevent rapid-fire duplicates
+    if (this.recentlyProcessed.has(recheckKey)) {
+      // console.log(`⏭️ [Backend] Skipping recheck for Patient ${patientId}, SensorType ${sensorTypeId} - recently processed`);
+      return;
+    }
+    
+    // console.log(`🔄 [Backend] Rechecking sensor condition for Patient ${patientId}, SensorType ${sensorTypeId}`);
+    
+    if (!this.mqttService) {
+      // console.log('❌ [Backend] No MQTT service available for recheck');
+      return;
+    }
+
+    try {
+      // ✅ Mark as being processed
+      this.recentlyProcessed.add(recheckKey);
+      
+      // ดึงค่า sensor ปัจจุบัน
+      const currentValue = this.mqttService.getVital(patientId, sensorTypeId);
+      // console.log(`📊 [Backend] Current sensor value: ${currentValue}`); processed to prevent rapid-fire duplicates
+    if (this.recentlyProcessed.has(recheckKey)) {
+      // console.log(`⏭️ [Backend] Skipping recheck for Patient ${patientId}, SensorType ${sensorTypeId} - recently processed`);
+      return;
+    }
+    
+    // console.log(`🔄 [Backend] Rechecking sensor condition for Patient ${patientId}, SensorType ${sensorTypeId}`);k if recently processed to prevent rapid-fire duplicates
+    if (this.recentlyProcessed.has(recheckKey)) {
+      // console.log(`⏭️ [Backend] Skipping recheck for Patient ${patientId}, SensorType ${sensorTypeId} - recently processed`);
+      return;
+    }
+    
+    // console.log(`🔄 [Backend] Rechecking sensor condition for Patient ${patientId}, SensorType ${sensorTypeId}`);;
   private onNotificationConfirmed?: (patientId: number, sensorTypeId: number) => void;
 
   static getInstance(): NotificationCallbackRegistry {
@@ -163,17 +262,17 @@ export class NotificationService {
     department_id: number,
     status?: NotificationStatus,
   ): Promise<NotificationItem[]> {
-    console.log(`🔔 [Backend] Finding notifications for department: ${department_id}, status: ${status || 'all'}`);
-    console.log(`📊 [Backend] Total notifications in memory: ${this.notifications.length}`);
+    // console.log(`🔔 [Backend] Finding notifications for department: ${department_id}, status: ${status || 'all'}`);
+    // console.log(`📊 [Backend] Total notifications in memory: ${this.notifications.length}`);
     
     // เพิ่มข้อมูล debug สำหรับ notification แต่ละตัว
     if (this.notifications.length > 0) {
-      console.log('🔍 [Backend] All notifications:');
-      this.notifications.forEach((notif, index) => {
-        console.log(`  ${index + 1}. ID: ${notif.id}, Patient: ${notif.patient_name}, bed_id: ${notif.bed_id}, dept: ${notif.metadata?.department_id}`);
-      });
+      // console.log('🔍 [Backend] All notifications:');
+      // this.notifications.forEach((notif, index) => {
+      //   console.log(`  ${index + 1}. ID: ${notif.id}, Patient: ${notif.patient_name}, bed_id: ${notif.bed_id}, dept: ${notif.metadata?.department_id}`);
+      // });
     } else {
-      console.log('⚠️ [Backend] No notifications found in memory - they may not have been created yet');
+      // console.log('⚠️ [Backend] No notifications found in memory - they may not have been created yet');
     }
     
     const filteredNotifications = this.notifications.filter((notification) => {
@@ -183,37 +282,37 @@ export class NotificationService {
       }
 
       // 🔍 Debug: ดู notification แต่ละตัว
-      console.log(`🔔 Checking notification ${notification.id}:`, {
-        patient_name: notification.patient_name,
-        bed_id: notification.bed_id,
-        metadata_dept: notification.metadata?.department_id,
-      });
+      // console.log(`🔔 Checking notification ${notification.id}:`, {
+      //   patient_name: notification.patient_name,
+      //   bed_id: notification.bed_id,
+      //   metadata_dept: notification.metadata?.department_id,
+      // });
 
       // ✅ กรองเฉพาะ notification ที่มี bed_id > 0 (ต้องมีเตียงจริง)
       const hasBed = notification.bed_id && notification.bed_id > 0;
       
       if (!hasBed) {
-        console.log(`❌ Notification ${notification.id} rejected: bed_id = ${notification.bed_id} (must be > 0)`);
+        // console.log(`❌ Notification ${notification.id} rejected: bed_id = ${notification.bed_id} (must be > 0)`);
         return false;
       }
 
       // ✅ กรองตาม department โดยตรวจสอบจาก metadata หรือ ใช้ patient service
       if (notification.metadata?.department_id) {
         const deptMatch = notification.metadata.department_id === department_id;
-        console.log(`🏥 Notification ${notification.id} department check:`, {
-          notification_dept: notification.metadata.department_id,
-          target_dept: department_id,
-          match: deptMatch,
-        });
+        // console.log(`🏥 Notification ${notification.id} department check:`, {
+        //   notification_dept: notification.metadata.department_id,
+        //   target_dept: department_id,
+        //   match: deptMatch,
+        // });
         return deptMatch;
       }
 
       // ถ้าไม่มี department info ใน metadata ให้ส่งกลับทั้งหมดก่อน
-      console.log(`⚠️ Notification ${notification.id} has no department info - including anyway`);
+      // console.log(`⚠️ Notification ${notification.id} has no department info - including anyway`);
       return true;
     });
 
-    console.log(`📊 [Backend] Filtered notifications: ${filteredNotifications.length} out of ${this.notifications.length}`);
+    // console.log(`📊 [Backend] Filtered notifications: ${filteredNotifications.length} out of ${this.notifications.length}`);
     return filteredNotifications;
   }
 
@@ -590,20 +689,20 @@ export class NotificationService {
       this.remove(id);
 
       // ✅ เรียก callback ผ่าน Global Registry เพื่อให้ระบบตรวจสอบเงื่อนไขใหม่
-      console.log(`🔍 [NotificationService] Instance ${this.instanceId} - Broadcasting confirmation through Global Registry`);
+      // console.log(`🔍 [NotificationService] Instance ${this.instanceId} - Broadcasting confirmation through Global Registry`);
       const registry = NotificationCallbackRegistry.getInstance();
       registry.triggerNotificationConfirmed(patientId, sensorTypeId);
 
       // ✅ ตรวจสอบประเภทของ notification ที่ถูกยืนยัน
-      const isUrgentCondition = notification.message.includes('หายการเชื่อมต่อ') || 
-                                notification.message.includes('disconnected') ||
-                                notification.message.includes('ออกจากเตียง') ||
-                                notification.details?.includes('position') === true;
+      const isUrgentCondition = notification.message.includes('หายการเชื่อมต่อ') ||
+        notification.message.includes('disconnected') ||
+        notification.message.includes('ออกจากเตียง') ||
+        notification.details?.includes('position') === true;
 
       // ✅ สำหรับกรณีเร่งด่วน ให้ recheck เร็วขึ้น
       if (this.mqttService) {
         const delayTime = isUrgentCondition ? 100 : 200; // เร่งด่วน: 100ms, ปกติ: 200ms
-        console.log(`⏰ [Backend] Scheduling recheck in ${delayTime}ms (urgent: ${isUrgentCondition})`);
+        // console.log(`⏰ [Backend] Scheduling recheck in ${delayTime}ms (urgent: ${isUrgentCondition})`);
         
         setTimeout(() => {
           void this.recheckSensorCondition(patientId, sensorTypeId);
@@ -699,7 +798,7 @@ export class NotificationService {
       
       // ดึงค่า sensor ปัจจุบัน
       const currentValue = this.mqttService.getVital(patientId, sensorTypeId);
-      console.log(`📊 [Backend] Current sensor value: ${currentValue}`);
+      // console.log(`📊 [Backend] Current sensor value: ${currentValue}`);
 
       // ดึง notification setting
       const setting =
@@ -709,20 +808,20 @@ export class NotificationService {
         );
 
       if (!setting || !setting.enabled) {
-        console.log(`⚠️ [Backend] No valid notification setting found or disabled for Patient ${patientId}, SensorType ${sensorTypeId}`);
+        // console.log(`⚠️ [Backend] No valid notification setting found or disabled for Patient ${patientId}, SensorType ${sensorTypeId}`);
         this.recentlyProcessed.delete(recheckKey);
         return;
       }
 
-      console.log(`✅ [Backend] Found notification setting for Patient ${patientId}, SensorType ${sensorTypeId}`);
+      // console.log(`✅ [Backend] Found notification setting for Patient ${patientId}, SensorType ${sensorTypeId}`);
 
       // ตรวจสอบว่าค่าปัจจุบันยังเป็นปัญหาหรือไม่
-      console.log(`🔍 [Backend] Checking shouldCreateNotification with:`, {
-        currentValue,
-        sensorTypeId,
-        alertType: 'recheck',
-        setting_enabled: setting.enabled
-      });
+      // console.log(`🔍 [Backend] Checking shouldCreateNotification with:`, {
+      //   currentValue,
+      //   sensorTypeId,
+      //   alertType: 'recheck',
+      //   setting_enabled: setting.enabled
+      // });
       
       const shouldAlert = this.shouldCreateNotification(
         currentValue,
@@ -730,13 +829,13 @@ export class NotificationService {
         setting,
       );
 
-      console.log(`🚨 [Backend] Should create new alert: ${shouldAlert}`);
+      // console.log(`🚨 [Backend] Should create new alert: ${shouldAlert}`);
 
       if (shouldAlert) {
-        console.log(`🔔 [Backend] Creating new notification for persistent condition`);
+        // console.log(`🔔 [Backend] Creating new notification for persistent condition`);
         // สร้าง notification ใหม่ทันที - เพิ่ม bed_id จาก patient
         const bedId = setting.patient?.bed_id;
-        console.log(`🏥 [Backend] Patient bed_id: ${bedId}`);
+        // console.log(`🏥 [Backend] Patient bed_id: ${bedId}`);
         
         const newNotification = await this.createSensorAlert(
           patientId,
@@ -751,9 +850,9 @@ export class NotificationService {
           bedId, // bed_id
         );
         
-        console.log(`✅ [Backend] New notification created from recheck: ${newNotification?.id}`);
+        // console.log(`✅ [Backend] New notification created from recheck: ${newNotification?.id}`);
       } else {
-        console.log(`✅ [Backend] Sensor condition resolved - no new notification needed`);
+        // console.log(`✅ [Backend] Sensor condition resolved - no new notification needed`);
       }
       
       // ✅ Clear from recently processed after shorter delay for faster recheck
@@ -762,7 +861,7 @@ export class NotificationService {
       }, 2000); // ลดจาก 5 วินาที เหลือ 2 วินาที สำหรับความเร็ว
       
     } catch (error) {
-      console.error('Error rechecking sensor condition:', error);
+      // console.error('Error rechecking sensor condition:', error);
       this.recentlyProcessed.delete(recheckKey); // Clean up on error
     }
   }
@@ -773,15 +872,15 @@ export class NotificationService {
     alertType: string,
     setting: any,
   ): boolean {
-    console.log(`🔍 [Backend] shouldCreateNotification called with:`, {
-      sensorValue,
-      alertType,
-      sensor_type_id: setting?.sensor_type_id
-    });
+    // console.log(`🔍 [Backend] shouldCreateNotification called with:`, {
+    //   sensorValue,
+    //   alertType,
+    //   sensor_type_id: setting?.sensor_type_id
+    // });
     
     // ตรวจสอบเงื่อนไข threshold
     const result = this.checkThresholdCondition(sensorValue, alertType, setting);
-    console.log(`🔍 [Backend] shouldCreateNotification result: ${result}`);
+    // console.log(`🔍 [Backend] shouldCreateNotification result: ${result}`);
     return result;
   }
 
@@ -791,16 +890,16 @@ export class NotificationService {
     alertType: string,
     setting: any,
   ): boolean {
-    console.log(`🔍 [Backend] checkThresholdCondition called:`, {
-      sensorValue,
-      alertType,
-      settingExists: !!setting,
-      configExists: !!setting?.config
-    });
+    // console.log(`🔍 [Backend] checkThresholdCondition called:`, {
+    //   sensorValue,
+    //   alertType,
+    //   settingExists: !!setting,
+    //   configExists: !!setting?.config
+    // });
 
     // กรณี sensor หลุดการเชื่อมต่อ (ค่า = -1)
     if (sensorValue === -1) {
-      console.log(`🔍 [Backend] Sensor disconnect detected - returning true`);
+      // console.log(`🔍 [Backend] Sensor disconnect detected - returning true`);
       return true; // ให้แจ้งเตือนทุกครั้งเมื่อ sensor หลุด
     }
 

@@ -23,11 +23,11 @@ export class NotificationGateway
   server: Server;
 
   constructor(private readonly notificationService: NotificationService) {
-    console.log('🚀 [NotificationGateway] Constructor called - setting up callbacks...');
+    // console.log('🚀 [NotificationGateway] Constructor called - setting up callbacks...');
     
     // ตั้งค่า callback สำหรับส่ง real-time notification
     this.notificationService.setNotificationCreatedCallback((notification) => {
-      console.log('📡 [NotificationGateway] Callback triggered for notification:', notification.id);
+      // console.log('📡 [NotificationGateway] Callback triggered for notification:', notification.id);
       void this.broadcastNotification(notification);
     });
 
@@ -56,11 +56,11 @@ export class NotificationGateway
   }
 
   handleConnection(client: Socket) {
-    console.log(`Client connected: ${client.id}`);
+    // console.log(`Client connected: ${client.id}`);
   }
 
   handleDisconnect(client: Socket) {
-    console.log(`Client disconnected: ${client.id}`);
+    // console.log(`Client disconnected: ${client.id}`);
   }
 
   @SubscribeMessage('joinRoom')
@@ -83,7 +83,7 @@ export class NotificationGateway
 
   // ส่ง notification ไปยัง client ทั้งหมด
   async broadcastNotification(notification: any) {
-    console.log(`📡 [NotificationGateway] Broadcasting notification to all clients:`, {
+    // console.log(`📡 [NotificationGateway] Broadcasting notification to all clients:`, {
       id: notification.id,
       patient_name: notification.patient_name,
       message: notification.message
