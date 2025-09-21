@@ -393,14 +393,6 @@ export class NotificationService {
     );
 
     if (existingNotification) {
-      // ถ้าต้องการ debug ให้ log ข้อมูล
-      console.debug({
-        id: existingNotification.id,
-        patient_id: existingNotification.patient_id,
-        sensor_type_id: existingNotification.sensor_type_id,
-        message: existingNotification.message,
-      });
-
       // เปลี่ยนสถานะเป็น READ (ยกเลิก)
       existingNotification.status = NotificationStatus.READ;
       existingNotification.updated_at = new Date();
@@ -409,12 +401,6 @@ export class NotificationService {
       if (this.onNotificationCreated) {
         this.onNotificationCreated(existingNotification);
       }
-    } else {
-      // ไม่มี notification ที่ตรงกับเงื่อนไข — ทำไรเพิ่มเติมถ้าจำเป็น
-      // ตัวอย่าง: log เพื่อเป็นข้อมูล
-      console.debug(
-        `cancelSensorAlert: no existing UNREAD notification for patient ${patient_id}, sensor ${sensor_type_id}`,
-      );
     }
   }
 
