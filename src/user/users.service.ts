@@ -28,14 +28,14 @@ private async hashPassword(password: string): Promise<string> {
     for (const user of users) {
       // Check if password is already hashed (bcrypt hashes start with $2b$)
       if (user.user_password && !user.user_password.startsWith('$2b$')) {
-        console.log(`Migrating password for user: ${user.user_name}`);
+        // console.log(`Migrating password for user: ${user.user_name}`);
         const hashedPassword = await this.hashPassword(user.user_password);
         await this.usersRepository.update(user.id, {
           user_password: hashedPassword,
         });
       }
     }
-    console.log('Password migration completed');
+    // console.log('Password migration completed');
   }
 
   async createUser(createUserDto: CreateUserDto): Promise<User> {
@@ -95,13 +95,13 @@ private async hashPassword(password: string): Promise<string> {
   }
 
   async getUserByUsername(username: string) {
-    console.log('Looking for user:', username);
+    // console.log('Looking for user:', username);
     const user = await this.usersRepository.findOneBy({ user_name: username });
     if (!user) {
-      console.log('User not found:', username);
+      // console.log('User not found:', username);
       return null; // Return null instead of throwing error
     }
-    console.log('Found user:', user.user_name);
+    // console.log('Found user:', user.user_name);
     return user;
   }
   async updateUser(id: number, updateUserDto: UpdateUserDto) {

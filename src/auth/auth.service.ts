@@ -14,11 +14,11 @@ export class AuthService {
     user_name: string,
     user_password: string,
   ): Promise<{ access_token: string; data: any }> {
-    console.log('Login attempt for user:', user_name);
+    // console.log('Login attempt for user:', user_name);
 
     const user = await this.usersService.getUserByUsername(user_name);
     if (!user || !user.user_password) {
-      console.log('User not found or no password:', user_name);
+      // console.log('User not found or no password:', user_name);
       throw new HttpException(
         { status: HttpStatus.UNAUTHORIZED, errorType: 'invalid_credentials', message: 'Invalid credentials' },
         HttpStatus.UNAUTHORIZED,
@@ -32,7 +32,7 @@ export class AuthService {
       );
     }
 
-    console.log('User found, checking password...');
+    // console.log('User found, checking password...');
     console.log('Password hash:', user.user_password.substring(0, 20) + '...');
 
     const isPasswordValid = await bcrypt.compare(
