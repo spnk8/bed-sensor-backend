@@ -1,4 +1,12 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  JoinColumn,
+  CreateDateColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 import { Patient } from '../../patient/entities/patient.entity';
 import { Bed } from './bed.entity';
 import { User } from '../../user/entities/user.entity';
@@ -6,7 +14,7 @@ import { User } from '../../user/entities/user.entity';
 export enum AssignmentStatus {
   ACTIVE = 'active',
   TRANSFERRED = 'transferred',
-  DISCHARGED = 'discharged'
+  DISCHARGED = 'discharged',
 }
 
 @Entity('bed_assignments')
@@ -23,7 +31,7 @@ export class BedAssignment {
   @Column({
     type: 'enum',
     enum: AssignmentStatus,
-    default: AssignmentStatus.ACTIVE
+    default: AssignmentStatus.ACTIVE,
   })
   status: AssignmentStatus;
 
@@ -47,19 +55,19 @@ export class BedAssignment {
 
   // Relations
   @ManyToOne(() => Patient, (patient) => patient.bedAssignments, {
-    onDelete: 'CASCADE'
+    onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'patient_id' })
   patient: Patient;
 
   @ManyToOne(() => Bed, (bed) => bed.assignments, {
-    onDelete: 'CASCADE'
+    onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'bed_id' })
   bed: Bed;
 
   @ManyToOne(() => User, {
-    onDelete: 'RESTRICT'
+    onDelete: 'RESTRICT',
   })
   @JoinColumn({ name: 'assigned_by' })
   assignedByUser: User;

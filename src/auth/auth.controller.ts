@@ -29,7 +29,7 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   @Post('login')
   async signIn(@Body() body: SignInDto) {
-  try {
+    try {
       return await this.authService.signIn(body.username, body.password);
     } catch (error) {
       if (error instanceof UnauthorizedException) {
@@ -43,7 +43,6 @@ export class AuthController {
           { errorType: 'inactive_user', message: error.message },
           HttpStatus.FORBIDDEN,
         );
-        
       }
       throw error;
     }

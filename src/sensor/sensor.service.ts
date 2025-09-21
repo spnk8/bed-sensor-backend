@@ -70,7 +70,10 @@ export class SensorsService {
   }
 
   // ผูก sensor กับเตียง
-  async assignToBed(sensorId: number, bedId: number): Promise<{ message: string }> {
+  async assignToBed(
+    sensorId: number,
+    bedId: number,
+  ): Promise<{ message: string }> {
     const sensor = await this.sensorRepository.findOne({
       where: { id: sensorId },
       relations: ['bed'],
@@ -82,9 +85,9 @@ export class SensorsService {
 
     // ตรวจสอบว่าเตียงนั้นมี sensor type เดียวกันแล้วหรือไม่
     const existingSensor = await this.sensorRepository.findOne({
-      where: { 
-        bed_id: bedId, 
-        sensorType_Id: sensor.sensorType_Id 
+      where: {
+        bed_id: bedId,
+        sensorType_Id: sensor.sensorType_Id,
       },
     });
 
@@ -93,9 +96,9 @@ export class SensorsService {
     }
 
     await this.sensorRepository.update(sensorId, { bed_id: bedId });
-    
+
     return {
-      message: `ผูก sensor ID ${sensorId} กับเตียง ID ${bedId} เรียบร้อยแล้ว`
+      message: `ผูก sensor ID ${sensorId} กับเตียง ID ${bedId} เรียบร้อยแล้ว`,
     };
   }
 
@@ -107,9 +110,9 @@ export class SensorsService {
     }
 
     await this.sensorRepository.update(sensorId, { bed_id: null });
-    
+
     return {
-      message: `ลบการผูก sensor ID ${sensorId} กับเตียงเรียบร้อยแล้ว`
+      message: `ลบการผูก sensor ID ${sensorId} กับเตียงเรียบร้อยแล้ว`,
     };
   }
 

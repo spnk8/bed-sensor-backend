@@ -32,16 +32,16 @@ export class PatientGateway implements OnGatewayInit {
 
   async afterInit() {
     const ps = await this.pSvc.getAllPatient();
-    
+
     // โหลดข้อมูล notification settings สำหรับทุก patient ตั้งแต่เริ่มต้น
     await this.preloadNotificationSettings(ps);
 
     const init = ps.map((p) => ({
       id: p.patient_id,
       status: p.status,
-      position: this.mqtt.getVital(p.patient_id, 1),  // BedSensor
-      heartRate: this.mqtt.getVital(p.patient_id, 2), // HeartRate 
-      oxygen: this.mqtt.getVital(p.patient_id, 3),    // SpO2
+      position: this.mqtt.getVital(p.patient_id, 1), // BedSensor
+      heartRate: this.mqtt.getVital(p.patient_id, 2), // HeartRate
+      oxygen: this.mqtt.getVital(p.patient_id, 3), // SpO2
     }));
 
     // Send initial data with the event name that frontend expects
@@ -50,9 +50,9 @@ export class PatientGateway implements OnGatewayInit {
     // ตั้งค่า lastVitalsState ให้เป็นค่าที่แตกต่างจาก -1 เพื่อให้ตรวจจับการ disconnect ได้
     for (const patient of ps) {
       this.lastVitalsState.set(patient.patient_id, {
-        position: 999,  // ค่าที่ไม่ใช่ -1 เพื่อให้ตรวจจับ connection_lost ได้
+        position: 999, // ค่าที่ไม่ใช่ -1 เพื่อให้ตรวจจับ connection_lost ได้
         heartRate: 999, // HeartRate (sensor_type_id = 2)
-        oxygen: 999,    // SpO2 (sensor_type_id = 3)
+        oxygen: 999, // SpO2 (sensor_type_id = 3)
       });
     }
 
@@ -72,11 +72,13 @@ export class PatientGateway implements OnGatewayInit {
   private async preloadNotificationSettings(patients: any[]): Promise<void> {
     for (const patient of patients) {
       const patientId = patient.patient_id;
-      
+
       // โหลด notification settings สำหรับ sensor ทั้ง 3 ประเภท
-      for (const sensorTypeId of [1, 2, 3]) { // Position, HeartRate, SpO2
+      for (const sensorTypeId of [1, 2, 3]) {
+        // Position, HeartRate, SpO2
         try {
-          await this.notificationService.getNotificationSettingService()
+          await this.notificationService
+            .getNotificationSettingService()
             .findByPatientAndSensorType(patientId, sensorTypeId);
         } catch (error) {
           // Silent error handling
@@ -87,13 +89,13 @@ export class PatientGateway implements OnGatewayInit {
 
   private async updateAllVitals() {
     const patients = await this.pSvc.getAllPatient();
-    
+
     const updatedVitals = patients.map((p) => ({
       id: p.patient_id,
       status: p.status,
-      position: this.mqtt.getVital(p.patient_id, 1),  // BedSensor
-      heartRate: this.mqtt.getVital(p.patient_id, 2), // HeartRate 
-      oxygen: this.mqtt.getVital(p.patient_id, 3),    // SpO2
+      position: this.mqtt.getVital(p.patient_id, 1), // BedSensor
+      heartRate: this.mqtt.getVital(p.patient_id, 2), // HeartRate
+      oxygen: this.mqtt.getVital(p.patient_id, 3), // SpO2
     }));
 
     // ตรวจสอบและสร้าง notification เฉพาะเมื่อค่าเปลี่ยนแปลง
@@ -102,11 +104,11 @@ export class PatientGateway implements OnGatewayInit {
       const patientName = patient.name;
       const roomId = patient.room_id;
       const bedId = patient.bed?.bed_id; // ใช้ relationship กับ bed
-      
+
       const currentVitals = {
-        position: this.mqtt.getVital(pid, 1),  // BedSensor
-        heartRate: this.mqtt.getVital(pid, 2), // HeartRate 
-        oxygen: this.mqtt.getVital(pid, 3),    // SpO2
+        position: this.mqtt.getVital(pid, 1), // BedSensor
+        heartRate: this.mqtt.getVital(pid, 2), // HeartRate
+        oxygen: this.mqtt.getVital(pid, 3), // SpO2
       };
 
       const lastVitals = this.lastVitalsState.get(pid);
@@ -114,23 +116,29 @@ export class PatientGateway implements OnGatewayInit {
       // ข้ามการสร้าง notification ในครั้งแรกเมื่อระบบเริ่มต้น
       if (!this.isInitializing) {
         // ตรวจสอบ BedSensor (sensor_type_id = 1) แยกกัน
-        const positionChanged = !lastVitals || lastVitals.position !== currentVitals.position;
-        
+        const positionChanged =
+          !lastVitals || lastVitals.position !== currentVitals.position;
+
         if (positionChanged) {
           if (
             currentVitals.position === -1 &&
             (!lastVitals || lastVitals.position !== -1)
           ) {
-            console.log(`❌ [PatientGateway] BedSensor disconnected for patient ${pid}`);
-            console.log(`📤 [PatientGateway] Sending disconnection alert to notification service:`, {
-              patient_id: pid,
-              patient_name: patientName,
-              sensor_type_id: 1,
-              sensor_type_name: 'BedSensor',
-              alert_type: 'connection_lost',
-              sensor_value: -1,
-              threshold: null
-            });
+            console.log(
+              `❌ [PatientGateway] BedSensor disconnected for patient ${pid}`,
+            );
+            console.log(
+              `📤 [PatientGateway] Sending disconnection alert to notification service:`,
+              {
+                patient_id: pid,
+                patient_name: patientName,
+                sensor_type_id: 1,
+                sensor_type_name: 'BedSensor',
+                alert_type: 'connection_lost',
+                sensor_value: -1,
+                threshold: null,
+              },
+            );
             void this.notificationService.createSensorAlert(
               pid,
               patientName,
@@ -149,20 +157,27 @@ export class PatientGateway implements OnGatewayInit {
             lastVitals.position === -1
           ) {
             // ยกเลิก notification เมื่อ BedSensor กลับมาเชื่อมต่อ
-            console.log(`✅ [PatientGateway] BedSensor reconnected for patient ${pid}, new position: ${currentVitals.position}`);
+            console.log(
+              `✅ [PatientGateway] BedSensor reconnected for patient ${pid}, new position: ${currentVitals.position}`,
+            );
             void this.notificationService.cancelSensorAlert(pid, 1);
-            
+
             // แต่ถ้า position ที่กลับมาต้องการแจ้งเตือน ให้สร้าง notification ใหม่
-            console.log(`🔍 [PatientGateway] Checking if reconnected position needs alert for patient ${pid}: position=${currentVitals.position}`);
-            console.log(`📤 [PatientGateway] Sending position check to notification service:`, {
-              patient_id: pid,
-              patient_name: patientName,
-              sensor_type_id: 1,
-              sensor_type_name: 'BedSensor',
-              alert_type: 'position_check',
-              sensor_value: currentVitals.position,
-              threshold: null
-            });
+            console.log(
+              `🔍 [PatientGateway] Checking if reconnected position needs alert for patient ${pid}: position=${currentVitals.position}`,
+            );
+            console.log(
+              `📤 [PatientGateway] Sending position check to notification service:`,
+              {
+                patient_id: pid,
+                patient_name: patientName,
+                sensor_type_id: 1,
+                sensor_type_name: 'BedSensor',
+                alert_type: 'position_check',
+                sensor_value: currentVitals.position,
+                threshold: null,
+              },
+            );
             void this.notificationService.createSensorAlert(
               pid,
               patientName,
@@ -177,16 +192,21 @@ export class PatientGateway implements OnGatewayInit {
             );
           } else if (currentVitals.position !== -1) {
             // ให้ notification service ตัดสินใจเองตาม setting
-            console.log(`🔍 [PatientGateway] Checking position alert for patient ${pid}: position=${currentVitals.position}`);
-            console.log(`📤 [PatientGateway] Sending position check to notification service:`, {
-              patient_id: pid,
-              patient_name: patientName,
-              sensor_type_id: 1,
-              sensor_type_name: 'BedSensor',
-              alert_type: 'position_check',
-              sensor_value: currentVitals.position,
-              threshold: null
-            });
+            console.log(
+              `🔍 [PatientGateway] Checking position alert for patient ${pid}: position=${currentVitals.position}`,
+            );
+            console.log(
+              `📤 [PatientGateway] Sending position check to notification service:`,
+              {
+                patient_id: pid,
+                patient_name: patientName,
+                sensor_type_id: 1,
+                sensor_type_name: 'BedSensor',
+                alert_type: 'position_check',
+                sensor_value: currentVitals.position,
+                threshold: null,
+              },
+            );
             void this.notificationService.createSensorAlert(
               pid,
               patientName,
@@ -208,7 +228,9 @@ export class PatientGateway implements OnGatewayInit {
             currentVitals.heartRate === -1 &&
             (!lastVitals || lastVitals.heartRate !== -1)
           ) {
-            console.log(`❌ [PatientGateway] HeartRate disconnected for patient ${pid}`);
+            console.log(
+              `❌ [PatientGateway] HeartRate disconnected for patient ${pid}`,
+            );
             void this.notificationService.createSensorAlert(
               pid,
               patientName,
@@ -227,20 +249,27 @@ export class PatientGateway implements OnGatewayInit {
             lastVitals.heartRate === -1
           ) {
             // ยกเลิก notification เมื่อ HeartRate กลับมาเชื่อมต่อ
-            console.log(`✅ [PatientGateway] HeartRate reconnected for patient ${pid}, new heartRate: ${currentVitals.heartRate}`);
+            console.log(
+              `✅ [PatientGateway] HeartRate reconnected for patient ${pid}, new heartRate: ${currentVitals.heartRate}`,
+            );
             void this.notificationService.cancelSensorAlert(pid, 2);
-            
+
             // แต่ถ้า heartRate ที่กลับมาต้องการแจ้งเตือน ให้สร้าง notification ใหม่
-            console.log(`🔍 [PatientGateway] Checking if reconnected heartRate needs alert for patient ${pid}: heartRate=${currentVitals.heartRate}`);
-            console.log(`📤 [PatientGateway] Sending heartRate check to notification service:`, {
-              patient_id: pid,
-              patient_name: patientName,
-              sensor_type_id: 2,
-              sensor_type_name: 'HeartRate',
-              alert_type: 'heartrate_check',
-              sensor_value: currentVitals.heartRate,
-              threshold: null
-            });
+            console.log(
+              `🔍 [PatientGateway] Checking if reconnected heartRate needs alert for patient ${pid}: heartRate=${currentVitals.heartRate}`,
+            );
+            console.log(
+              `📤 [PatientGateway] Sending heartRate check to notification service:`,
+              {
+                patient_id: pid,
+                patient_name: patientName,
+                sensor_type_id: 2,
+                sensor_type_name: 'HeartRate',
+                alert_type: 'heartrate_check',
+                sensor_value: currentVitals.heartRate,
+                threshold: null,
+              },
+            );
             void this.notificationService.createSensorAlert(
               pid,
               patientName,
@@ -255,7 +284,9 @@ export class PatientGateway implements OnGatewayInit {
             );
           } else if (currentVitals.heartRate !== -1) {
             // ให้ notification service ตัดสินใจเองตาม setting
-            console.log(`🔍 [PatientGateway] Checking heartRate alert for patient ${pid}: heartRate=${currentVitals.heartRate}`);
+            console.log(
+              `🔍 [PatientGateway] Checking heartRate alert for patient ${pid}: heartRate=${currentVitals.heartRate}`,
+            );
             void this.notificationService.createSensorAlert(
               pid,
               patientName,
@@ -277,7 +308,9 @@ export class PatientGateway implements OnGatewayInit {
             currentVitals.oxygen === -1 &&
             (!lastVitals || lastVitals.oxygen !== -1)
           ) {
-            console.log(`❌ [PatientGateway] SpO2 disconnected for patient ${pid}`);
+            console.log(
+              `❌ [PatientGateway] SpO2 disconnected for patient ${pid}`,
+            );
             void this.notificationService.createSensorAlert(
               pid,
               patientName,
@@ -296,20 +329,27 @@ export class PatientGateway implements OnGatewayInit {
             lastVitals.oxygen === -1
           ) {
             // ยกเลิก notification เมื่อ SpO2 กลับมาเชื่อมต่อ
-            console.log(`✅ [PatientGateway] SpO2 reconnected for patient ${pid}, new oxygen: ${currentVitals.oxygen}`);
+            console.log(
+              `✅ [PatientGateway] SpO2 reconnected for patient ${pid}, new oxygen: ${currentVitals.oxygen}`,
+            );
             void this.notificationService.cancelSensorAlert(pid, 3);
-            
+
             // แต่ถ้า SpO2 ที่กลับมาต้องการแจ้งเตือน ให้สร้าง notification ใหม่
-            console.log(`🔍 [PatientGateway] Checking if reconnected SpO2 needs alert for patient ${pid}: oxygen=${currentVitals.oxygen}`);
-            console.log(`📤 [PatientGateway] Sending SpO2 check to notification service:`, {
-              patient_id: pid,
-              patient_name: patientName,
-              sensor_type_id: 3,
-              sensor_type_name: 'SpO2',
-              alert_type: 'spo2_check',
-              sensor_value: currentVitals.oxygen,
-              threshold: null
-            });
+            console.log(
+              `🔍 [PatientGateway] Checking if reconnected SpO2 needs alert for patient ${pid}: oxygen=${currentVitals.oxygen}`,
+            );
+            console.log(
+              `📤 [PatientGateway] Sending SpO2 check to notification service:`,
+              {
+                patient_id: pid,
+                patient_name: patientName,
+                sensor_type_id: 3,
+                sensor_type_name: 'SpO2',
+                alert_type: 'spo2_check',
+                sensor_value: currentVitals.oxygen,
+                threshold: null,
+              },
+            );
             void this.notificationService.createSensorAlert(
               pid,
               patientName,
@@ -324,7 +364,9 @@ export class PatientGateway implements OnGatewayInit {
             );
           } else if (currentVitals.oxygen !== -1) {
             // ให้ notification service ตัดสินใจเองตาม setting
-            console.log(`🔍 [PatientGateway] Checking SpO2 alert for patient ${pid}: oxygen=${currentVitals.oxygen}`);
+            console.log(
+              `🔍 [PatientGateway] Checking SpO2 alert for patient ${pid}: oxygen=${currentVitals.oxygen}`,
+            );
             void this.notificationService.createSensorAlert(
               pid,
               patientName,
@@ -359,9 +401,9 @@ export class PatientGateway implements OnGatewayInit {
     if (!patient) return;
 
     const currentVitals = {
-      position: this.mqtt.getVital(patientId, 1),  // BedSensor
-      heartRate: this.mqtt.getVital(patientId, 2), // HeartRate 
-      oxygen: this.mqtt.getVital(patientId, 3),    // SpO2
+      position: this.mqtt.getVital(patientId, 1), // BedSensor
+      heartRate: this.mqtt.getVital(patientId, 2), // HeartRate
+      oxygen: this.mqtt.getVital(patientId, 3), // SpO2
     };
 
     const patientName = patient.name;

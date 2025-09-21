@@ -77,7 +77,7 @@ export class PatientService {
     if (!building) {
       throw new Error(`Building with id ${building_id} not found`);
     }
-    
+
     // Query patients via bed.patient_id (beds that have patients assigned)
     return this.patientsRepository
       .createQueryBuilder('patient')

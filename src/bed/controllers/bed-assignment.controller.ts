@@ -1,6 +1,20 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Query, ParseIntPipe } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  Query,
+  ParseIntPipe,
+} from '@nestjs/common';
 import { BedAssignmentService } from '../services/bed-assignment.service';
-import { CreateBedAssignmentDto, UpdateBedAssignmentDto, TransferPatientDto } from '../dto/bed-assignment.dto';
+import {
+  CreateBedAssignmentDto,
+  UpdateBedAssignmentDto,
+  TransferPatientDto,
+} from '../dto/bed-assignment.dto';
 
 @Controller('bed-assignments')
 export class BedAssignmentController {
@@ -31,8 +45,8 @@ export class BedAssignmentController {
 
   @Patch(':id')
   update(
-    @Param('id', ParseIntPipe) id: number, 
-    @Body() updateBedAssignmentDto: UpdateBedAssignmentDto
+    @Param('id', ParseIntPipe) id: number,
+    @Body() updateBedAssignmentDto: UpdateBedAssignmentDto,
   ) {
     return this.bedAssignmentService.update(id, updateBedAssignmentDto);
   }
@@ -40,7 +54,7 @@ export class BedAssignmentController {
   @Post(':id/transfer')
   transfer(
     @Param('id', ParseIntPipe) id: number,
-    @Body() transferDto: TransferPatientDto
+    @Body() transferDto: TransferPatientDto,
   ) {
     return this.bedAssignmentService.transferPatient(id, transferDto);
   }
@@ -48,7 +62,7 @@ export class BedAssignmentController {
   @Post(':id/discharge')
   discharge(
     @Param('id', ParseIntPipe) id: number,
-    @Body('discharged_by') dischargedBy: number
+    @Body('discharged_by') dischargedBy: number,
   ) {
     return this.bedAssignmentService.discharge(id, dischargedBy);
   }

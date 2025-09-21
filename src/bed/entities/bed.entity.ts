@@ -43,7 +43,9 @@ export class Bed {
   patient: Patient;
 
   // One-to-Many relationships with new entities
-  @OneToMany(() => BedAssignment, (assignment) => assignment.bed, { cascade: true })
+  @OneToMany(() => BedAssignment, (assignment) => assignment.bed, {
+    cascade: true,
+  })
   assignments: BedAssignment[];
 
   @OneToMany(() => BedSensor, (sensor) => sensor.bed, { cascade: true })
@@ -57,7 +59,9 @@ export class Bed {
 
   // Helper method to get current active assignment
   getCurrentAssignment(): BedAssignment | undefined {
-    return this.assignments?.find(assignment => assignment.status === 'active');
+    return this.assignments?.find(
+      (assignment) => assignment.status === 'active',
+    );
   }
 
   // Helper method to get current patient

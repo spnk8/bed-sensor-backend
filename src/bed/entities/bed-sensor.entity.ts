@@ -1,4 +1,12 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  JoinColumn,
+  CreateDateColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 import { Bed } from './bed.entity';
 import { Sensor } from '../../sensor/entities/sensor.entity';
 import { SensorType } from '../../sensor-type/entities/sensor-type.entity';
@@ -8,7 +16,7 @@ export enum BedSensorStatus {
   ACTIVE = 'active',
   INACTIVE = 'inactive',
   MAINTENANCE = 'maintenance',
-  ERROR = 'error'
+  ERROR = 'error',
 }
 
 @Entity('bed_sensors')
@@ -37,7 +45,7 @@ export class BedSensor {
   @Column({
     type: 'enum',
     enum: BedSensorStatus,
-    default: BedSensorStatus.ACTIVE
+    default: BedSensorStatus.ACTIVE,
   })
   status: BedSensorStatus;
 
@@ -55,25 +63,25 @@ export class BedSensor {
 
   // Relations
   @ManyToOne(() => Bed, (bed) => bed.sensors, {
-    onDelete: 'CASCADE'
+    onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'bed_id' })
   bed: Bed;
 
   @ManyToOne(() => Sensor, {
-    onDelete: 'CASCADE'
+    onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'sensor_id' })
   sensor: Sensor;
 
   @ManyToOne(() => SensorType, {
-    onDelete: 'CASCADE'
+    onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'sensor_type_id' })
   sensorType: SensorType;
 
   @ManyToOne(() => User, {
-    onDelete: 'RESTRICT'
+    onDelete: 'RESTRICT',
   })
   @JoinColumn({ name: 'installed_by' })
   installedByUser: User;
