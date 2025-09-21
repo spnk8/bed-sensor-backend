@@ -19,30 +19,30 @@ class NotificationCallbackRegistry {
   }
 
   setNotificationCreatedCallback(callback: (notification: NotificationItem) => void) {
-    console.log('🌍 [Global Registry] Setting notification created callback');
+    // console.log('🌍 [Global Registry] Setting notification created callback');
     this.onNotificationCreated = callback;
   }
 
   setNotificationConfirmedCallback(callback: (patientId: number, sensorTypeId: number) => void) {
-    console.log('🌍 [Global Registry] Setting notification confirmed callback');
+    // console.log('🌍 [Global Registry] Setting notification confirmed callback');
     this.onNotificationConfirmed = callback;
   }
 
   triggerNotificationCreated(notification: NotificationItem) {
     if (this.onNotificationCreated) {
-      console.log(`📡 [Global Registry] Broadcasting notification: ${notification.id}`);
+      // console.log(`📡 [Global Registry] Broadcasting notification: ${notification.id}`);
       this.onNotificationCreated(notification);
     } else {
-      console.log('⚠️ [Global Registry] No notification created callback set');
+      // console.log('⚠️ [Global Registry] No notification created callback set');
     }
   }
 
   triggerNotificationConfirmed(patientId: number, sensorTypeId: number) {
     if (this.onNotificationConfirmed) {
-      console.log(`📡 [Global Registry] Broadcasting confirmation: Patient ${patientId}, Sensor ${sensorTypeId}`);
+      // console.log(`📡 [Global Registry] Broadcasting confirmation: Patient ${patientId}, Sensor ${sensorTypeId}`);
       this.onNotificationConfirmed(patientId, sensorTypeId);
     } else {
-      console.log('⚠️ [Global Registry] No notification confirmed callback set');
+      // console.log('⚠️ [Global Registry] No notification confirmed callback set');
     }
   }
 }
@@ -79,7 +79,7 @@ export class NotificationService {
     @Inject(forwardRef(() => HistoryNotificationService))
     private readonly historyNotificationService: HistoryNotificationService,
   ) {
-    console.log(`🏗️ [NotificationService] Constructor called - Instance ID: ${this.instanceId}`);
+    // console.log(`🏗️ [NotificationService] Constructor called - Instance ID: ${this.instanceId}`);
   }
 
   // เพิ่ม callback สำหรับ real-time notification (ใช้ Global Registry แล้ว)
@@ -97,7 +97,7 @@ export class NotificationService {
   setNotificationCreatedCallback(
     callback: (notification: NotificationItem) => void,
   ) {
-    console.log(`🔗 [NotificationService] Instance ${this.instanceId} - Forwarding callback to Global Registry`);
+    // console.log(`🔗 [NotificationService] Instance ${this.instanceId} - Forwarding callback to Global Registry`);
     const registry = NotificationCallbackRegistry.getInstance();
     registry.setNotificationCreatedCallback(callback);
   }
@@ -105,7 +105,7 @@ export class NotificationService {
   setNotificationConfirmedCallback(
     callback: (patientId: number, sensorTypeId: number) => void,
   ) {
-    console.log(`🔗 [NotificationService] Instance ${this.instanceId} - Forwarding confirmation callback to Global Registry`);
+    // console.log(`🔗 [NotificationService] Instance ${this.instanceId} - Forwarding confirmation callback to Global Registry`);
     const registry = NotificationCallbackRegistry.getInstance();
     registry.setNotificationConfirmedCallback(callback);
   }
@@ -123,15 +123,15 @@ export class NotificationService {
 
     this.notifications.unshift(notification); // เพิ่มที่ด้านหน้าเพื่อให้ล่าสุดอยู่บน
 
-    console.log(`✨ [NotificationService] Instance ${this.instanceId} - Created new notification:`, {
-      id: notification.id,
-      patient_name: notification.patient_name,
-      sensor_type_id: notification.sensor_type_id,
-      message: notification.message,
-    });
+    // console.log(`✨ [NotificationService] Instance ${this.instanceId} - Created new notification:`, {
+    //   id: notification.id,
+    //   patient_name: notification.patient_name,
+    //   sensor_type_id: notification.sensor_type_id,
+    //   message: notification.message,
+    // });
 
     // ส่ง real-time notification ผ่าน Global Registry
-    console.log(`🔍 [NotificationService] Instance ${this.instanceId} - Broadcasting through Global Registry`);
+    // console.log(`🔍 [NotificationService] Instance ${this.instanceId} - Broadcasting through Global Registry`);
     const registry = NotificationCallbackRegistry.getInstance();
     registry.triggerNotificationCreated(notification);
 
@@ -219,8 +219,11 @@ export class NotificationService {
 
   // ✅ Method สำหรับสร้าง test notification
   async createTestNotification(department_id: number = 1): Promise<NotificationItem[]> {
-    console.log(`🧪 [Backend] Creating test notification for department: ${department_id}`);
-    console.log(`📡 [Backend] Real-time callback is set: ${!!this.onNotificationCreated}`);
+    // console.log(`🧪 [Backend] Creating test notification for department: ${department_id}`);
+    
+    const registry = NotificationCallbackRegistry.getInstance();
+    const hasCallback = !!registry['onNotificationCreated']; // Access private property for checking
+    // console.log(`📡 [Backend] Real-time callback is set: ${hasCallback}`);
     
     // สร้าง test notification เดียวเพื่อทดสอบ real-time
     const testNotification = await this.create({
@@ -244,10 +247,10 @@ export class NotificationService {
       },
     });
 
-    console.log(`✅ [Backend] Test notification created and should be broadcasted:`, {
-      id: testNotification.id,
-      message: testNotification.message
-    });
+    // console.log(`✅ [Backend] Test notification created and should be broadcasted:`, {
+    //   id: testNotification.id,
+    //   message: testNotification.message
+    // });
 
     return [testNotification];
     
@@ -298,8 +301,8 @@ export class NotificationService {
       createdNotifications.push(notification);
     }
 
-    console.log(`✅ [Backend] Created ${createdNotifications.length} test notifications`);
-    console.log(`📊 [Backend] Total notifications in memory now: ${this.notifications.length}`);
+    // console.log(`✅ [Backend] Created ${createdNotifications.length} test notifications`);
+    // console.log(`📊 [Backend] Total notifications in memory now: ${this.notifications.length}`);
     
     return createdNotifications;
   }
@@ -403,7 +406,9 @@ export class NotificationService {
     department_id?: number,
   ): Promise<NotificationItem | null> {
     // ✅ ตรวจสอบว่ามี notification ที่ยังไม่ได้ยืนยันของ patient และ sensor type เดียวกันหรือไม่
-    console.log(`🔍 [Backend] Checking for existing notifications - Patient: ${patient_id}, SensorType: ${sensor_type_id}`);
+        // console.log(`🔍 [Backend] Checking for existing notifications - Patient: ${patient_id}, SensorType: ${sensor_type_id}`);
+
+    // Check for unread notifications with same patient_id and sensor_type_id
     
     // ตรวจสอบ notification ที่ยังไม่ได้ยืนยัน
     const unreadNotification = this.notifications.find(
@@ -414,7 +419,7 @@ export class NotificationService {
     );
     
     if (unreadNotification) {
-      console.log(`⏭️ [Backend] Skipping - unread notification exists: ${unreadNotification.id}`);
+      // console.log(`⏭️ [Backend] Skipping - unread notification exists: ${unreadNotification.id}`);
       return null;
     }
     
@@ -429,11 +434,11 @@ export class NotificationService {
     
     if (recentNotification) {
       const timeDiff = now.getTime() - recentNotification.created_at.getTime();
-      console.log(`⏭️ [Backend] Skipping - recent notification exists: ${recentNotification.id}, time diff: ${timeDiff}ms`);
+      // console.log(`⏭️ [Backend] Skipping - recent notification exists: ${recentNotification.id}, time diff: ${timeDiff}ms`);
       return null;
     }
     
-    console.log(`✅ [Backend] No blocking notifications found - proceeding to create`);
+    // console.log(`✅ [Backend] No blocking notifications found - proceeding to create`);
 
     // ตรวจสอบ notification setting ของ patient และ sensor type นี้
     const setting =
@@ -456,24 +461,24 @@ export class NotificationService {
       if (patient) {
         finalBedId = finalBedId || patient.bed_id;
         finalDepartmentId = finalDepartmentId || patient.department_id;
-        console.log(`🔧 [Backend] Fixed missing data - bed_id: ${finalBedId}, department_id: ${finalDepartmentId}`);
+        // console.log(`🔧 [Backend] Fixed missing data - bed_id: ${finalBedId}, department_id: ${finalDepartmentId}`);
       }
     }
 
     // ถ้ายังไม่มี bed_id ให้ skip การสร้าง notification
     if (!finalBedId) {
-      console.log(`❌ [Backend] Cannot create notification - missing bed_id for patient ${patient_id}`);
+      // console.log(`❌ [Backend] Cannot create notification - missing bed_id for patient ${patient_id}`);
       return null;
     }
 
     // ตรวจสอบเงื่อนไขตาม setting
-    console.log(`🔍 [Backend] About to call shouldCreateNotification with:`, {
-      sensorValue,
-      alertType,
-      settingExists: !!setting,
-      settingId: setting?.id,
-      settingType: setting?.sensor_type_id
-    });
+    // console.log(`🔍 [Backend] About to call shouldCreateNotification with:`, {
+    //   sensorValue,
+    //   alertType,
+    //   settingExists: !!setting,
+    //   settingId: setting?.id,
+    //   settingType: setting?.sensor_type_id
+    // });
     
     const shouldCreate = this.shouldCreateNotification(
       sensorValue,
@@ -481,10 +486,10 @@ export class NotificationService {
       setting,
     );
 
-    console.log(`🚨 [Backend] Should create new alert: ${shouldCreate}`);
+    // console.log(`🚨 [Backend] Should create new alert: ${shouldCreate}`);
 
     if (!shouldCreate) {
-      console.log(`⏭️ [Backend] Not creating notification - shouldCreateNotification returned false`);
+      // console.log(`⏭️ [Backend] Not creating notification - shouldCreateNotification returned false`);
       return null;
     }
 
@@ -655,10 +660,9 @@ export class NotificationService {
       existingNotification.status = NotificationStatus.READ;
       existingNotification.updated_at = new Date();
 
-      // ส่ง callback เพื่ออัปเดต real-time (ใช้ onNotificationCreated เพื่อให้ client อัปเดตหน้า UI)
-      if (this.onNotificationCreated) {
-        this.onNotificationCreated(existingNotification);
-      }
+      // ส่ง callback เพื่ออัปเดต real-time (ใช้ Global Registry)
+      const registry = NotificationCallbackRegistry.getInstance();
+      registry.triggerNotificationCreated(existingNotification);
     }
   }
 
