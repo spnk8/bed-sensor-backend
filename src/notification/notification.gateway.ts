@@ -84,10 +84,10 @@ export class NotificationGateway
   // ส่ง notification ไปยัง client ทั้งหมด
   async broadcastNotification(notification: any) {
     // console.log(`📡 [NotificationGateway] Broadcasting notification to all clients:`, {
-      id: notification.id,
-      patient_name: notification.patient_name,
-      message: notification.message
-    });
+    //   id: notification.id,
+    //   patient_name: notification.patient_name,
+    //   message: notification.message
+    // });
     this.server.emit('newNotification', notification);
   }
 

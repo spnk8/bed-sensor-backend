@@ -63,7 +63,7 @@ export class PatientService {
       return [];
     }
     // console.log('Found users from :', floor_id + pas);
-    return patients;
+    return pas;
   }
 
   async getPatientsByBuildingAndDepartment(
@@ -93,8 +93,8 @@ export class PatientService {
     // console.log('🔍 [Backend] Searching patients for department_id:', department_id);
     
     // ✅ ใช้ query แบบ optimized เฉพาะข้อมูลที่ต้องการ
-    const patients = await this.patientRepository.find({
-      where: { department_id, status: true },
+    const patients = await this.patientsRepository.find({
+      where: { department_id, status: 1 },
       relations: ['bed', 'department'], // ดึงเฉพาะ relation ที่จำเป็น
     });
     
@@ -131,9 +131,9 @@ export class PatientService {
       
             // console.log(`🔍 [Backend] Total patients in department ${department_id} (ignoring bed/status):`, allPatientsInDept.length);
       
-      // ตรวจสอบผู้ป่วยที่ active ในระบบทั้งหมด
+            // ตรวจสอบผู้ป่วยที่ active ในระบบทั้งหมด
       const allActivePatients = await this.patientsRepository.find({
-        where: { status: true },
+        where: { status: 1 }, // ใช้ 1 แทน true สำหรับ number type
       });
       // console.log(`🔍 [Backend] Total active patients in system:`, allActivePatients.length);
     }
