@@ -13,6 +13,7 @@ import { SensorType } from '../../sensor-type/entities/sensor-type.entity';
 export enum NotificationStatus {
   UNREAD = 'unread',
   READ = 'read',
+  CONFIRMED = 'confirmed',
   DISMISSED = 'dismissed',
 }
 
