@@ -55,6 +55,17 @@ export class NotificationSettingService {
     return setting;
   }
 
+  async findByDepartment(
+    department_id: number,
+  ): Promise<NotificationSetting[]> {
+    return this.notificationSettingRepository
+      .createQueryBuilder('notification_setting')
+      .leftJoinAndSelect('notification_setting.patient', 'patient')
+      .leftJoinAndSelect('notification_setting.sensorType', 'sensorType')
+      .where('patient.department_id = :department_id', { department_id })
+      .getMany();
+  }
+
   async update(
     id: number,
     updateNotificationSettingDto: UpdateNotificationSettingDto,

@@ -104,6 +104,7 @@ export class PatientGateway implements OnGatewayInit {
       const patientName = patient.name;
       const roomId = patient.room_id;
       const bedId = patient.bed?.bed_id; // ใช้ relationship กับ bed
+      const departmentId = patient.department_id; // เพิ่ม department_id
 
       const currentVitals = {
         position: this.mqtt.getVital(pid, 1), // BedSensor
@@ -150,6 +151,7 @@ export class PatientGateway implements OnGatewayInit {
               undefined,
               roomId,
               bedId,
+              departmentId,
             );
           } else if (
             currentVitals.position !== -1 &&

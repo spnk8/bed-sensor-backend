@@ -37,6 +37,21 @@ export class NotificationController {
     return this.notificationService.findAll();
   }
 
+  @Get('department/:department_id')
+  async findByDepartment(
+    @Param('department_id', ParseIntPipe) department_id: number,
+    @Query('status') status?: NotificationStatus,
+  ): Promise<NotificationItem[]> {
+    return this.notificationService.findByDepartment(department_id, status);
+  }
+
+  @Post('test/:department_id')
+  async createTestNotification(
+    @Param('department_id', ParseIntPipe) department_id: number,
+  ): Promise<NotificationItem[]> {
+    return this.notificationService.createTestNotification(department_id);
+  }
+
   @Post('sensor-alert')
   async createSensorAlert(
     @Body() sensorAlertDto: CreateSensorAlertDto,

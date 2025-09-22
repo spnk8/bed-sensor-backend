@@ -3,7 +3,7 @@ import { CreatePatientDto } from './dto/create-patient.dto';
 import { UpdatePatientDto } from './dto/update-patient.dto';
 import { Patient } from './entities/patient.entity';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Repository, Not, IsNull } from 'typeorm';
 import { ConfigService } from '@nestjs/config';
 import { MqttService } from '../mqtt/mqtt.service';
 import { NotificationSettingService } from '../notification-setting/notification-setting.service';
@@ -87,6 +87,64 @@ export class PatientService {
       .andWhere('patient.department_id = :department_id', { department_id })
       .andWhere('patient.status = :status', { status: 1 })
       .getMany();
+  }
+
+  async getPatientsByDepartment(department_id: number): Promise<Patient[]> {
+    console.log('🔍 [Backend] Searching patients for department_id:', department_id);
+    
+    // ✅ ใช้ find() แบบง่ายๆ พร้อมกับ bed_id filter
+    const patients = await this.patientsRepository.find({
+      where: {
+        department_id: department_id,
+        status: 1, // active patients
+        bed_id: Not(IsNull()), // ✅ ต้องมี bed_id (ไม่เป็น null)
+      },
+    });
+    
+    console.log(`📊 [Backend] Found ${patients.length} patients for department ${department_id}`);
+    
+    if (patients.length > 0) {
+      patients.forEach((patient, index) => {
+        console.log(`👤 [Backend] Patient ${index + 1}:`, {
+          name: patient.name,
+          patient_id: patient.patient_id,
+          department_id: patient.department_id,
+          bed_id: patient.bed_id,
+          status: patient.status,
+        });
+      });
+      
+      // 🔍 Debug: ตรวจสอบข้อมูลที่จะส่งกลับไปยัง frontend
+      console.log(
+        '🌐 [Backend] Patient data being sent to frontend:',
+        JSON.stringify(
+          patients.map((p) => ({
+            patient_id: p.patient_id,
+            name: p.name,
+            bed_id: p.bed_id,
+            department_id: p.department_id,
+          })),
+          null,
+          2,
+        ),
+      );
+    } else {
+      console.log('⚠️ [Backend] No patients found matching criteria');
+      
+      // ตรวจสอบว่ามีผู้ป่วยในแผนกนี้หรือไม่ (ไม่สนใจ bed_id และ status)
+      const allPatientsInDept = await this.patientsRepository.find({
+        where: { department_id: department_id },
+      });
+      console.log(`🔍 [Backend] Total patients in department ${department_id} (ignoring bed/status):`, allPatientsInDept.length);
+      
+      // ตรวจสอบ active patients ทั้งหมด
+      const allActivePatients = await this.patientsRepository.find({
+        where: { status: 1 },
+      });
+      console.log(`🔍 [Backend] Total active patients in system:`, allActivePatients.length);
+    }
+    
+    return patients;
   }
   getAllPatient(): Promise<Patient[]> {
     return this.patientsRepository.find({
