@@ -23,44 +23,33 @@ export class NotificationGateway
   server: Server;
 
   constructor(private readonly notificationService: NotificationService) {
-    // console.log('🚀 [NotificationGateway] Constructor called - setting up callbacks...');
-    
     // ตั้งค่า callback สำหรับส่ง real-time notification
     this.notificationService.setNotificationCreatedCallback((notification) => {
-      // console.log('📡 [NotificationGateway] Callback triggered for notification:', notification.id);
       void this.broadcastNotification(notification);
     });
-
-    console.log('🔗 [NotificationGateway] Real-time callback set up');
 
     // ตั้งค่า callback สำหรับเมื่อมีการยืนยัน notification
     this.notificationService.setNotificationConfirmedCallback(
       async (patientId: number, sensorTypeId: number) => {
-        // ส่งสัญญาณให้ frontend refresh notification list ทันที
-        console.log('📡 [NotificationGateway] Broadcasting notificationConfirmed event');
         this.server.emit('notificationConfirmed', {
           patient_id: patientId,
           sensor_type_id: sensorTypeId,
           timestamp: new Date(),
         });
-        
-        // ส่งสัญญาณไปยัง PatientGateway ให้ตรวจสอบเงื่อนไขใหม่
         this.server.emit('recheckSensorCondition', {
           patient_id: patientId,
           sensor_type_id: sensorTypeId,
         });
       },
     );
-    
-    console.log('✅ [NotificationGateway] All callbacks set up successfully');
   }
 
   handleConnection(client: Socket) {
-    // console.log(`Client connected: ${client.id}`);
+    // client connected
   }
 
   handleDisconnect(client: Socket) {
-    // console.log(`Client disconnected: ${client.id}`);
+    // client disconnected
   }
 
   @SubscribeMessage('joinRoom')
@@ -69,7 +58,6 @@ export class NotificationGateway
     @ConnectedSocket() client: Socket,
   ) {
     client.join(data.room);
-    console.log(`Client ${client.id} joined room: ${data.room}`);
   }
 
   @SubscribeMessage('leaveRoom')
@@ -78,16 +66,10 @@ export class NotificationGateway
     @ConnectedSocket() client: Socket,
   ) {
     client.leave(data.room);
-    console.log(`Client ${client.id} left room: ${data.room}`);
   }
 
   // ส่ง notification ไปยัง client ทั้งหมด
   async broadcastNotification(notification: any) {
-    // console.log(`📡 [NotificationGateway] Broadcasting notification to all clients:`, {
-    //   id: notification.id,
-    //   patient_name: notification.patient_name,
-    //   message: notification.message
-    // });
     this.server.emit('newNotification', notification);
   }
 
@@ -107,11 +89,9 @@ export class NotificationGateway
       createNotificationDto,
     );
 
-    // ส่งไปยัง user เฉพาะถ้ามี user_id
     if (notification.user_id) {
       await this.sendNotificationToUser(notification.user_id, notification);
     } else {
-      // ส่งไปยังทุกคน
       await this.broadcastNotification(notification);
     }
 
@@ -140,7 +120,6 @@ export class NotificationGateway
       alertData.user_id,
     );
 
-    // ส่งไปยัง room ต่าง ๆ
     await this.broadcastNotification(notification);
     await this.sendNotificationToRoom(
       `patient_${alertData.patient_id}`,

@@ -19,30 +19,30 @@ class NotificationCallbackRegistry {
   }
 
   setNotificationCreatedCallback(callback: (notification: NotificationItem) => void) {
-    // console.log('🌍 [Global Registry] Setting notification created callback');
+    console.log('🌍 [Global Registry] Setting notification created callback');
     this.onNotificationCreated = callback;
   }
 
   setNotificationConfirmedCallback(callback: (patientId: number, sensorTypeId: number) => void) {
-    // console.log('🌍 [Global Registry] Setting notification confirmed callback');
+    console.log('🌍 [Global Registry] Setting notification confirmed callback');
     this.onNotificationConfirmed = callback;
   }
 
   triggerNotificationCreated(notification: NotificationItem) {
     if (this.onNotificationCreated) {
-      // console.log(`� [Global Registry] Broadcasting notification: ${notification.id}`);
+      console.log(`📡 [Global Registry] Broadcasting notification: ${notification.id}`);
       this.onNotificationCreated(notification);
     } else {
-      // console.log('⚠️ [Global Registry] No notification created callback set');
+      console.log('⚠️ [Global Registry] No notification created callback set');
     }
   }
 
   triggerNotificationConfirmed(patientId: number, sensorTypeId: number) {
     if (this.onNotificationConfirmed) {
-      // console.log(`📡 [Global Registry] Broadcasting confirmation: Patient ${patientId}, Sensor ${sensorTypeId}`);
+      console.log(`📡 [Global Registry] Broadcasting confirmation: Patient ${patientId}, Sensor ${sensorTypeId}`);
       this.onNotificationConfirmed(patientId, sensorTypeId);
     } else {
-      // console.log('⚠️ [Global Registry] No notification confirmed callback set');
+      console.log('⚠️ [Global Registry] No notification confirmed callback set');
     }
   }
 }
@@ -51,23 +51,15 @@ export interface NotificationItem {
   id: number;
   patient_id: number;
   patient_name: string;
+  sensor_type_id: number;
+  sensor_type_name: string;
   message: string;
   details?: string;
   status: NotificationStatus;
   user_id?: number;
+  room_id?: number;
   bed_id?: number;
-  sensor_type_id?: number;
-  sensor_type_name?: string;
-  metadata?: {
-    department_id?: number;
-    sensor_type_id?: number;
-    setting_id?: number;
-    device_id?: string;
-    alertType?: string;
-    sensorValue?: any;
-    threshold?: any;
-    timestamp?: Date;
-  };
+  metadata?: any;
   created_at: Date;
   updated_at: Date;
 }
@@ -75,129 +67,83 @@ export interface NotificationItem {
 @Injectable()
 export class NotificationService {
   private notifications: NotificationItem[] = [];
-  private mqttService: any;
-  private recentlyProcessed = new Set<string>();
-  private recheckTimeouts = new Map<string, NodeJS.Timeout>();
-  private readonly instanceId = Math.random().toString(36).substr(2, 9);
+  private idCounter = 1;
+  private onNotificationCreated?: (notification: NotificationItem) => void;
+  private instanceId: string = Math.random().toString(36).substring(7); // Add unique identifier
+  
+  // เพิ่ม debounce tracking สำหรับป้องกัน notification ซ้ำ
+  private recheckTimeouts: Map<string, NodeJS.Timeout> = new Map();
+  private recentlyProcessed: Set<string> = new Set(); // เก็บ patient_id + sensor_type_id ที่เพิ่งประมวลผลไป
 
   constructor(
-    @Inject(forwardRef(() => NotificationSettingService))
-    private notificationSettingService: NotificationSettingService,
+    private readonly notificationSettingService: NotificationSettingService,
     @Inject(forwardRef(() => HistoryNotificationService))
-    private historyNotificationService: HistoryNotificationService,
+    private readonly historyNotificationService: HistoryNotificationService,
   ) {
-    // console.log(`🏗️ [NotificationService] Constructor called - Instance ID: ${this.instanceId}`);
+    console.log(`🏗️ [NotificationService] Constructor called - Instance ID: ${this.instanceId}`);
   }
 
-  // ✅ Method สำหรับ setting MQTT service
+  // เพิ่ม callback สำหรับ real-time notification (ใช้ Global Registry แล้ว)
+  private mqttService?: any; // สำหรับเข้าถึง sensor data ล่าสุด
+
   setMqttService(mqttService: any) {
     this.mqttService = mqttService;
   }
 
-  // ✅ Method สำหรับให้ gateway access notification setting service
+  // เพิ่ม getter เพื่อให้ PatientGateway เข้าถึง NotificationSettingService ได้
   getNotificationSettingService() {
     return this.notificationSettingService;
   }
 
-  // ✅ Methods for Gateway to register callbacks
-  setNotificationCreatedCallback(callback: (notification: NotificationItem) => void) {
-    // console.log(`🔗 [NotificationService] Instance ${this.instanceId} - Forwarding callback to Global Registry`);
+  setNotificationCreatedCallback(
+    callback: (notification: NotificationItem) => void,
+  ) {
+    console.log(`🔗 [NotificationService] Instance ${this.instanceId} - Forwarding callback to Global Registry`);
     const registry = NotificationCallbackRegistry.getInstance();
     registry.setNotificationCreatedCallback(callback);
+    
+    // ✅ ตั้งค่า local callback ด้วย
+    this.onNotificationCreated = callback;
   }
 
   setNotificationConfirmedCallback(
     callback: (patientId: number, sensorTypeId: number) => void,
   ) {
-    // console.log(`🔗 [NotificationService] Instance ${this.instanceId} - Forwarding confirmation callback to Global Registry`);
+    console.log(`🔗 [NotificationService] Instance ${this.instanceId} - Forwarding confirmation callback to Global Registry`);
     const registry = NotificationCallbackRegistry.getInstance();
     registry.setNotificationConfirmedCallback(callback);
   }
 
-  async create(createNotificationDto: CreateNotificationDto): Promise<NotificationItem> {
+  async create(
+    createNotificationDto: CreateNotificationDto,
+  ): Promise<NotificationItem> {
     const notification: NotificationItem = {
-      id: Date.now(),
-      patient_id: createNotificationDto.patient_id,
-      patient_name: createNotificationDto.patient_name,
-      message: createNotificationDto.message,
-      status: NotificationStatus.UNREAD,
-      bed_id: createNotificationDto.bed_id,
-      metadata: createNotificationDto.metadata,
+      id: this.idCounter++,
+      ...createNotificationDto,
+      status: createNotificationDto.status || NotificationStatus.UNREAD,
       created_at: new Date(),
       updated_at: new Date(),
     };
 
-    // console.log(`✨ [NotificationService] Instance ${this.instanceId} - Created new notification:`, {
-    //   id: notification.id,
-    //   patient: notification.patient_name,
-    //   message: notification.message,
-    // });
+    this.notifications.unshift(notification); // เพิ่มที่ด้านหน้าเพื่อให้ล่าสุดอยู่บน
 
-    this.notifications.push(notification);
-    
-    // console.log(`🔍 [NotificationService] Instance ${this.instanceId} - Broadcasting through Global Registry`);
+    console.log(`✨ [NotificationService] Instance ${this.instanceId} - Created new notification:`, {
+      id: notification.id,
+      patient_name: notification.patient_name,
+      sensor_type_id: notification.sensor_type_id,
+      message: notification.message,
+    });
+
+    // ส่ง real-time notification ผ่าน Global Registry
+    console.log(`🔍 [NotificationService] Instance ${this.instanceId} - Broadcasting through Global Registry`);
     const registry = NotificationCallbackRegistry.getInstance();
     registry.triggerNotificationCreated(notification);
 
     return notification;
   }
 
-  async findByDepartment(
-    department_id: number,
-    status?: NotificationStatus,
-  ): Promise<NotificationItem[]> {
-    return this.notifications.filter((notification) => {
-      const statusMatch = !status || notification.status === status;
-      const deptMatch = notification.metadata?.department_id === department_id;
-      return statusMatch && deptMatch;
-    });
-  }
-
-  async update(id: number, updateNotificationDto: UpdateNotificationDto): Promise<NotificationItem | null> {
-    const notificationIndex = this.notifications.findIndex((notification) => notification.id === id);
-    
-    if (notificationIndex === -1) {
-      return null;
-    }
-
-    const updatedNotification = {
-      ...this.notifications[notificationIndex],
-      ...updateNotificationDto,
-      updated_at: new Date(),
-    };
-
-    this.notifications[notificationIndex] = updatedNotification;
-    return updatedNotification;
-  }
-
-  async markAsRead(id: number): Promise<NotificationItem | null> {
-    return this.update(id, { status: NotificationStatus.READ });
-  }
-
-  async markAsConfirmed(id: number): Promise<NotificationItem | null> {
-    const notification = await this.update(id, { status: NotificationStatus.CONFIRMED });
-    
-    if (notification) {
-      const registry = NotificationCallbackRegistry.getInstance();
-      registry.triggerNotificationConfirmed(
-        notification.patient_id,
-        notification.metadata?.sensor_type_id || 0,
-      );
-    }
-    
-    return notification;
-  }
-
-  // ใช้ async version ในส่วนอื่น ๆ
-  async remove(id: number): Promise<void> {
-    const index = this.notifications.findIndex((notification) => notification.id === id);
-    if (index !== -1) {
-      this.notifications.splice(index, 1);
-    }
-  }
-
   async findAll(): Promise<NotificationItem[]> {
-    return [...this.notifications].reverse();
+    return [...this.notifications]; // return copy
   }
 
   async findOne(id: number): Promise<NotificationItem | null> {
@@ -216,13 +162,69 @@ export class NotificationService {
     return this.notifications.filter((n) => n.status === status);
   }
 
+  // ดึง notifications ตาม department ของ patient
+  async findByDepartment(
+    department_id: number,
+    status?: NotificationStatus,
+  ): Promise<NotificationItem[]> {
+    console.log(`🔔 [Backend] Finding notifications for department: ${department_id}, status: ${status || 'all'}`);
+    console.log(`📊 [Backend] Total notifications in memory: ${this.notifications.length}`);
+    
+    // เพิ่มข้อมูล debug สำหรับ notification แต่ละตัว
+    if (this.notifications.length > 0) {
+      console.log('🔍 [Backend] All notifications:');
+      this.notifications.forEach((notif, index) => {
+        console.log(`  ${index + 1}. ID: ${notif.id}, Patient: ${notif.patient_name}, bed_id: ${notif.bed_id}, dept: ${notif.metadata?.department_id}`);
+      });
+    } else {
+      console.log('⚠️ [Backend] No notifications found in memory - they may not have been created yet');
+    }
+    
+    const filteredNotifications = this.notifications.filter((notification) => {
+      // กรองตาม status ถ้ามีการกำหนด
+      if (status && notification.status !== status) {
+        return false;
+      }
+
+      // 🔍 Debug: ดู notification แต่ละตัว
+      console.log(`🔔 Checking notification ${notification.id}:`, {
+        patient_name: notification.patient_name,
+        bed_id: notification.bed_id,
+        metadata_dept: notification.metadata?.department_id,
+      });
+
+      // ✅ กรองเฉพาะ notification ที่มี bed_id > 0 (ต้องมีเตียงจริง)
+      const hasBed = notification.bed_id && notification.bed_id > 0;
+      
+      if (!hasBed) {
+        console.log(`❌ Notification ${notification.id} rejected: bed_id = ${notification.bed_id} (must be > 0)`);
+        return false;
+      }
+
+      // ✅ กรองตาม department โดยตรวจสอบจาก metadata หรือ ใช้ patient service
+      if (notification.metadata?.department_id) {
+        const deptMatch = notification.metadata.department_id === department_id;
+        console.log(`🏥 Notification ${notification.id} department check:`, {
+          notification_dept: notification.metadata.department_id,
+          target_dept: department_id,
+          match: deptMatch,
+        });
+        return deptMatch;
+      }
+
+      // ถ้าไม่มี department info ใน metadata ให้ส่งกลับทั้งหมดก่อน
+      console.log(`⚠️ Notification ${notification.id} has no department info - including anyway`);
+      return true;
+    });
+
+    console.log(`📊 [Backend] Filtered notifications: ${filteredNotifications.length} out of ${this.notifications.length}`);
+    return filteredNotifications;
+  }
+
   // ✅ Method สำหรับสร้าง test notification
   async createTestNotification(department_id: number = 1): Promise<NotificationItem[]> {
-    // console.log(`🧪 [Backend] Creating test notification for department: ${department_id}`);
-    
-    const registry = NotificationCallbackRegistry.getInstance();
-    const hasCallback = !!registry['onNotificationCreated']; // Access private property for checking
-    // console.log(`📡 [Backend] Real-time callback is set: ${hasCallback}`);
+    console.log(`🧪 [Backend] Creating test notification for department: ${department_id}`);
+    console.log(`📡 [Backend] Real-time callback is set: ${!!this.onNotificationCreated}`);
     
     // สร้าง test notification เดียวเพื่อทดสอบ real-time
     const testNotification = await this.create({
@@ -246,16 +248,13 @@ export class NotificationService {
       },
     });
 
-    // console.log(`✅ [Backend] Test notification created and should be broadcasted:`, {
-    //   id: testNotification.id,
-    //   message: testNotification.message
-    // });
+    console.log(`✅ [Backend] Test notification created and should be broadcasted:`, {
+      id: testNotification.id,
+      message: testNotification.message
+    });
 
     return [testNotification];
-  }
-
-  // ✅ Method สำหรับสร้าง multiple test notifications
-  async createMultipleTestNotifications(department_id: number = 1): Promise<NotificationItem[]> {
+    
     const testNotifications = [
       {
         patient_id: 1,
@@ -303,8 +302,8 @@ export class NotificationService {
       createdNotifications.push(notification);
     }
 
-    // console.log(`✅ [Backend] Created ${createdNotifications.length} test notifications`);
-    // console.log(`📊 [Backend] Total notifications in memory now: ${this.notifications.length}`);
+    console.log(`✅ [Backend] Created ${createdNotifications.length} test notifications`);
+    console.log(`📊 [Backend] Total notifications in memory now: ${this.notifications.length}`);
     
     return createdNotifications;
   }
@@ -318,6 +317,14 @@ export class NotificationService {
     return this.notifications.filter(
       (n) => n.status === NotificationStatus.UNREAD,
     ).length;
+  }
+
+  async markAsRead(id: number): Promise<void> {
+    const notification = this.notifications.find((n) => n.id === id);
+    if (notification) {
+      notification.status = NotificationStatus.READ;
+      notification.updated_at = new Date();
+    }
   }
 
   async markAsReadByIds(ids: number[]): Promise<void> {
@@ -345,6 +352,24 @@ export class NotificationService {
     if (notification) {
       notification.status = NotificationStatus.DISMISSED;
       notification.updated_at = new Date();
+    }
+  }
+
+  async update(
+    id: number,
+    updateNotificationDto: UpdateNotificationDto,
+  ): Promise<void> {
+    const notification = this.notifications.find((n) => n.id === id);
+    if (notification) {
+      Object.assign(notification, updateNotificationDto);
+      notification.updated_at = new Date();
+    }
+  }
+
+  async remove(id: number): Promise<void> {
+    const index = this.notifications.findIndex((n) => n.id === id);
+    if (index !== -1) {
+      this.notifications.splice(index, 1);
     }
   }
 
@@ -382,9 +407,7 @@ export class NotificationService {
     department_id?: number,
   ): Promise<NotificationItem | null> {
     // ✅ ตรวจสอบว่ามี notification ที่ยังไม่ได้ยืนยันของ patient และ sensor type เดียวกันหรือไม่
-        // console.log(`🔍 [Backend] Checking for existing notifications - Patient: ${patient_id}, SensorType: ${sensor_type_id}`);
-
-    // Check for unread notifications with same patient_id and sensor_type_id
+    console.log(`🔍 [Backend] Checking for existing notifications - Patient: ${patient_id}, SensorType: ${sensor_type_id}`);
     
     // ตรวจสอบ notification ที่ยังไม่ได้ยืนยัน
     const unreadNotification = this.notifications.find(
@@ -395,7 +418,7 @@ export class NotificationService {
     );
     
     if (unreadNotification) {
-      // console.log(`⏭️ [Backend] Skipping - unread notification exists: ${unreadNotification.id}`);
+      console.log(`⏭️ [Backend] Skipping - unread notification exists: ${unreadNotification.id}`);
       return null;
     }
     
@@ -410,11 +433,11 @@ export class NotificationService {
     
     if (recentNotification) {
       const timeDiff = now.getTime() - recentNotification.created_at.getTime();
-      // console.log(`⏭️ [Backend] Skipping - recent notification exists: ${recentNotification.id}, time diff: ${timeDiff}ms`);
+      console.log(`⏭️ [Backend] Skipping - recent notification exists: ${recentNotification.id}, time diff: ${timeDiff}ms`);
       return null;
     }
     
-    // console.log(`✅ [Backend] No blocking notifications found - proceeding to create`);
+    console.log(`✅ [Backend] No blocking notifications found - proceeding to create`);
 
     // ตรวจสอบ notification setting ของ patient และ sensor type นี้
     const setting =
@@ -437,24 +460,24 @@ export class NotificationService {
       if (patient) {
         finalBedId = finalBedId || patient.bed_id;
         finalDepartmentId = finalDepartmentId || patient.department_id;
-        // console.log(`🔧 [Backend] Fixed missing data - bed_id: ${finalBedId}, department_id: ${finalDepartmentId}`);
+        console.log(`🔧 [Backend] Fixed missing data - bed_id: ${finalBedId}, department_id: ${finalDepartmentId}`);
       }
     }
 
     // ถ้ายังไม่มี bed_id ให้ skip การสร้าง notification
     if (!finalBedId) {
-      // console.log(`❌ [Backend] Cannot create notification - missing bed_id for patient ${patient_id}`);
+      console.log(`❌ [Backend] Cannot create notification - missing bed_id for patient ${patient_id}`);
       return null;
     }
 
     // ตรวจสอบเงื่อนไขตาม setting
-    // console.log(`🔍 [Backend] About to call shouldCreateNotification with:`, {
-    //   sensorValue,
-    //   alertType,
-    //   settingExists: !!setting,
-    //   settingId: setting?.id,
-    //   settingType: setting?.sensor_type_id
-    // });
+    console.log(`🔍 [Backend] About to call shouldCreateNotification with:`, {
+      sensorValue,
+      alertType,
+      settingExists: !!setting,
+      settingId: setting?.id,
+      settingType: setting?.sensor_type_id
+    });
     
     const shouldCreate = this.shouldCreateNotification(
       sensorValue,
@@ -462,10 +485,10 @@ export class NotificationService {
       setting,
     );
 
-    // console.log(`🚨 [Backend] Should create new alert: ${shouldCreate}`);
+    console.log(`🚨 [Backend] Should create new alert: ${shouldCreate}`);
 
     if (!shouldCreate) {
-      // console.log(`⏭️ [Backend] Not creating notification - shouldCreateNotification returned false`);
+      console.log(`⏭️ [Backend] Not creating notification - shouldCreateNotification returned false`);
       return null;
     }
 
@@ -539,54 +562,50 @@ export class NotificationService {
     }
 
     try {
-            // เก็บข้อมูลของ notification ที่จะลบ เพื่อใช้ตรวจสอบใหม่
+      // เก็บข้อมูลของ notification ที่จะลบ เพื่อใช้ตรวจสอบใหม่
       const patientId = notification.patient_id;
       const sensorTypeId = notification.sensor_type_id;
 
       // บันทึกลง history_notification
       await this.historyNotificationService.create({
-        Patient_Id: patientId,
-        Noti_time: new Date(),
-        Noti_type: notification.sensor_type_name || 'Unknown',
+        Patient_Id: notification.patient_id,
+        Noti_time: new Date(), // ✅ ส่ง Date object แทน ISO string
+        Noti_type: notification.sensor_type_name, // ประเภท sensor
         Noti_desc: notification.details || notification.message, // ✅ ใช้ details เป็นหลัก
         Noti_id: notification.id,
         Noti_setting_id: notification.metadata?.setting_id || 0,
-        Status: 1, // confirmed
-        Sensor_id: sensorTypeId || 0,
-        Sensor_type: notification.sensor_type_name || 'Unknown', // ต้องตรงกับ Noti_type
+        Status: 1, // 1 = confirmed
+        Sensor_id: notification.sensor_type_id,
+        Sensor_type: notification.sensor_type_name, // ต้องตรงกับ Noti_type
         Device_id: notification.metadata?.device_id || '',
         User_id: user_id || notification.user_id || 0,
         Patient_indate: new Date(),
         Patient_remark: notification.details || '',
-        Patient_department: notification.metadata?.department_id?.toString() || '1',
-        Patient_room_num: notification.bed_id || 0,
+        Patient_department: '',
+        Patient_room_num: 0,
       });
 
       // ลบ notification จาก memory
-      await this.remove(id);
+      this.remove(id);
 
       // ✅ เรียก callback ผ่าน Global Registry เพื่อให้ระบบตรวจสอบเงื่อนไขใหม่
-      // console.log(`🔍 [NotificationService] Instance ${this.instanceId} - Broadcasting confirmation through Global Registry`);
+      console.log(`🔍 [NotificationService] Instance ${this.instanceId} - Broadcasting confirmation through Global Registry`);
       const registry = NotificationCallbackRegistry.getInstance();
-      if (sensorTypeId) {
-        registry.triggerNotificationConfirmed(patientId, sensorTypeId);
-      }
+      registry.triggerNotificationConfirmed(patientId, sensorTypeId);
 
       // ✅ ตรวจสอบประเภทของ notification ที่ถูกยืนยัน
-      const isUrgentCondition = notification.message.includes('หายการเชื่อมต่อ') ||
-        notification.message.includes('disconnected') ||
-        notification.message.includes('ออกจากเตียง') ||
-        notification.details?.includes('position') === true;
+      const isUrgentCondition = notification.message.includes('หายการเชื่อมต่อ') || 
+                                notification.message.includes('disconnected') ||
+                                notification.message.includes('ออกจากเตียง') ||
+                                notification.details?.includes('position') === true;
 
       // ✅ สำหรับกรณีเร่งด่วน ให้ recheck เร็วขึ้น
       if (this.mqttService) {
         const delayTime = isUrgentCondition ? 100 : 200; // เร่งด่วน: 100ms, ปกติ: 200ms
-        // console.log(`⏰ [Backend] Scheduling recheck in ${delayTime}ms (urgent: ${isUrgentCondition})`);
+        console.log(`⏰ [Backend] Scheduling recheck in ${delayTime}ms (urgent: ${isUrgentCondition})`);
         
         setTimeout(() => {
-          if (sensorTypeId) {
-            void this.recheckSensorCondition(patientId, sensorTypeId);
-          }
+          void this.recheckSensorCondition(patientId, sensorTypeId);
         }, delayTime);
       }
 
@@ -640,9 +659,10 @@ export class NotificationService {
       existingNotification.status = NotificationStatus.READ;
       existingNotification.updated_at = new Date();
 
-      // ส่ง callback เพื่ออัปเดต real-time (ใช้ Global Registry)
-      const registry = NotificationCallbackRegistry.getInstance();
-      registry.triggerNotificationCreated(existingNotification);
+      // ส่ง callback เพื่ออัปเดต real-time (ใช้ onNotificationCreated เพื่อให้ client อัปเดตหน้า UI)
+      if (this.onNotificationCreated) {
+        this.onNotificationCreated(existingNotification);
+      }
     }
   }
 
@@ -679,7 +699,7 @@ export class NotificationService {
       
       // ดึงค่า sensor ปัจจุบัน
       const currentValue = this.mqttService.getVital(patientId, sensorTypeId);
-      // console.log(`📊 [Backend] Current sensor value: ${currentValue}`);
+      console.log(`📊 [Backend] Current sensor value: ${currentValue}`);
 
       // ดึง notification setting
       const setting =
@@ -689,20 +709,20 @@ export class NotificationService {
         );
 
       if (!setting || !setting.enabled) {
-        // console.log(`⚠️ [Backend] No valid notification setting found or disabled for Patient ${patientId}, SensorType ${sensorTypeId}`);
+        console.log(`⚠️ [Backend] No valid notification setting found or disabled for Patient ${patientId}, SensorType ${sensorTypeId}`);
         this.recentlyProcessed.delete(recheckKey);
         return;
       }
 
-      // console.log(`✅ [Backend] Found notification setting for Patient ${patientId}, SensorType ${sensorTypeId}`);
+      console.log(`✅ [Backend] Found notification setting for Patient ${patientId}, SensorType ${sensorTypeId}`);
 
       // ตรวจสอบว่าค่าปัจจุบันยังเป็นปัญหาหรือไม่
-      // console.log(`🔍 [Backend] Checking shouldCreateNotification with:`, {
-      //   currentValue,
-      //   sensorTypeId,
-      //   alertType: 'recheck',
-      //   setting_enabled: setting.enabled
-      // });
+      console.log(`🔍 [Backend] Checking shouldCreateNotification with:`, {
+        currentValue,
+        sensorTypeId,
+        alertType: 'recheck',
+        setting_enabled: setting.enabled
+      });
       
       const shouldAlert = this.shouldCreateNotification(
         currentValue,
@@ -710,13 +730,13 @@ export class NotificationService {
         setting,
       );
 
-      // console.log(`🚨 [Backend] Should create new alert: ${shouldAlert}`);
+      console.log(`🚨 [Backend] Should create new alert: ${shouldAlert}`);
 
       if (shouldAlert) {
-        // console.log(`🔔 [Backend] Creating new notification for persistent condition`);
+        console.log(`🔔 [Backend] Creating new notification for persistent condition`);
         // สร้าง notification ใหม่ทันที - เพิ่ม bed_id จาก patient
         const bedId = setting.patient?.bed_id;
-        // console.log(`🏥 [Backend] Patient bed_id: ${bedId}`);
+        console.log(`🏥 [Backend] Patient bed_id: ${bedId}`);
         
         const newNotification = await this.createSensorAlert(
           patientId,
@@ -731,9 +751,9 @@ export class NotificationService {
           bedId, // bed_id
         );
         
-        // console.log(`✅ [Backend] New notification created from recheck: ${newNotification?.id}`);
+        console.log(`✅ [Backend] New notification created from recheck: ${newNotification?.id}`);
       } else {
-        // console.log(`✅ [Backend] Sensor condition resolved - no new notification needed`);
+        console.log(`✅ [Backend] Sensor condition resolved - no new notification needed`);
       }
       
       // ✅ Clear from recently processed after shorter delay for faster recheck
@@ -742,7 +762,7 @@ export class NotificationService {
       }, 2000); // ลดจาก 5 วินาที เหลือ 2 วินาที สำหรับความเร็ว
       
     } catch (error) {
-      // console.error('Error rechecking sensor condition:', error);
+      console.error('Error rechecking sensor condition:', error);
       this.recentlyProcessed.delete(recheckKey); // Clean up on error
     }
   }
@@ -753,15 +773,15 @@ export class NotificationService {
     alertType: string,
     setting: any,
   ): boolean {
-    // console.log(`🔍 [Backend] shouldCreateNotification called with:`, {
-    //   sensorValue,
-    //   alertType,
-    //   sensor_type_id: setting?.sensor_type_id
-    // });
+    console.log(`🔍 [Backend] shouldCreateNotification called with:`, {
+      sensorValue,
+      alertType,
+      sensor_type_id: setting?.sensor_type_id
+    });
     
     // ตรวจสอบเงื่อนไข threshold
     const result = this.checkThresholdCondition(sensorValue, alertType, setting);
-    // console.log(`🔍 [Backend] shouldCreateNotification result: ${result}`);
+    console.log(`🔍 [Backend] shouldCreateNotification result: ${result}`);
     return result;
   }
 
@@ -771,16 +791,16 @@ export class NotificationService {
     alertType: string,
     setting: any,
   ): boolean {
-    // console.log(`🔍 [Backend] checkThresholdCondition called:`, {
-    //   sensorValue,
-    //   alertType,
-    //   settingExists: !!setting,
-    //   configExists: !!setting?.config
-    // });
+    console.log(`🔍 [Backend] checkThresholdCondition called:`, {
+      sensorValue,
+      alertType,
+      settingExists: !!setting,
+      configExists: !!setting?.config
+    });
 
     // กรณี sensor หลุดการเชื่อมต่อ (ค่า = -1)
     if (sensorValue === -1) {
-      // console.log(`🔍 [Backend] Sensor disconnect detected - returning true`);
+      console.log(`🔍 [Backend] Sensor disconnect detected - returning true`);
       return true; // ให้แจ้งเตือนทุกครั้งเมื่อ sensor หลุด
     }
 

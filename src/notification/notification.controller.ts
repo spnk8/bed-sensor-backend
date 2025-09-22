@@ -28,7 +28,7 @@ export class NotificationController {
   }
 
   @Get()
-  async findAll(
+  findAll(
     @Query('status') status?: NotificationStatus,
   ): Promise<NotificationItem[]> {
     if (status) {
