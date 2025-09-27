@@ -49,7 +49,5 @@ export class CreateUserDto {
   status: string;
 
   roles_code: string;
-
-  floor_id: number;
   department_id: number;
 }

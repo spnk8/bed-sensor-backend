@@ -60,7 +60,6 @@ private async hashPassword(password: string): Promise<string> {
         build_id: true,
         status: true,
         role_id: true,
-        floor_id: true,
         roles_code: true,
         // 🔒 ไม่ส่งรหัสผ่านกลับไป frontend
         user_password: false,
@@ -81,7 +80,6 @@ private async hashPassword(password: string): Promise<string> {
         build_id: true,
         status: true,
         role_id: true,
-        floor_id: true,
         roles_code: true,
         // 🔒 ไม่ส่งรหัสผ่านกลับไป frontend
         user_password: false,
