@@ -5,6 +5,11 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { ConfigService } from '@nestjs/config';
 
 async function bootstrap() {
+  console.log = () => {};
+  console.info = () => {};
+  console.warn = () => {};
+  console.error = () => {}; // ปิด console log ทั้งหมด
+
   const app = await NestFactory.create(AppModule);
   const cors = require('cors');
   app.use(cors());

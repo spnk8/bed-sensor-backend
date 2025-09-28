@@ -82,6 +82,7 @@ export interface NotificationItem {
 export class NotificationService {
   private notifications: NotificationItem[] = [];
   private idCounter = 1;
+  private onNotificationCreated?: (notification: NotificationItem) => void;
   private instanceId: string = Math.random().toString(36).substring(7); // Add unique identifier
 
   // เพิ่ม debounce tracking สำหรับป้องกัน notification ซ้ำ
@@ -118,6 +119,9 @@ export class NotificationService {
     );
     const registry = NotificationCallbackRegistry.getInstance();
     registry.setNotificationCreatedCallback(callback);
+    
+    // ✅ ตั้งค่า local callback ด้วย
+    this.onNotificationCreated = callback;
   }
 
   setNotificationConfirmedCallback(

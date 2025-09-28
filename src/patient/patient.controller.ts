@@ -96,13 +96,9 @@ export class PatientController {
   })
   @ApiResponse({ status: 200, description: 'Patients data retrieved' })
   async findByDepartment(@Param('department_id') department_id: number) {
-    console.log(
-      '🎯 [Controller] findByDepartment called with department_id:',
-      department_id,
-    );
-    const result =
-      await this.patientService.getPatientsByDepartment(department_id);
-    console.log('🎯 [Controller] returning result with length:', result.length);
+    // console.log('🎯 [Controller] findByDepartment called with department_id:', department_id);
+    const result = await this.patientService.getPatientsByDepartment(department_id);
+    // console.log('🎯 [Controller] returning result with length:', result.length);
     return result;
   }
 
