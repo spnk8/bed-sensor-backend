@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, Not, IsNull } from 'typeorm';
+import { Repository, IsNull } from 'typeorm';
 import { Sensor } from './entities/sensor.entity';
 import { CreateSensorDto } from './dto/create-sensor.dto';
 import { UpdateSensorDto } from './dto/update-sensor.dto';
@@ -37,13 +37,13 @@ export class SensorsService {
       updated_at: new Date(),
     });
     await this.sensorRepository.save(newSensor);
-    const profile = this.profileRepository.create({
-      sensor: newSensor,
-      sensorType_Id: newSensor.sensorType_Id,
-      config: this.getDefaultConfigSensorType(newSensor.sensorType_Id),
-    });
-    newSensor.sensor_profile = profile;
-    await this.profileRepository.save(profile);
+    // const profile = this.profileRepository.create({
+    //   sensor: newSensor,
+    //   sensorType_Id: newSensor.sensorType_Id,
+    //   config: this.getDefaultConfigSensorType(newSensor.sensorType_Id),
+    // });
+    // newSensor.sensor_profile = profile;
+    // // await this.profileRepository.save(profile);
     console.log('Sensor and profile created:', newSensor);
     return newSensor;
   }
@@ -64,7 +64,6 @@ export class SensorsService {
 
   async remove(id: number): Promise<void> {
     const sensor = await this.sensorRepository.findOneBy({ id });
-    await this.profileRepository.delete({ sensor: { id } });
     if (!sensor) throw new NotFoundException('Sensor not found');
     await this.sensorRepository.remove(sensor);
   }

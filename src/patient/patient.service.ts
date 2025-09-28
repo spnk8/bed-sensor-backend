@@ -1,9 +1,10 @@
+/* eslint-disable no-useless-catch */
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreatePatientDto } from './dto/create-patient.dto';
 import { UpdatePatientDto } from './dto/update-patient.dto';
 import { Patient } from './entities/patient.entity';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, Not, IsNull } from 'typeorm';
+import { Repository } from 'typeorm';
 import { ConfigService } from '@nestjs/config';
 import { MqttService } from '../mqtt/mqtt.service';
 import { NotificationSettingService } from '../notification-setting/notification-setting.service';
@@ -90,16 +91,21 @@ export class PatientService {
   }
 
   async getPatientsByDepartment(department_id: number): Promise<Patient[]> {
-    console.log('🔍 [Backend] Searching patients for department_id:', department_id);
-    
+    console.log(
+      '🔍 [Backend] Searching patients for department_id:',
+      department_id,
+    );
+
     // ✅ ใช้ find() แบบง่ายๆ พร้อมกับ bed_id filter
     const patients = await this.patientsRepository.find({
       where: { department_id, status: 1 },
       relations: ['bed', 'department'], // ดึงเฉพาะ relation ที่จำเป็น
     });
-    
-    console.log(`📊 [Backend] Found ${patients.length} patients for department ${department_id}`);
-    
+
+    console.log(
+      `📊 [Backend] Found ${patients.length} patients for department ${department_id}`,
+    );
+
     if (patients.length > 0) {
       patients.forEach((patient, index) => {
         console.log(`👤 [Backend] Patient ${index + 1}:`, {
@@ -110,7 +116,7 @@ export class PatientService {
           status: patient.status,
         });
       });
-      
+
       // 🔍 Debug: ตรวจสอบข้อมูลที่จะส่งกลับไปยัง frontend
       // console.log(
       //   '🌐 [Backend] Patient data being sent to frontend:',
@@ -127,18 +133,24 @@ export class PatientService {
       // );
     } else {
       console.log('⚠️ [Backend] No patients found matching criteria');
-      
+
       // ตรวจสอบว่ามีผู้ป่วยในแผนกนี้หรือไม่ (ไม่สนใจ bed_id และ status)
       const allPatientsInDept = await this.patientsRepository.find({
         where: { department_id: department_id },
       });
-      console.log(`🔍 [Backend] Total patients in department ${department_id} (ignoring bed/status):`, allPatientsInDept.length);
-      
+      console.log(
+        `🔍 [Backend] Total patients in department ${department_id} (ignoring bed/status):`,
+        allPatientsInDept.length,
+      );
+
       // ตรวจสอบ active patients ทั้งหมด
       const allActivePatients = await this.patientsRepository.find({
         where: { status: 1 }, // ใช้ 1 แทน true สำหรับ number type
       });
-      console.log(`🔍 [Backend] Total active patients in system:`, allActivePatients.length);
+      console.log(
+        `🔍 [Backend] Total active patients in system:`,
+        allActivePatients.length,
+      );
     }
 
     return patients;
@@ -229,7 +241,7 @@ export class PatientService {
     try {
       await this.notificationSettingService.removeByPatientId(patient_id);
     } catch (error) {
-      // console.error('❌ Error removing notification settings:', error);
+      console.error('❌ Error removing notification settings:', error);
     }
 
     await this.patientsRepository.remove(patient);
@@ -281,7 +293,7 @@ export class PatientService {
     fs.access(imagePath, fs.constants.F_OK, (err) => {
       if (!err) {
         fs.unlink(imagePath, (err) => {
-          // if (err) console.error('❌ Error deleting old image:', err);
+          if (err) console.error('❌ Error deleting old image:', err);
         });
       }
     });

@@ -10,6 +10,7 @@ import { Injectable } from '@nestjs/common';
 import { PatientService } from './patient.service';
 import { MqttService } from '../mqtt/mqtt.service';
 import { NotificationService } from '../notification/notification.service';
+import { Patient } from './entities/patient.entity';
 
 @WebSocketGateway({ cors: { origin: '*', credentials: false } })
 @Injectable()
@@ -69,7 +70,9 @@ export class PatientGateway implements OnGatewayInit {
   }
 
   // โหลดข้อมูล notification settings ล่วงหน้าสำหรับทุก patient
-  private async preloadNotificationSettings(patients: any[]): Promise<void> {
+  private async preloadNotificationSettings(
+    patients: Patient[],
+  ): Promise<void> {
     for (const patient of patients) {
       const patientId = patient.patient_id;
 
@@ -81,7 +84,10 @@ export class PatientGateway implements OnGatewayInit {
             .getNotificationSettingService()
             .findByPatientAndSensorType(patientId, sensorTypeId);
         } catch (error) {
-          // Silent error handling
+          console.error(
+            `❌ Error loading notification settings for patient`,
+            error,
+          );
         }
       }
     }

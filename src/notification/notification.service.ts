@@ -119,7 +119,7 @@ export class NotificationService {
     );
     const registry = NotificationCallbackRegistry.getInstance();
     registry.setNotificationCreatedCallback(callback);
-    
+
     // ✅ ตั้งค่า local callback ด้วย
     this.onNotificationCreated = callback;
   }
@@ -175,7 +175,7 @@ export class NotificationService {
     return this.notifications.find((n) => n.id === id) || null;
   }
 
-  findByPatientId(patient_id: number): Promise<NotificationItem[]> {
+  async findByPatientId(patient_id: number): Promise<NotificationItem[]> {
     return this.notifications.filter((n) => n.patient_id === patient_id);
   }
 
@@ -183,7 +183,7 @@ export class NotificationService {
     return this.notifications.filter((n) => n.user_id === user_id);
   }
 
-  findByStatus(status: NotificationStatus): Promise<NotificationItem[]> {
+  async findByStatus(status: NotificationStatus): Promise<NotificationItem[]> {
     return this.notifications.filter((n) => n.status === status);
   }
 
