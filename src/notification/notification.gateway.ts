@@ -23,11 +23,16 @@ export class NotificationGateway
   server: Server;
 
   constructor(private readonly notificationService: NotificationService) {
-    console.log('🚀 [NotificationGateway] Constructor called - setting up callbacks...');
-    
+    console.log(
+      '🚀 [NotificationGateway] Constructor called - setting up callbacks...',
+    );
+
     // ตั้งค่า callback สำหรับส่ง real-time notification
     this.notificationService.setNotificationCreatedCallback((notification) => {
-      console.log('📡 [NotificationGateway] Callback triggered for notification:', notification.id);
+      console.log(
+        '📡 [NotificationGateway] Callback triggered for notification:',
+        notification.id,
+      );
       void this.broadcastNotification(notification);
     });
 
@@ -37,13 +42,15 @@ export class NotificationGateway
     this.notificationService.setNotificationConfirmedCallback(
       async (patientId: number, sensorTypeId: number) => {
         // ส่งสัญญาณให้ frontend refresh notification list ทันที
-        console.log('📡 [NotificationGateway] Broadcasting notificationConfirmed event');
+        console.log(
+          '📡 [NotificationGateway] Broadcasting notificationConfirmed event',
+        );
         this.server.emit('notificationConfirmed', {
           patient_id: patientId,
           sensor_type_id: sensorTypeId,
           timestamp: new Date(),
         });
-        
+
         // ส่งสัญญาณไปยัง PatientGateway ให้ตรวจสอบเงื่อนไขใหม่
         this.server.emit('recheckSensorCondition', {
           patient_id: patientId,
@@ -51,7 +58,7 @@ export class NotificationGateway
         });
       },
     );
-    
+
     console.log('✅ [NotificationGateway] All callbacks set up successfully');
   }
 
@@ -83,11 +90,14 @@ export class NotificationGateway
 
   // ส่ง notification ไปยัง client ทั้งหมด
   async broadcastNotification(notification: any) {
-    console.log(`📡 [NotificationGateway] Broadcasting notification to all clients:`, {
-      id: notification.id,
-      patient_name: notification.patient_name,
-      message: notification.message
-    });
+    console.log(
+      `📡 [NotificationGateway] Broadcasting notification to all clients:`,
+      {
+        id: notification.id,
+        patient_name: notification.patient_name,
+        message: notification.message,
+      },
+    );
     this.server.emit('newNotification', notification);
   }
 
