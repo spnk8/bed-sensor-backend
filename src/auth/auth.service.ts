@@ -1,4 +1,10 @@
-import { ForbiddenException, HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+  ForbiddenException,
+  HttpException,
+  HttpStatus,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { UsersService } from 'src/user/users.service';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
@@ -20,14 +26,22 @@ export class AuthService {
     if (!user || !user.user_password) {
       // console.log('User not found or no password:', user_name);
       throw new HttpException(
-        { status: HttpStatus.UNAUTHORIZED, errorType: 'invalid_credentials', message: 'Invalid credentials' },
+        {
+          status: HttpStatus.UNAUTHORIZED,
+          errorType: 'invalid_credentials',
+          message: 'Invalid credentials',
+        },
         HttpStatus.UNAUTHORIZED,
       );
     }
     if (!user.status) {
       console.log('User is inactive:', user_name);
       throw new HttpException(
-        { status: HttpStatus.FORBIDDEN, errorType: 403, message: 'User is inactive' },
+        {
+          status: HttpStatus.FORBIDDEN,
+          errorType: 403,
+          message: 'User is inactive',
+        },
         HttpStatus.FORBIDDEN,
       );
     }
@@ -45,7 +59,11 @@ export class AuthService {
     if (!isPasswordValid) {
       console.log('Invalid password for user:', user_name);
       throw new HttpException(
-        { status: HttpStatus.UNAUTHORIZED, errorType: 401, message: 'Invalid password' },
+        {
+          status: HttpStatus.UNAUTHORIZED,
+          errorType: 401,
+          message: 'Invalid password',
+        },
         HttpStatus.UNAUTHORIZED,
       );
     }
@@ -63,7 +81,6 @@ export class AuthService {
       build_id: user.build_id,
       status: user.status,
       role_id: user.role_id,
-      floor_id: user.floor_id,
       roles_code: user.roles_code,
       department_id: user.department_id,
     };

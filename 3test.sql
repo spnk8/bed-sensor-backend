@@ -1146,3 +1146,19 @@ CREATE TRIGGER `before_userlogin_update` BEFORE UPDATE ON `userlogin` FOR EACH R
 delimiter ;
 
 SET FOREIGN_KEY_CHECKS = 1;
+-- Make FK-related column types match exactly
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- Ensure the referenced PK is INT (signed)
+ALTER TABLE `floor`
+  MODIFY COLUMN `floor_id` INT NOT NULL;
+
+-- Ensure all referencing columns are INT (signed) too
+ALTER TABLE `department_building`
+  MODIFY COLUMN `floor_id` INT NULL;
+
+-- Patient currently has TINYINT; make it INT to be consistent
+ALTER TABLE `patient`
+  MODIFY COLUMN `floor_id` INT NULL;
+
+SET FOREIGN_KEY_CHECKS = 1;

@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, Not, IsNull } from 'typeorm';
+import { Repository, IsNull } from 'typeorm';
 import { Sensor } from './entities/sensor.entity';
 import { CreateSensorDto } from './dto/create-sensor.dto';
 import { UpdateSensorDto } from './dto/update-sensor.dto';
@@ -37,13 +37,13 @@ export class SensorsService {
       updated_at: new Date(),
     });
     await this.sensorRepository.save(newSensor);
-    const profile = this.profileRepository.create({
-      sensor: newSensor,
-      sensorType_Id: newSensor.sensorType_Id,
-      config: this.getDefaultConfigSensorType(newSensor.sensorType_Id),
-    });
-    newSensor.sensor_profile = profile;
-    await this.profileRepository.save(profile);
+    // const profile = this.profileRepository.create({
+    //   sensor: newSensor,
+    //   sensorType_Id: newSensor.sensorType_Id,
+    //   config: this.getDefaultConfigSensorType(newSensor.sensorType_Id),
+    // });
+    // newSensor.sensor_profile = profile;
+    // // await this.profileRepository.save(profile);
     console.log('Sensor and profile created:', newSensor);
     return newSensor;
   }
@@ -64,13 +64,15 @@ export class SensorsService {
 
   async remove(id: number): Promise<void> {
     const sensor = await this.sensorRepository.findOneBy({ id });
-    await this.profileRepository.delete({ sensor: { id } });
     if (!sensor) throw new NotFoundException('Sensor not found');
     await this.sensorRepository.remove(sensor);
   }
 
   // ผูก sensor กับเตียง
-  async assignToBed(sensorId: number, bedId: number): Promise<{ message: string }> {
+  async assignToBed(
+    sensorId: number,
+    bedId: number,
+  ): Promise<{ message: string }> {
     const sensor = await this.sensorRepository.findOne({
       where: { id: sensorId },
       relations: ['bed'],
@@ -82,9 +84,9 @@ export class SensorsService {
 
     // ตรวจสอบว่าเตียงนั้นมี sensor type เดียวกันแล้วหรือไม่
     const existingSensor = await this.sensorRepository.findOne({
-      where: { 
-        bed_id: bedId, 
-        sensorType_Id: sensor.sensorType_Id 
+      where: {
+        bed_id: bedId,
+        sensorType_Id: sensor.sensorType_Id,
       },
     });
 
@@ -93,9 +95,9 @@ export class SensorsService {
     }
 
     await this.sensorRepository.update(sensorId, { bed_id: bedId });
-    
+
     return {
-      message: `ผูก sensor ID ${sensorId} กับเตียง ID ${bedId} เรียบร้อยแล้ว`
+      message: `ผูก sensor ID ${sensorId} กับเตียง ID ${bedId} เรียบร้อยแล้ว`,
     };
   }
 
@@ -107,9 +109,9 @@ export class SensorsService {
     }
 
     await this.sensorRepository.update(sensorId, { bed_id: null });
-    
+
     return {
-      message: `ลบการผูก sensor ID ${sensorId} กับเตียงเรียบร้อยแล้ว`
+      message: `ลบการผูก sensor ID ${sensorId} กับเตียงเรียบร้อยแล้ว`,
     };
   }
 

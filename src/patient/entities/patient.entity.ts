@@ -1,4 +1,10 @@
-import { Column, Entity, PrimaryGeneratedColumn, OneToMany, OneToOne } from 'typeorm';
+import {
+  Column,
+  Entity,
+  PrimaryGeneratedColumn,
+  OneToMany,
+  OneToOne,
+} from 'typeorm';
 import { BedAssignment } from 'src/bed/entities/bed-assignment.entity';
 import { Bed } from 'src/bed/entities/bed.entity';
 

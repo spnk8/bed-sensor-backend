@@ -23,20 +23,11 @@ import { User } from '../user/entities/user.entity';
       Patient,
       Sensor,
       SensorType,
-      User
-    ])
+      User,
+    ]),
   ],
-  controllers: [
-    BedController,
-    BedAssignmentController
-  ],
-  providers: [
-    BedService,
-    BedAssignmentService
-  ],
-  exports: [
-    BedService,
-    BedAssignmentService
-  ],
+  controllers: [BedController, BedAssignmentController],
+  providers: [BedService, BedAssignmentService],
+  exports: [BedService, BedAssignmentService],
 })
 export class BedModule {}
