@@ -16,28 +16,28 @@ export class LlmService {
   }
 
   constructor(private configService: ConfigService) {
-    // const apiKey = this.configService.get<string>('GEMINI_API_KEY');
-    // if (!apiKey) {
-    //   throw new Error('GEMINI_API_KEY is not defined in configuration');
-    // }
-    // this.genAI = new GoogleGenerativeAI(apiKey);
-    // console.log('Google Generative AI initialized with API key');
-    // this.dataSource = new DataSource({
-    //   type: 'mysql',
-    //   host: this.configService.get<string>('DB_HOST', 'localhost'),
-    //   port: this.configService.get<number>('DB_PORT', 3306),
-    //   username: this.configService.get<string>('DB_USERNAME', 'root'),
-    //   password: this.configService.get<string>('DB_PASSWORD', ''),
-    //   database: this.configService.get<string>('DB_DATABASE', 'test'),
-    // });
-    // this.dataSource
-    //   .initialize()
-    //   .then(() => {
-    //     console.log('Data Source has been initialized!');
-    //   })
-    //   .catch((err) => {
-    //     console.error('Error during Data Source initialization:', err);
-    //   });
+    const apiKey = this.configService.get<string>('GEMINI_API_KEY');
+    if (!apiKey) {
+      throw new Error('GEMINI_API_KEY is not defined in configuration');
+    }
+    this.genAI = new GoogleGenerativeAI(apiKey);
+    console.log('Google Generative AI initialized with API key');
+    this.dataSource = new DataSource({
+      type: 'mysql',
+      host: this.configService.get<string>('DB_HOST', 'localhost'),
+      port: this.configService.get<number>('DB_PORT', 3306),
+      username: this.configService.get<string>('DB_USERNAME', 'root'),
+      password: this.configService.get<string>('DB_PASSWORD', ''),
+      database: this.configService.get<string>('DB_DATABASE', 'test'),
+    });
+    this.dataSource
+      .initialize()
+      .then(() => {
+        console.log('Data Source has been initialized!');
+      })
+      .catch((err) => {
+        console.error('Error during Data Source initialization:', err);
+      });
   }
 
   // gemini-1.5-flash =======================
@@ -59,7 +59,9 @@ export class LlmService {
 (ภาษาไทย)
 `;
 
-    const model = this.genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const model = this.genAI.getGenerativeModel({
+      model: 'gemini-flash-latest',
+    });
     const result = await model.generateContent(prompt);
     const text = result.response.text();
     return text.trim();
@@ -106,7 +108,9 @@ export class LlmService {
 
 ตอบแค่คำว่า SQL หรือ CHAT เท่านั้น
 `;
-    const model = this.genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const model = this.genAI.getGenerativeModel({
+      model: 'gemini-flash-latest',
+    });
     const result = await model.generateContent(classificationPrompt);
     const type = result.response.text().trim();
     console.log('Classification:', type);
@@ -126,11 +130,13 @@ export class LlmService {
 ${message}
 คำตอบ:  
 กรุณาตอบคำถามนี้อย่างสุภาพ
-ไม่เกิน 2-4 บรรทัด  
+ไม่เกิน 1-2 บรรทัด  
 (ภาษาไทย)
 `;
 
-    const model = this.genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const model = this.genAI.getGenerativeModel({
+      model: 'gemini-flash-latest',
+    });
     const result = await model.generateContent(prompt);
     const text = result.response.text();
     return text.trim();
