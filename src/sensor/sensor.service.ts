@@ -16,6 +16,14 @@ export class SensorsService {
     private profileRepository: Repository<SensorProfile>,
   ) {}
 
+  async findBySite(siteId: number) {
+    const result = await this.sensorRepository.find({
+      where: { site_Id: siteId }
+    });
+    return result;
+  }
+
+
   async findAll() {
     const result = await this.sensorRepository.find({
       relations: ['bed', 'bed.departmentBuilding'],
