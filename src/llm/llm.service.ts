@@ -16,28 +16,28 @@ export class LlmService {
   }
 
   constructor(private configService: ConfigService) {
-    // const apiKey = this.configService.get<string>('GEMINI_API_KEY');
-    // if (!apiKey) {
-    //   throw new Error('GEMINI_API_KEY is not defined in configuration');
-    // }
-    // this.genAI = new GoogleGenerativeAI(apiKey);
-    // console.log('Google Generative AI initialized with API key');
-    // this.dataSource = new DataSource({
-    //   type: 'mysql',
-    //   host: this.configService.get<string>('DB_HOST', 'localhost'),
-    //   port: this.configService.get<number>('DB_PORT', 3306),
-    //   username: this.configService.get<string>('DB_USERNAME', 'root'),
-    //   password: this.configService.get<string>('DB_PASSWORD', ''),
-    //   database: this.configService.get<string>('DB_DATABASE', 'test'),
-    // });
-    // this.dataSource
-    //   .initialize()
-    //   .then(() => {
-    //     console.log('Data Source has been initialized!');
-    //   })
-    //   .catch((err) => {
-    //     console.error('Error during Data Source initialization:', err);
-    //   });
+    const apiKey = this.configService.get<string>('GEMINI_API_KEY');
+    if (!apiKey) {
+      throw new Error('GEMINI_API_KEY is not defined in configuration');
+    }
+    this.genAI = new GoogleGenerativeAI(apiKey);
+    console.log('Google Generative AI initialized with API key');
+    this.dataSource = new DataSource({
+      type: 'mysql',
+      host: this.configService.get<string>('DB_HOST', 'localhost'),
+      port: this.configService.get<number>('DB_PORT', 3306),
+      username: this.configService.get<string>('DB_USERNAME', 'root'),
+      password: this.configService.get<string>('DB_PASSWORD', ''),
+      database: this.configService.get<string>('DB_DATABASE', 'test'),
+    });
+    this.dataSource
+      .initialize()
+      .then(() => {
+        console.log('Data Source has been initialized!');
+      })
+      .catch((err) => {
+        console.error('Error during Data Source initialization:', err);
+      });
   }
 
   // gemini-1.5-flash =======================
