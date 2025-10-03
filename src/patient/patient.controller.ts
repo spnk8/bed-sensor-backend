@@ -87,6 +87,22 @@ export class PatientController {
     return await this.patientService.updatePatient(id, updatePatientDto);
   }
 
+  @Get('department/:department_id')
+  @ApiOperation({ summary: 'Get patients by department ID' })
+  @ApiParam({
+    name: 'department_id',
+    type: Number,
+    description: 'Department ID',
+  })
+  @ApiResponse({ status: 200, description: 'Patients data retrieved' })
+  async findByDepartment(@Param('department_id') department_id: number) {
+    // console.log('🎯 [Controller] findByDepartment called with department_id:', department_id);
+    const result =
+      await this.patientService.getPatientsByDepartment(department_id);
+    // console.log('🎯 [Controller] returning result with length:', result.length);
+    return result;
+  }
+
   @Get('by-building-department/:building_id/:department_id')
   async findByBuildingAndDepartment(
     @Param('building_id') building_id: number,

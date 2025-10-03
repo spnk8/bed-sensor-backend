@@ -1,5 +1,13 @@
-import { Column, Entity, PrimaryGeneratedColumn, OneToMany } from 'typeorm';
-import { Sensor } from 'src/sensor/entities/sensor.entity';
+import {
+  Column,
+  Entity,
+  PrimaryGeneratedColumn,
+  OneToMany,
+  OneToOne,
+} from 'typeorm';
+import { BedAssignment } from 'src/bed/entities/bed-assignment.entity';
+import { Bed } from 'src/bed/entities/bed.entity';
+
 @Entity()
 export class Patient {
   @PrimaryGeneratedColumn()
@@ -33,11 +41,19 @@ export class Patient {
   @Column()
   floor_id: number;
   @Column()
-  bed_id: number;
-  @Column()
   admitDate: Date;
-  @OneToMany(() => Sensor, (sensor) => sensor.patient)
-  sensors: Sensor[];
+
+  @OneToMany(() => BedAssignment, (assignment) => assignment.patient)
+  bedAssignments: BedAssignment[];
+
+  // ✅ เพิ่ม bed_id column สำหรับ one-to-one relationship
+  @Column({ nullable: true })
+  bed_id: number;
+
+  // One-to-One relationship with Bed (bed.patient_id references this patient)
+  @OneToOne(() => Bed, (bed) => bed.patient)
+  bed: Bed;
+
   @Column({ name: 'site_id' })
   site_id: number;
   @Column()

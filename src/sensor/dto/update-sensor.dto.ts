@@ -31,4 +31,8 @@ export class UpdateSensorDto extends PartialType(CreateSensorDto) {
   @IsOptional()
   @IsString()
   patient?: Patient;
+
+  @IsOptional()
+  @IsNumber()
+  site_Id?: number;
 }

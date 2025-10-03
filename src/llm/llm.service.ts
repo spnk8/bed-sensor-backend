@@ -59,7 +59,9 @@ export class LlmService {
 (ภาษาไทย)
 `;
 
-    const model = this.genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const model = this.genAI.getGenerativeModel({
+      model: 'gemini-flash-latest',
+    });
     const result = await model.generateContent(prompt);
     const text = result.response.text();
     return text.trim();
@@ -106,7 +108,9 @@ export class LlmService {
 
 ตอบแค่คำว่า SQL หรือ CHAT เท่านั้น
 `;
-    const model = this.genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const model = this.genAI.getGenerativeModel({
+      model: 'gemini-flash-latest',
+    });
     const result = await model.generateContent(classificationPrompt);
     const type = result.response.text().trim();
     console.log('Classification:', type);
@@ -126,11 +130,13 @@ export class LlmService {
 ${message}
 คำตอบ:  
 กรุณาตอบคำถามนี้อย่างสุภาพ
-ไม่เกิน 2-4 บรรทัด  
+ไม่เกิน 1-2 บรรทัด  
 (ภาษาไทย)
 `;
 
-    const model = this.genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const model = this.genAI.getGenerativeModel({
+      model: 'gemini-flash-latest',
+    });
     const result = await model.generateContent(prompt);
     const text = result.response.text();
     return text.trim();

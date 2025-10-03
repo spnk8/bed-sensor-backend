@@ -28,6 +28,13 @@ export class DepartmentBuildingService {
     return item;
   }
 
+  //   async findBySite(site_id: number) {
+  //   const item = await this.repo.findOne({ where: { building:site_id } });
+  //   if (!item)
+  //     throw new NotFoundException(`DepartmentBuilding #${id} not found`);
+  //   return item;
+  // }
+
   async update(id: number, dto: UpdateDepartmentBuildingDto) {
     await this.repo.update(id, dto);
     return this.findOne(id);

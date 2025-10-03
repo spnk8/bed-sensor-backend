@@ -4,12 +4,13 @@ import { Repository, Not, IsNull } from 'typeorm';
 import { Sensor } from '../sensor/entities/sensor.entity';
 import { Patient } from '../patient/entities/patient.entity';
 import { ConfigService } from '@nestjs/config';
+import { AssignmentStatus } from '../bed/entities/bed-assignment.entity';
 import * as mqtt from 'mqtt';
 
 const PREFIX: Record<number, string> = {
-  1: 'posture',
-  3: 'spo2',
-  2: 'heartrate',
+  1: 'posture', // sensor_type_id 1 = BedSensor (Position/Posture)
+  2: 'heartrate', // sensor_type_id 2 = HeartRate (BPM)
+  3: 'spo2', // sensor_type_id 3 = SpO2 (Oxygen)
 };
 type Update = (patient_id: number, sensorTypeId: number, value: number) => void;
 
@@ -83,22 +84,31 @@ export class MqttService implements OnModuleInit {
     this.vitalMap.clear();
     const sensors = await this.sRepo.find({
       where: { mac: Not(IsNull()) },
-      select: ['id', 'mac', 'sensorType_Id', 'patient_id'],
+      select: ['id', 'mac', 'sensorType_Id', 'bed_id'],
+      relations: ['bed', 'bed.assignments'],
     });
 
     sensors.forEach((s) => {
-      if (!s.patient_id) return;
+      // หาผู้ป่วยจากเตียงที่เซนเซอร์ผูกอยู่
+      const currentAssignment = s.bed?.assignments?.find(
+        (a) => a.status === AssignmentStatus.ACTIVE,
+      );
+
+      if (!currentAssignment?.patient_id) {
+        return;
+      }
+
+      const patient_id = currentAssignment.patient_id;
       const sid = s.sensorType_Id ?? 1;
       const prefix = PREFIX[sid];
-      if (!prefix) return;
+      if (!prefix) {
+        return;
+      }
       const topic = `${prefix}/${s.mac}`;
-      this.binding.set(s.mac, { pid: s.patient_id, sid, topic });
-      if (!this.vitalMap.has(s.patient_id))
-        this.vitalMap.set(s.patient_id, new Map());
-      this.vitalMap.get(s.patient_id)!.set(sid, -1);
-      this.logger.debug(
-        `Bind sensor ${s.id} (${s.mac}) → patient ${s.patient_id} (${topic})`,
-      );
+      this.binding.set(s.mac, { pid: patient_id, sid, topic });
+      if (!this.vitalMap.has(patient_id))
+        this.vitalMap.set(patient_id, new Map());
+      this.vitalMap.get(patient_id)!.set(sid, -1);
     });
 
     this.logger.log(

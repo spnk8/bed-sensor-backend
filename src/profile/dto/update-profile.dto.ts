@@ -8,7 +8,7 @@ export class UpdateProfileDto extends PartialType(CreateProfileDto) {
   email: string;
   line_id: string;
   photo: string;
-  sites_id: number;
+  site_id: number;
   created_at: Date;
   updated_at: Date;
 }

@@ -27,6 +27,10 @@ export class SensorsController {
   findOne(@Param('id') id: string) {
     return this.sensorsService.findOneByID(+id);
   }
+  @Get('site/:siteId')
+  findBySite(@Param('siteId') siteId: string) {
+    return this.sensorsService.findBySite(+siteId);
+  }
 
   @Post()
   async create(@Body() createSensorDto: CreateSensorDto): Promise<Sensor> {
@@ -44,5 +48,32 @@ export class SensorsController {
   @Delete(':id')
   async remove(@Param('id') id: string): Promise<void> {
     return await this.sensorsService.remove(+id);
+  }
+
+  // ผูก sensor กับเตียง
+  @Post(':id/assign-bed/:bedId')
+  async assignToBed(
+    @Param('id') sensorId: string,
+    @Param('bedId') bedId: string,
+  ) {
+    return await this.sensorsService.assignToBed(+sensorId, +bedId);
+  }
+
+  // ลบการผูก sensor กับเตียง
+  @Post(':id/remove-from-bed')
+  async removeFromBed(@Param('id') id: string) {
+    return await this.sensorsService.removeFromBed(+id);
+  }
+
+  // หา sensor ทั้งหมดของเตียง
+  @Get('bed/:bedId')
+  async findByBed(@Param('bedId') bedId: string) {
+    return await this.sensorsService.findByBed(+bedId);
+  }
+
+  // หา sensor ที่ว่าง (ไม่ได้ผูกกับเตียงใด)
+  @Get('available/list')
+  async findAvailableSensors() {
+    return await this.sensorsService.findAvailableSensors();
   }
 }
