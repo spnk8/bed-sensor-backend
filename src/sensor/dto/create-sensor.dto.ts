@@ -22,7 +22,7 @@ export class CreateSensorDto {
   sensorType_Id: number;
   @IsOptional()
   @IsNumber()
-site_Id: number;
+  site_Id: number;
   @IsOptional()
   @IsNumber()
   patient_id?: number | null;

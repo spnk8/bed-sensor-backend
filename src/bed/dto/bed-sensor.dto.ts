@@ -70,8 +70,4 @@ export class RemoveSensorFromBedDto {
   @IsNotEmpty()
   @IsNumber()
   sensor_id: number;
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> c8f961e55fa1db6d549bef36172ea0b150639633

@@ -4,7 +4,7 @@ import { CreatePatientDto } from './dto/create-patient.dto';
 import { UpdatePatientDto } from './dto/update-patient.dto';
 import { Patient } from './entities/patient.entity';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, Not, IsNull } from 'typeorm';
+import { Repository } from 'typeorm';
 import { ConfigService } from '@nestjs/config';
 import { MqttService } from '../mqtt/mqtt.service';
 import { NotificationSettingService } from '../notification-setting/notification-setting.service';
@@ -250,7 +250,7 @@ export class PatientService {
     try {
       await this.notificationSettingService.removeByPatientId(patient_id);
     } catch (error) {
-      // console.error('❌ Error removing notification settings:', error);
+      console.error('❌ Error removing notification settings:', error);
     }
 
     await this.patientsRepository.remove(patient);
@@ -302,35 +302,13 @@ export class PatientService {
     fs.access(imagePath, fs.constants.F_OK, (err) => {
       if (!err) {
         fs.unlink(imagePath, (err) => {
-          // if (err) console.error('❌ Error deleting old image:', err);
+          if (err) console.error('❌ Error deleting old image:', err);
         });
       }
     });
   }
 
   findAllPatientActiveCase() {
-    // Query patients via bed.patient_id (only patients that are assigned to beds)
-    return this.patientsRepository
-      .createQueryBuilder('patient')
-      .leftJoinAndSelect('patient.bed', 'bed')
-      .where('bed.patient_id = patient.patient_id')
-      .andWhere('patient.status = :status', { status: 1 })
-      .getMany();
-  }
-
-  // Helper method to get patient with bed information
-  async findPatientWithBed(patientId: number): Promise<any> {
-    return this.patientsRepository
-      .createQueryBuilder('patient')
-      .innerJoin('bed', 'bed', 'bed.patient_id = patient.patient_id')
-      .select([
-        'patient.*',
-        'bed.bed_id as bed_id',
-        'bed.department_building_id',
-      ])
-      .where('patient.patient_id = :patientId', { patientId })
-      .andWhere('patient.status = :status', { status: 1 })
-      .getRawOne();
     // Query patients via bed.patient_id (only patients that are assigned to beds)
     return this.patientsRepository
       .createQueryBuilder('patient')

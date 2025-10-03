@@ -5,7 +5,6 @@ import { Sensor } from '../sensor/entities/sensor.entity';
 import { Patient } from '../patient/entities/patient.entity';
 import { ConfigService } from '@nestjs/config';
 import { AssignmentStatus } from '../bed/entities/bed-assignment.entity';
-import { AssignmentStatus } from '../bed/entities/bed-assignment.entity';
 import * as mqtt from 'mqtt';
 
 const PREFIX: Record<number, string> = {
@@ -85,8 +84,6 @@ export class MqttService implements OnModuleInit {
     this.vitalMap.clear();
     const sensors = await this.sRepo.find({
       where: { mac: Not(IsNull()) },
-      select: ['id', 'mac', 'sensorType_Id', 'bed_id'],
-      relations: ['bed', 'bed.assignments'],
       select: ['id', 'mac', 'sensorType_Id', 'bed_id'],
       relations: ['bed', 'bed.assignments'],
     });

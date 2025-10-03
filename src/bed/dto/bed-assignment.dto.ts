@@ -60,8 +60,4 @@ export class TransferPatientDto {
   @IsNotEmpty()
   @IsNumber()
   transferred_by: number;
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> c8f961e55fa1db6d549bef36172ea0b150639633
