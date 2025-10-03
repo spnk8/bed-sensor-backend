@@ -41,11 +41,6 @@ export class Bed {
   @OneToOne(() => Patient, (patient) => patient.bed, { eager: true })
   @JoinColumn({ name: 'patient_id' })
   patient: Patient;
-  // One-to-One relationship with Patient (this bed.patient_id references patient.patient_id)
-  @OneToOne(() => Patient, (patient) => patient.bed, { eager: true })
-  @JoinColumn({ name: 'patient_id' })
-  patient: Patient;
-
   // One-to-Many relationships with new entities
   @OneToMany(() => BedAssignment, (assignment) => assignment.bed, {
     cascade: true,

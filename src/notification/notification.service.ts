@@ -100,16 +100,10 @@ export class NotificationService {
   }
 
   // เพิ่ม callback สำหรับ real-time notification (ใช้ Global Registry แล้ว)
-  // เพิ่ม callback สำหรับ real-time notification (ใช้ Global Registry แล้ว)
   private mqttService?: any; // สำหรับเข้าถึง sensor data ล่าสุด
 
   setMqttService(mqttService: any) {
     this.mqttService = mqttService;
-  }
-
-  // เพิ่ม getter เพื่อให้ PatientGateway เข้าถึง NotificationSettingService ได้
-  getNotificationSettingService() {
-    return this.notificationSettingService;
   }
 
   // เพิ่ม getter เพื่อให้ PatientGateway เข้าถึง NotificationSettingService ได้
@@ -308,62 +302,6 @@ export class NotificationService {
     );
 
     return [testNotification];
-
-    const testNotifications = [
-      {
-        patient_id: 1,
-        patient_name: 'ทดสอบ ผู้ป่วย 1',
-        sensor_type_id: 1,
-        sensor_type_name: 'Heart Rate',
-        message: 'อัตราการเต้นของหัวใจสูงผิดปกติ',
-        details: 'อัตราการเต้นของหัวใจ: 120 bpm (สูงกว่า 100 bpm)',
-        user_id: 1,
-        room_id: 1,
-        bed_id: 1,
-        metadata: {
-          alertType: 'HIGH_HEART_RATE',
-          sensorValue: 120,
-          threshold: { threshold_high: 100 },
-          department_id: department_id,
-          timestamp: new Date(),
-        },
-        status: NotificationStatus.UNREAD,
-      },
-      {
-        patient_id: 2,
-        patient_name: 'ทดสอบ ผู้ป่วย 2',
-        sensor_type_id: 2,
-        sensor_type_name: 'Position',
-        message: 'ผู้ป่วยออกจากเตียง',
-        details: 'ตำแหน่ง: OUT_OF_BED',
-        user_id: 1,
-        room_id: 2,
-        bed_id: 2,
-        metadata: {
-          alertType: 'OUT_OF_BED',
-          sensorValue: 'OUT_OF_BED',
-          department_id: department_id,
-          timestamp: new Date(),
-        },
-        status: NotificationStatus.UNREAD,
-      },
-    ];
-
-    // สร้าง test notifications
-    const createdNotifications: NotificationItem[] = [];
-    for (const testData of testNotifications) {
-      const notification = await this.create(testData);
-      createdNotifications.push(notification);
-    }
-
-    console.log(
-      `✅ [Backend] Created ${createdNotifications.length} test notifications`,
-    );
-    console.log(
-      `📊 [Backend] Total notifications in memory now: ${this.notifications.length}`,
-    );
-
-    return createdNotifications;
   }
 
   async getUnreadCount(user_id?: number): Promise<number> {
@@ -385,7 +323,7 @@ export class NotificationService {
     }
   }
 
-  markAsReadByIds(ids: number[]): void {
+  async markAsReadByIds(ids: number[]): Promise<void> {
     this.notifications.forEach((notification) => {
       if (ids.includes(notification.id)) {
         notification.status = NotificationStatus.READ;
@@ -394,7 +332,7 @@ export class NotificationService {
     });
   }
 
-  markAllAsRead(user_id?: number): void {
+  async markAllAsRead(user_id?: number): Promise<void> {
     this.notifications.forEach((notification) => {
       if (notification.status === NotificationStatus.UNREAD) {
         if (!user_id || notification.user_id === user_id) {
@@ -463,7 +401,6 @@ export class NotificationService {
     room_id?: number,
     bed_id?: number,
     department_id?: number,
-    department_id?: number,
   ): Promise<NotificationItem | null> {
     // ✅ ตรวจสอบว่ามี notification ที่ยังไม่ได้ยืนยันของ patient และ sensor type เดียวกันหรือไม่
     console.log(
@@ -475,7 +412,7 @@ export class NotificationService {
       (n) =>
         n.patient_id === patient_id &&
         n.sensor_type_id === sensor_type_id &&
-        (now.getTime() - n.created_at.getTime()) < 5000 // ลดเหลือ 5 วินาที
+        n.status === NotificationStatus.UNREAD,
     );
 
     if (unreadNotification) {
@@ -513,7 +450,6 @@ export class NotificationService {
         sensor_type_id,
       );
 
-    // ถ้าไม่มี setting หรือ setting ปิดการแจ้งเตือน (!enabled) ไม่สร้าง notification
     // ถ้าไม่มี setting หรือ setting ปิดการแจ้งเตือน (!enabled) ไม่สร้าง notification
     if (!setting || !setting.enabled) {
       return null;
@@ -609,7 +545,6 @@ export class NotificationService {
       user_id,
       room_id,
       bed_id: finalBedId, // ใช้ bed_id ที่แก้ไขแล้ว
-      bed_id: finalBedId, // ใช้ bed_id ที่แก้ไขแล้ว
       metadata: {
         alertType,
         sensorValue,
@@ -619,7 +554,6 @@ export class NotificationService {
         },
         timestamp: new Date(),
         setting_id: setting.id,
-        department_id: finalDepartmentId, // ใช้ department_id ที่แก้ไขแล้ว
         department_id: finalDepartmentId, // ใช้ department_id ที่แก้ไขแล้ว
       },
     };
@@ -688,7 +622,6 @@ export class NotificationService {
         setTimeout(() => {
           void this.recheckSensorCondition(patientId, sensorTypeId);
         }, delayTime);
-        }, delayTime);
       }
 
       return {
@@ -742,14 +675,12 @@ export class NotificationService {
       existingNotification.updated_at = new Date();
 
       // ส่ง callback เพื่ออัปเดต real-time (ใช้ onNotificationCreated เพื่อให้ client อัปเดตหน้า UI)
-      // ส่ง callback เพื่ออัปเดต real-time (ใช้ onNotificationCreated เพื่อให้ client อัปเดตหน้า UI)
       if (this.onNotificationCreated) {
         this.onNotificationCreated(existingNotification);
       }
     }
   }
 
-  // ✅ ตรวจสอบเงื่อนไข sensor ใหม่หลังจากยืนยัน notification พร้อม debounce
   // ✅ ตรวจสอบเงื่อนไข sensor ใหม่หลังจากยืนยัน notification พร้อม debounce
   private async recheckSensorCondition(
     patientId: number,
@@ -788,7 +719,6 @@ export class NotificationService {
       // ดึงค่า sensor ปัจจุบัน
       const currentValue = this.mqttService.getVital(patientId, sensorTypeId);
       console.log(`📊 [Backend] Current sensor value: ${currentValue}`);
-      console.log(`📊 [Backend] Current sensor value: ${currentValue}`);
 
       // ดึง notification setting
       const setting =
@@ -822,8 +752,6 @@ export class NotificationService {
         'recheck',
         setting,
       );
-
-      console.log(`🚨 [Backend] Should create new alert: ${shouldAlert}`);
 
       console.log(`🚨 [Backend] Should create new alert: ${shouldAlert}`);
 
@@ -863,7 +791,6 @@ export class NotificationService {
       }, 2000); // ลดจาก 5 วินาที เหลือ 2 วินาที สำหรับความเร็ว
     } catch (error) {
       console.error('Error rechecking sensor condition:', error);
-      this.recentlyProcessed.delete(recheckKey); // Clean up on error
       this.recentlyProcessed.delete(recheckKey); // Clean up on error
     }
   }
@@ -906,40 +833,11 @@ export class NotificationService {
     // กรณี sensor หลุดการเชื่อมต่อ (ค่า = -1)
     if (sensorValue === -1) {
       console.log(`🔍 [Backend] Sensor disconnect detected - returning true`);
-      console.log(`🔍 [Backend] Sensor disconnect detected - returning true`);
       return true; // ให้แจ้งเตือนทุกครั้งเมื่อ sensor หลุด
     }
 
     const config = setting?.config || {};
-    const config = setting?.config || {};
 
-    const sensorTypeId = setting?.sensor_type_id ?? setting?.sensor_type?.id;
-
-    switch (sensorTypeId) {
-      case 1: {
-        // BedSensor - แจ้งเตือนเมื่อผู้ป่วยออกจากเตียง หรือ เปลี่ยนท่าทาง
-        // ใช้เงื่อนไขจาก config ถ้ามี หรือใช้ค่าเริ่มต้น (1=ออกจากเตียง, 5=นั่ง)
-        const alertPositions = config.alert_positions || [1, 5]; // array ของ position ที่ต้องแจ้งเตือน
-        const shouldAlertPosition = alertPositions.includes(sensorValue);
-
-        return shouldAlertPosition;
-      }
-      case 2: {
-        // HeartRate - ใช้ threshold จาก notification setting
-        // (หมายเหตุ: ในโค้ดต้นฉบับ mapping ของ sensor type อาจสลับกัน — ตรวจสอบ mapping จริงในโปรเจค)
-        const hrLow = config.threshold_low || 60;
-        const hrHigh = config.threshold_high || 100;
-        const shouldAlertHR = sensorValue < hrLow || sensorValue > hrHigh;
-
-        return shouldAlertHR;
-      }
-      case 3: {
-        // SpO2 - ใช้ threshold จาก notification setting
-        const spo2Threshold = config.threshold_low || 95;
-        const shouldAlertSpO2 = sensorValue < spo2Threshold;
-
-        return shouldAlertSpO2;
-      }
     const sensorTypeId = setting?.sensor_type_id ?? setting?.sensor_type?.id;
 
     switch (sensorTypeId) {
@@ -968,7 +866,6 @@ export class NotificationService {
         return shouldAlertSpO2;
       }
       default:
-        // ถ้าไม่รู้ sensor type ให้แจ้งเตือนเป็น default
         // ถ้าไม่รู้ sensor type ให้แจ้งเตือนเป็น default
         return true;
     }
