@@ -5,11 +5,18 @@ import {
   ManyToOne,
   OneToMany,
   OneToOne,
+  OneToMany,
+  OneToOne,
   JoinColumn,
   CreateDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
 import { DepartmentBuilding } from 'src/department_building/entities/department-building.entity';
+import { BedAssignment } from './bed-assignment.entity';
+import { BedSensor } from './bed-sensor.entity';
+import { NotificationHistory } from './notification-history.entity';
+import { Sensor } from 'src/sensor/entities/sensor.entity';
+import { Patient } from 'src/patient/entities/patient.entity';
 import { BedAssignment } from './bed-assignment.entity';
 import { BedSensor } from './bed-sensor.entity';
 import { NotificationHistory } from './notification-history.entity';
@@ -37,6 +44,10 @@ export class Bed {
   @JoinColumn({ name: 'department_building_id' })
   departmentBuilding: DepartmentBuilding;
 
+  // One-to-One relationship with Patient (this bed.patient_id references patient.patient_id)
+  @OneToOne(() => Patient, (patient) => patient.bed, { eager: true })
+  @JoinColumn({ name: 'patient_id' })
+  patient: Patient;
   // One-to-One relationship with Patient (this bed.patient_id references patient.patient_id)
   @OneToOne(() => Patient, (patient) => patient.bed, { eager: true })
   @JoinColumn({ name: 'patient_id' })
