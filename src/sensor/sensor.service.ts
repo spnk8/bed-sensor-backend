@@ -137,6 +137,11 @@ export class SensorsService {
     });
   }
 
+  async checkMac(mac: string) {
+    const sensor = await this.sensorRepository.findOneBy({ mac });
+    return { exists: !sensor };
+  }
+
   getDefaultConfigSensorType(sensorTypeId: number): SensorProfileConfig {
     switch (sensorTypeId) {
       case 1: // ท่านอน
