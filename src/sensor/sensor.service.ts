@@ -18,11 +18,10 @@ export class SensorsService {
 
   async findBySite(siteId: number) {
     const result = await this.sensorRepository.find({
-      where: { site_Id: siteId }
+      where: { site_Id: siteId },
     });
     return result;
   }
-
 
   async findAll() {
     const result = await this.sensorRepository.find({

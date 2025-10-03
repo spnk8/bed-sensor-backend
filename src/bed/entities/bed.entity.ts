@@ -3,20 +3,13 @@ import {
   PrimaryGeneratedColumn,
   Column,
   ManyToOne,
-  OneToMany,
   OneToOne,
   OneToMany,
-  OneToOne,
   JoinColumn,
   CreateDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
 import { DepartmentBuilding } from 'src/department_building/entities/department-building.entity';
-import { BedAssignment } from './bed-assignment.entity';
-import { BedSensor } from './bed-sensor.entity';
-import { NotificationHistory } from './notification-history.entity';
-import { Sensor } from 'src/sensor/entities/sensor.entity';
-import { Patient } from 'src/patient/entities/patient.entity';
 import { BedAssignment } from './bed-assignment.entity';
 import { BedSensor } from './bed-sensor.entity';
 import { NotificationHistory } from './notification-history.entity';

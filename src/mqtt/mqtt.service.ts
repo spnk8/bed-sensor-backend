@@ -5,7 +5,6 @@ import { Sensor } from '../sensor/entities/sensor.entity';
 import { Patient } from '../patient/entities/patient.entity';
 import { ConfigService } from '@nestjs/config';
 import { AssignmentStatus } from '../bed/entities/bed-assignment.entity';
-import { AssignmentStatus } from '../bed/entities/bed-assignment.entity';
 import * as mqtt from 'mqtt';
 
 const PREFIX: Record<number, string> = {
@@ -90,7 +89,16 @@ export class MqttService implements OnModuleInit {
     });
 
     sensors.forEach((s) => {
-      if (!s.patient_id) return;
+      // หาผู้ป่วยจากเตียงที่เซนเซอร์ผูกอยู่
+      const currentAssignment = s.bed?.assignments?.find(
+        (a) => a.status === AssignmentStatus.ACTIVE,
+      );
+
+      if (!currentAssignment?.patient_id) {
+        return;
+      }
+
+      const patient_id = currentAssignment.patient_id;
       const sid = s.sensorType_Id ?? 1;
       const prefix = PREFIX[sid];
       if (!prefix) {
