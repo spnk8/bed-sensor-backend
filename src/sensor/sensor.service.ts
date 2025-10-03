@@ -27,6 +27,7 @@ export class SensorsService {
   async findAll() {
     const result = await this.sensorRepository.find({
       relations: ['bed', 'bed.departmentBuilding'],
+      relations: ['bed', 'bed.departmentBuilding'],
     });
     return result;
   }
@@ -34,6 +35,7 @@ export class SensorsService {
   findOneByID(id: number) {
     return this.sensorRepository.findOne({
       where: { id },
+      relations: ['bed', 'bed.departmentBuilding'],
       relations: ['bed', 'bed.departmentBuilding'],
     });
   }

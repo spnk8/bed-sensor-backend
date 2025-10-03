@@ -9,6 +9,8 @@ import {
 } from 'typeorm';
 import { Bed } from 'src/bed/entities/bed.entity';
 import { SensorType } from 'src/sensor-type/entities/sensor-type.entity';
+import { Bed } from 'src/bed/entities/bed.entity';
+import { SensorType } from 'src/sensor-type/entities/sensor-type.entity';
 
 @Entity()
 export class Sensor {
@@ -19,21 +21,32 @@ export class Sensor {
   @JoinColumn({ name: 'bed_id' })
   bed: Bed | null;
 
+
+  @ManyToOne(() => Bed, (bed) => bed.sensors, { onDelete: 'SET NULL' })
+  @JoinColumn({ name: 'bed_id' })
+  bed: Bed | null;
+
   @Column({
+    name: 'bed_id',
     name: 'bed_id',
     type: 'int',
     nullable: true,
   })
   bed_id: number | null;
 
+  bed_id: number | null;
+
   @Column()
   mac: string;
+
 
   @Column()
   name: string;
 
+
   @Column({ name: 'description', nullable: true })
   desc: string;
+
 
   @Column({ nullable: true })
   hash: string;
@@ -48,11 +61,18 @@ export class Sensor {
   @JoinColumn({ name: 'sensor_type_id' })
   sensorType: SensorType;
 
+
+  @ManyToOne(() => SensorType, { onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'sensor_type_id' })
+  sensorType: SensorType;
+
   @OneToOne(() => SensorProfile, (profile) => profile.sensor)
   sensor_profile: SensorProfile;
 
+
   @Column()
   created_at: Date;
+
 
   @Column()
   updated_at: Date;

@@ -5,6 +5,7 @@ import { Sensor } from '../sensor/entities/sensor.entity';
 import { Patient } from '../patient/entities/patient.entity';
 import { ConfigService } from '@nestjs/config';
 import { AssignmentStatus } from '../bed/entities/bed-assignment.entity';
+import { AssignmentStatus } from '../bed/entities/bed-assignment.entity';
 import * as mqtt from 'mqtt';
 
 const PREFIX: Record<number, string> = {
@@ -86,6 +87,8 @@ export class MqttService implements OnModuleInit {
       where: { mac: Not(IsNull()) },
       select: ['id', 'mac', 'sensorType_Id', 'bed_id'],
       relations: ['bed', 'bed.assignments'],
+      select: ['id', 'mac', 'sensorType_Id', 'bed_id'],
+      relations: ['bed', 'bed.assignments'],
     });
 
     sensors.forEach((s) => {
@@ -104,7 +107,14 @@ export class MqttService implements OnModuleInit {
       if (!prefix) {
         return;
       }
+      if (!prefix) {
+        return;
+      }
       const topic = `${prefix}/${s.mac}`;
+      this.binding.set(s.mac, { pid: patient_id, sid, topic });
+      if (!this.vitalMap.has(patient_id))
+        this.vitalMap.set(patient_id, new Map());
+      this.vitalMap.get(patient_id)!.set(sid, -1);
       this.binding.set(s.mac, { pid: patient_id, sid, topic });
       if (!this.vitalMap.has(patient_id))
         this.vitalMap.set(patient_id, new Map());

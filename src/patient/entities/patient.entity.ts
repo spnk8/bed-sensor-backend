@@ -54,6 +54,18 @@ export class Patient {
   @OneToOne(() => Bed, (bed) => bed.patient)
   bed: Bed;
 
+
+  @OneToMany(() => BedAssignment, (assignment) => assignment.patient)
+  bedAssignments: BedAssignment[];
+
+  // ✅ เพิ่ม bed_id column สำหรับ one-to-one relationship
+  @Column({ nullable: true })
+  bed_id: number;
+
+  // One-to-One relationship with Bed (bed.patient_id references this patient)
+  @OneToOne(() => Bed, (bed) => bed.patient)
+  bed: Bed;
+
   @Column({ name: 'site_id' })
   site_id: number;
   @Column()
