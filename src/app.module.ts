@@ -37,6 +37,7 @@ import { DepartmentBuildingModule } from './department_building/department-build
 import { BedModule } from './bed/bed.module';
 import { PatientHistoryModule } from './patient-history/patient-history.module';
 import { LlmService } from './llm/llm.service';
+import { DashboardModule } from './dashboard/dashboard.module';
 
 @Module({
   imports: [
@@ -87,6 +88,7 @@ import { LlmService } from './llm/llm.service';
     NotificationModule,
     DepartmentModule,
     DepartmentBuildingModule,
+    DashboardModule,
     BedModule,
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'),

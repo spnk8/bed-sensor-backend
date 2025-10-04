@@ -4,7 +4,10 @@ import {
   PrimaryGeneratedColumn,
   OneToMany,
   OneToOne,
+  ManyToOne,
+  JoinColumn,
 } from 'typeorm';
+import { Department } from 'src/department/entities/department.entity';
 import { BedAssignment } from 'src/bed/entities/bed-assignment.entity';
 import { Bed } from 'src/bed/entities/bed.entity';
 
@@ -58,4 +61,10 @@ export class Patient {
   site_id: number;
   @Column()
   department_id: number;
+
+  @ManyToOne(() => Department, (department) => department.patients, {
+    eager: false,
+  })
+  @JoinColumn({ name: 'department_id' })
+  department: Department;
 }
