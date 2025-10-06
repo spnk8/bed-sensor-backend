@@ -109,9 +109,6 @@ export class DashboardService {
     };
   }
 
-  // ==========================
-  // Pie Chart: Gender
-  // ==========================
   async getGenderChart(username: string, siteWide = false) {
     const user = await this.userRepo.findOne({
       where: { user_name: username },
@@ -148,9 +145,6 @@ export class DashboardService {
     }));
   }
 
-  // ==========================
-  // Bar Chart: Age Groups
-  // ==========================
   async getAgeGroups(username: string, siteWide = false) {
     const user = await this.userRepo.findOne({
       where: { user_name: username },
@@ -190,9 +184,6 @@ export class DashboardService {
     return query.getRawMany();
   }
 
-  // ==========================
-  // Line Chart: Admit Trend (30 วัน)
-  // ==========================
   async getAdmitTrend(
     username: string,
     days = 30,
