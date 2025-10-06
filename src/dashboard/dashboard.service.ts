@@ -231,4 +231,68 @@ export class DashboardService {
       await queryRunner.release();
     }
   }
+
+  async getPatientInOutTrend(
+    username: string,
+    deptBuildingId: number,
+    siteMode: boolean,
+  ) {
+    const params = [username, username, deptBuildingId];
+
+    const query = `
+  WITH RECURSIVE dates AS (
+    SELECT CAST(CURDATE() - INTERVAL 30 DAY AS DATE) AS d
+    UNION ALL
+    SELECT d + INTERVAL 1 DAY FROM dates WHERE d < CURDATE()
+  ),
+  in_daily AS (
+    SELECT DATE(hp.in_date) AS d, COUNT(*) AS cnt
+    FROM history_patient hp
+    JOIN patient p ON p.patient_id = hp.patient_id
+    JOIN bed b ON b.bed_id = p.bed_id
+    JOIN department_building db ON db.department_building_id = b.department_building_id
+    JOIN \`user\` u ON u.user_name = ?
+    JOIN building bl ON bl.building_id = db.building_id
+    WHERE hp.in_date >= CURDATE() - INTERVAL 30 DAY
+      AND hp.in_date < CURDATE() + INTERVAL 1 DAY
+      ${
+        siteMode
+          ? `AND bl.site_id = u.site_id`
+          : `AND db.department_id = u.department_id 
+             AND db.floor_id = u.floor_id 
+             AND bl.site_id = u.site_id`
+      }
+    GROUP BY DATE(hp.in_date)
+  ),
+  out_daily AS (
+    SELECT DATE(hp.out_date) AS d, COUNT(*) AS cnt
+    FROM history_patient hp
+    JOIN patient p ON p.patient_id = hp.patient_id
+    JOIN bed b ON b.bed_id = p.bed_id
+    JOIN department_building db ON db.department_building_id = b.department_building_id
+    JOIN \`user\` u ON u.user_name = ?
+    JOIN building bl ON bl.building_id = db.building_id
+    WHERE hp.out_date >= CURDATE() - INTERVAL 30 DAY
+      AND hp.out_date < CURDATE() + INTERVAL 1 DAY
+      ${
+        siteMode
+          ? `AND bl.site_id = u.site_id`
+          : `AND db.department_id = u.department_id 
+             AND db.floor_id = u.floor_id 
+             AND bl.site_id = u.site_id`
+      }
+    GROUP BY DATE(hp.out_date)
+  )
+  SELECT
+    d.d AS day,
+    COALESCE(i.cnt, 0) AS admits,
+    COALESCE(o.cnt, 0) AS discharges
+  FROM dates d
+  LEFT JOIN in_daily i ON i.d = d.d
+  LEFT JOIN out_daily o ON o.d = d.d
+  ORDER BY d.d;
+  `;
+
+    return this.dataSource.query(query, params);
+  }
 }

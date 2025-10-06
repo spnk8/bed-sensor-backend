@@ -1,7 +1,6 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { DashboardService } from './dashboard.service';
 import {
-  StatsDto,
   GenderRowDto,
   AgeGroupRowDto,
   AdmitTrendRowDto,
@@ -46,5 +45,26 @@ export class DashboardController {
       Number(days) || 30,
       siteWide === 'true',
     );
+  }
+
+  @Get('inout-trend')
+  async getInOutTrend(
+    @Query('username') username: string,
+    @Query('dept_building_id') deptBuildingId: number,
+    @Query('siteWide') siteWide?: string,
+  ) {
+    const rows = await this.dashboardService.getPatientInOutTrend(
+      username,
+      deptBuildingId,
+      siteWide === 'true',
+    );
+
+    const labels = rows.map((r) => r.day);
+    const series = {
+      Admit: rows.map((r) => Number(r.admits)),
+      Discharge: rows.map((r) => Number(r.discharges)),
+    };
+
+    return { labels, series };
   }
 }
