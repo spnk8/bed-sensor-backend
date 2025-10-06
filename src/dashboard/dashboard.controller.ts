@@ -12,29 +12,39 @@ export class DashboardController {
   constructor(private readonly dashboardService: DashboardService) {}
 
   @Get('stats')
-  async getStats(@Query('username') username: string): Promise<StatsDto> {
-    return this.dashboardService.getStats(username);
+  async getStats(
+    @Query('username') username: string,
+    @Query('siteWide') siteWide?: string,
+  ) {
+    return this.dashboardService.getStats(username, siteWide === 'true');
   }
 
   @Get('charts/gender')
   async getGender(
     @Query('username') username: string,
+    @Query('siteWide') siteWide?: string,
   ): Promise<GenderRowDto[]> {
-    return this.dashboardService.getGenderChart(username);
+    return this.dashboardService.getGenderChart(username, siteWide === 'true');
   }
 
   @Get('charts/age-groups')
   async getAgeGroups(
     @Query('username') username: string,
+    @Query('siteWide') siteWide?: string,
   ): Promise<AgeGroupRowDto[]> {
-    return this.dashboardService.getAgeGroups(username);
+    return this.dashboardService.getAgeGroups(username, siteWide === 'true');
   }
 
   @Get('charts/admit-trend')
   async getAdmitTrend(
     @Query('username') username: string,
     @Query('days') days?: string,
+    @Query('siteWide') siteWide?: string,
   ): Promise<AdmitTrendRowDto[]> {
-    return this.dashboardService.getAdmitTrend(username, Number(days) || 30);
+    return this.dashboardService.getAdmitTrend(
+      username,
+      Number(days) || 30,
+      siteWide === 'true',
+    );
   }
 }
