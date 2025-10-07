@@ -47,7 +47,7 @@ export class DashboardController {
     );
   }
 
-  @Get('inout-trend')
+  @Get('charts/inout-trend')
   async getInOutTrend(
     @Query('username') username: string,
     @Query('dept_building_id') deptBuildingId: number,
@@ -66,5 +66,16 @@ export class DashboardController {
     };
 
     return { labels, series };
+  }
+
+  @Get('charts/alert-trend')
+  async getNotificationAlertTrend(
+    @Query('username') username: string,
+    @Query('siteWide') siteWide?: string,
+  ) {
+    return this.dashboardService.getNotificationAlertTrend(
+      username,
+      siteWide === 'true',
+    );
   }
 }
