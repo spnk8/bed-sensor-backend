@@ -27,6 +27,10 @@ export class SensorsController {
   findOne(@Param('id') id: string) {
     return this.sensorsService.findOneByID(+id);
   }
+  @Get('site/:siteId')
+  findBySite(@Param('siteId') siteId: string) {
+    return this.sensorsService.findBySite(+siteId);
+  }
 
   @Post()
   async create(@Body() createSensorDto: CreateSensorDto): Promise<Sensor> {
@@ -71,5 +75,10 @@ export class SensorsController {
   @Get('available/list')
   async findAvailableSensors() {
     return await this.sensorsService.findAvailableSensors();
+  }
+
+  @Get('check/:mac')
+  async checkMac(@Param('mac') mac: string) {
+    return await this.sensorsService.checkMac(mac);
   }
 }

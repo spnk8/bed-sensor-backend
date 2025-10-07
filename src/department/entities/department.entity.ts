@@ -10,6 +10,7 @@ import { DepartmentBuilding } from 'src/department_building/entities/department-
 
 @Entity('departments')
 export class Department {
+  [x: string]: any;
   @PrimaryGeneratedColumn({ name: 'department_id' })
   id: number;
 

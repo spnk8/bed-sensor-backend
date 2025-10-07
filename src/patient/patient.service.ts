@@ -50,6 +50,8 @@ export class PatientService {
     } catch (error) {
       // console.error('❌ Error creating default notification settings:', error);
       throw error;
+      // console.error('❌ Error creating default notification settings:', error);
+      throw error;
     }
 
     return newPatient;
@@ -62,7 +64,10 @@ export class PatientService {
     if (!pas) {
       // console.log('Users not found:', floor_id);
       return [];
+      // console.log('Users not found:', floor_id);
+      return [];
     }
+    // console.log('Found users from :', floor_id + pas);
     // console.log('Found users from :', floor_id + pas);
     return pas;
   }
@@ -159,9 +164,13 @@ export class PatientService {
     return this.patientsRepository.find({
       relations: ['bed'], // เพิ่ม relation เพื่อดึงข้อมูล bed ที่ผู้ป่วยนอน
     });
+    return this.patientsRepository.find({
+      relations: ['bed'], // เพิ่ม relation เพื่อดึงข้อมูล bed ที่ผู้ป่วยนอน
+    });
   }
 
   async getPatientsBySiteID(site_id: number): Promise<Patient[]> {
+    // console.log('Fetching patients for site_id:', site_id);
     // console.log('Fetching patients for site_id:', site_id);
     return await this.patientsRepository.find({
       where: { site_id },

@@ -16,6 +16,13 @@ export class SensorsService {
     private profileRepository: Repository<SensorProfile>,
   ) {}
 
+  async findBySite(siteId: number) {
+    const result = await this.sensorRepository.find({
+      where: { site_Id: siteId },
+    });
+    return result;
+  }
+
   async findAll() {
     const result = await this.sensorRepository.find({
       relations: ['bed', 'bed.departmentBuilding'],
@@ -128,6 +135,11 @@ export class SensorsService {
     return this.sensorRepository.find({
       where: { bed_id: IsNull() },
     });
+  }
+
+  async checkMac(mac: string) {
+    const sensor = await this.sensorRepository.findOneBy({ mac });
+    return { exists: !sensor };
   }
 
   getDefaultConfigSensorType(sensorTypeId: number): SensorProfileConfig {

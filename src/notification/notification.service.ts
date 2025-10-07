@@ -302,62 +302,6 @@ export class NotificationService {
     );
 
     return [testNotification];
-
-    const testNotifications = [
-      {
-        patient_id: 1,
-        patient_name: 'ทดสอบ ผู้ป่วย 1',
-        sensor_type_id: 1,
-        sensor_type_name: 'Heart Rate',
-        message: 'อัตราการเต้นของหัวใจสูงผิดปกติ',
-        details: 'อัตราการเต้นของหัวใจ: 120 bpm (สูงกว่า 100 bpm)',
-        user_id: 1,
-        room_id: 1,
-        bed_id: 1,
-        metadata: {
-          alertType: 'HIGH_HEART_RATE',
-          sensorValue: 120,
-          threshold: { threshold_high: 100 },
-          department_id: department_id,
-          timestamp: new Date(),
-        },
-        status: NotificationStatus.UNREAD,
-      },
-      {
-        patient_id: 2,
-        patient_name: 'ทดสอบ ผู้ป่วย 2',
-        sensor_type_id: 2,
-        sensor_type_name: 'Position',
-        message: 'ผู้ป่วยออกจากเตียง',
-        details: 'ตำแหน่ง: OUT_OF_BED',
-        user_id: 1,
-        room_id: 2,
-        bed_id: 2,
-        metadata: {
-          alertType: 'OUT_OF_BED',
-          sensorValue: 'OUT_OF_BED',
-          department_id: department_id,
-          timestamp: new Date(),
-        },
-        status: NotificationStatus.UNREAD,
-      },
-    ];
-
-    // สร้าง test notifications
-    const createdNotifications: NotificationItem[] = [];
-    for (const testData of testNotifications) {
-      const notification = await this.create(testData);
-      createdNotifications.push(notification);
-    }
-
-    console.log(
-      `✅ [Backend] Created ${createdNotifications.length} test notifications`,
-    );
-    console.log(
-      `📊 [Backend] Total notifications in memory now: ${this.notifications.length}`,
-    );
-
-    return createdNotifications;
   }
 
   async getUnreadCount(user_id?: number): Promise<number> {
@@ -379,7 +323,7 @@ export class NotificationService {
     }
   }
 
-  markAsReadByIds(ids: number[]): void {
+  async markAsReadByIds(ids: number[]): Promise<void> {
     this.notifications.forEach((notification) => {
       if (ids.includes(notification.id)) {
         notification.status = NotificationStatus.READ;
@@ -388,7 +332,7 @@ export class NotificationService {
     });
   }
 
-  markAllAsRead(user_id?: number): void {
+  async markAllAsRead(user_id?: number): Promise<void> {
     this.notifications.forEach((notification) => {
       if (notification.status === NotificationStatus.UNREAD) {
         if (!user_id || notification.user_id === user_id) {

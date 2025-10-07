@@ -38,6 +38,9 @@ export class Sensor {
   @Column({ nullable: true })
   hash: string;
 
+  @Column({ name: 'site_Id' })
+  site_Id: number;
+
   @Column({ name: 'sensor_type_id' })
   sensorType_Id: number;
 

@@ -75,7 +75,7 @@ export class PatientGateway implements OnGatewayInit {
   ): Promise<void> {
     for (const patient of patients) {
       const patientId = patient.patient_id;
-
+      console.log(patientId, 'Loading');
       // โหลด notification settings สำหรับ sensor ทั้ง 3 ประเภท
       for (const sensorTypeId of [1, 2, 3]) {
         // Position, HeartRate, SpO2
@@ -84,10 +84,7 @@ export class PatientGateway implements OnGatewayInit {
             .getNotificationSettingService()
             .findByPatientAndSensorType(patientId, sensorTypeId);
         } catch (error) {
-          console.error(
-            `❌ Error loading notification settings for patient`,
-            error,
-          );
+          console.error(error);
         }
       }
     }
