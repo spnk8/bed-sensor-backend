@@ -187,49 +187,44 @@ export class DashboardService {
   async getAdmitTrend(
     username: string,
     days = 30,
-    siteWide = false,
-  ): Promise<AdmitTrend[]> {
-    const user = await this.userRepo.findOne({
-      where: { user_name: username },
-    });
-    if (!user) return [];
+    siteMode = false,
+  ): Promise<{ date: string; cnt: number }[]> {
+    const params = [days, username, days];
 
-    const siteId = user.site_id;
-    const deptId = user.department_id;
-    const floorId = user.floor_id;
+    const query = `
+  WITH RECURSIVE dates AS (
+    SELECT CAST(CURDATE() - INTERVAL ? DAY AS DATE) AS d
+    UNION ALL
+    SELECT d + INTERVAL 1 DAY FROM dates WHERE d < CURDATE()
+  ),
+  in_daily AS (
+    SELECT DATE(hp.in_date) AS d, COUNT(*) AS cnt
+    FROM history_patient hp
+    JOIN patient p ON p.patient_id = hp.patient_id
+    JOIN bed b ON b.bed_id = p.bed_id
+    JOIN department_building db ON db.department_building_id = b.department_building_id
+    JOIN \`user\` u ON u.user_name = ?
+    JOIN building bl ON bl.building_id = db.building_id
+    WHERE hp.in_date >= CURDATE() - INTERVAL ? DAY
+      AND hp.in_date < CURDATE() + INTERVAL 1 DAY
+      ${
+        siteMode
+          ? `AND bl.site_id = u.site_id`
+          : `AND db.department_id = u.department_id 
+             AND db.floor_id = u.floor_id 
+             AND bl.site_id = u.site_id`
+      }
+    GROUP BY DATE(hp.in_date)
+  )
+  SELECT
+    d.d AS date,
+    COALESCE(i.cnt, 0) AS cnt
+  FROM dates d
+  LEFT JOIN in_daily i ON i.d = d.d
+  ORDER BY d.d;
+  `;
 
-    const queryRunner = this.dataSource.createQueryRunner();
-    await queryRunner.connect();
-
-    try {
-      const raw: { date: string; cnt: number }[] = await queryRunner.query(
-        `
-      WITH RECURSIVE dates AS (
-        SELECT CAST(CURDATE() - INTERVAL ? DAY AS DATE) AS d
-        UNION ALL
-        SELECT d + INTERVAL 1 DAY FROM dates WHERE d < CURDATE()
-      )
-      SELECT DATE_FORMAT(dates.d, '%Y-%m-%d') AS date,
-             COALESCE(t.cnt, 0) AS cnt
-      FROM dates
-      LEFT JOIN (
-        SELECT DATE(p.admitDate) AS d, COUNT(*) AS cnt
-        FROM patient p
-        WHERE p.admitDate >= CURDATE() - INTERVAL ? DAY
-          AND p.admitDate < CURDATE() + INTERVAL 1 DAY
-          ${siteWide ? 'AND p.site_id = ?' : 'AND p.site_id = ? AND p.department_id = ? AND p.floor_id = ?'}
-        GROUP BY DATE(p.admitDate)
-      ) AS t
-      ON t.d = dates.d
-      ORDER BY dates.d;
-      `,
-        siteWide ? [days, days, siteId] : [days, days, siteId, deptId, floorId],
-      );
-
-      return raw.map((r) => ({ date: r.date, cnt: Number(r.cnt) }));
-    } finally {
-      await queryRunner.release();
-    }
+    return this.dataSource.query(query, params);
   }
 
   async getPatientInOutTrend(
