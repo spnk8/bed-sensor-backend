@@ -1,0 +1,81 @@
+import { Controller, Get, Query } from '@nestjs/common';
+import { DashboardService } from './dashboard.service';
+import {
+  GenderRowDto,
+  AgeGroupRowDto,
+  AdmitTrendRowDto,
+} from './dto/dashboard.dto';
+
+@Controller('dashboard')
+export class DashboardController {
+  constructor(private readonly dashboardService: DashboardService) {}
+
+  @Get('stats')
+  async getStats(
+    @Query('username') username: string,
+    @Query('siteWide') siteWide?: string,
+  ) {
+    return this.dashboardService.getStats(username, siteWide === 'true');
+  }
+
+  @Get('charts/gender')
+  async getGender(
+    @Query('username') username: string,
+    @Query('siteWide') siteWide?: string,
+  ): Promise<GenderRowDto[]> {
+    return this.dashboardService.getGenderChart(username, siteWide === 'true');
+  }
+
+  @Get('charts/age-groups')
+  async getAgeGroups(
+    @Query('username') username: string,
+    @Query('siteWide') siteWide?: string,
+  ): Promise<AgeGroupRowDto[]> {
+    return this.dashboardService.getAgeGroups(username, siteWide === 'true');
+  }
+
+  @Get('charts/admit-trend')
+  async getAdmitTrend(
+    @Query('username') username: string,
+    @Query('days') days?: string,
+    @Query('siteWide') siteWide?: string,
+  ): Promise<AdmitTrendRowDto[]> {
+    return this.dashboardService.getAdmitTrend(
+      username,
+      Number(days) || 30,
+      siteWide === 'true',
+    );
+  }
+
+  @Get('charts/inout-trend')
+  async getInOutTrend(
+    @Query('username') username: string,
+    @Query('dept_building_id') deptBuildingId: number,
+    @Query('siteWide') siteWide?: string,
+  ) {
+    const rows = await this.dashboardService.getPatientInOutTrend(
+      username,
+      deptBuildingId,
+      siteWide === 'true',
+    );
+
+    const labels = rows.map((r) => r.day);
+    const series = {
+      Admit: rows.map((r) => Number(r.admits)),
+      Discharge: rows.map((r) => Number(r.discharges)),
+    };
+
+    return { labels, series };
+  }
+
+  @Get('charts/alert-trend')
+  async getNotificationAlertTrend(
+    @Query('username') username: string,
+    @Query('siteWide') siteWide?: string,
+  ) {
+    return this.dashboardService.getNotificationAlertTrend(
+      username,
+      siteWide === 'true',
+    );
+  }
+}

@@ -76,4 +76,9 @@ export class SensorsController {
   async findAvailableSensors() {
     return await this.sensorsService.findAvailableSensors();
   }
+
+  @Get('check/:mac')
+  async checkMac(@Param('mac') mac: string) {
+    return await this.sensorsService.checkMac(mac);
+  }
 }

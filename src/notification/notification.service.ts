@@ -311,11 +311,16 @@ export class NotificationService {
         sensor_type_name: 'Heart Rate',
         message: 'อัตราการเต้นของหัวใจสูงผิดปกติ',
         details: 'อัตราการเต้นของหัวใจ: 120 bpm (สูงกว่า 100 bpm)',
+>>>>>>>>> Temporary merge branch 2
         user_id: 1,
         room_id: 1,
         bed_id: 1,
         metadata: {
+<<<<<<<<< Temporary merge branch 1
+          alertType: "HIGH_HEART_RATE",
+=========
           alertType: 'HIGH_HEART_RATE',
+>>>>>>>>> Temporary merge branch 2
           sensorValue: 120,
           threshold: { threshold_high: 100 },
           department_id: department_id,
@@ -325,22 +330,39 @@ export class NotificationService {
       },
       {
         patient_id: 2,
+<<<<<<<<< Temporary merge branch 1
+        patient_name: "ทดสอบ ผู้ป่วย 2", 
+        sensor_type_id: 2,
+        sensor_type_name: "Position",
+        message: "ผู้ป่วยออกจากเตียง",
+        details: "ตำแหน่ง: OUT_OF_BED",
+=========
         patient_name: 'ทดสอบ ผู้ป่วย 2',
         sensor_type_id: 2,
         sensor_type_name: 'Position',
         message: 'ผู้ป่วยออกจากเตียง',
         details: 'ตำแหน่ง: OUT_OF_BED',
+>>>>>>>>> Temporary merge branch 2
         user_id: 1,
         room_id: 2,
         bed_id: 2,
         metadata: {
+<<<<<<<<< Temporary merge branch 1
+          alertType: "OUT_OF_BED",
+          sensorValue: "OUT_OF_BED",
+=========
           alertType: 'OUT_OF_BED',
           sensorValue: 'OUT_OF_BED',
+>>>>>>>>> Temporary merge branch 2
           department_id: department_id,
           timestamp: new Date(),
         },
         status: NotificationStatus.UNREAD,
+<<<<<<<<< Temporary merge branch 1
+      }
+=========
       },
+>>>>>>>>> Temporary merge branch 2
     ];
 
     // สร้าง test notifications
@@ -350,6 +372,11 @@ export class NotificationService {
       createdNotifications.push(notification);
     }
 
+<<<<<<<<< Temporary merge branch 1
+    console.log(`✅ [Backend] Created ${createdNotifications.length} test notifications`);
+    console.log(`📊 [Backend] Total notifications in memory now: ${this.notifications.length}`);
+    
+=========
     console.log(
       `✅ [Backend] Created ${createdNotifications.length} test notifications`,
     );
@@ -357,6 +384,7 @@ export class NotificationService {
       `📊 [Backend] Total notifications in memory now: ${this.notifications.length}`,
     );
 
+>>>>>>>>> Temporary merge branch 2
     return createdNotifications;
   }
 

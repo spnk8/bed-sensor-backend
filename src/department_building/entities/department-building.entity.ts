@@ -8,6 +8,7 @@ import {
   UpdateDateColumn,
   OneToMany,
 } from 'typeorm';
+import { Patient } from 'src/patient/entities/patient.entity';
 import { Department } from 'src/department/entities/department.entity';
 import { Building } from 'src/buildings/entities/building.entity';
 import { Floor } from 'src/floors/entities/floor.entity';
@@ -51,4 +52,7 @@ export class DepartmentBuilding {
 
   @OneToMany(() => Bed, (bed) => bed.departmentBuilding)
   beds: Bed[];
+
+  @OneToMany(() => Patient, (patient) => patient.department)
+  patients: Patient[];
 }

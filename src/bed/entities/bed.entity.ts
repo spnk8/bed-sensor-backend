@@ -3,8 +3,8 @@ import {
   PrimaryGeneratedColumn,
   Column,
   ManyToOne,
-  OneToMany,
   OneToOne,
+  OneToMany,
   JoinColumn,
   CreateDateColumn,
   UpdateDateColumn,
@@ -41,7 +41,6 @@ export class Bed {
   @OneToOne(() => Patient, (patient) => patient.bed, { eager: true })
   @JoinColumn({ name: 'patient_id' })
   patient: Patient;
-
   // One-to-Many relationships with new entities
   @OneToMany(() => BedAssignment, (assignment) => assignment.bed, {
     cascade: true,

@@ -69,10 +69,12 @@ export class PatientGateway implements OnGatewayInit {
   }
 
   // โหลดข้อมูล notification settings ล่วงหน้าสำหรับทุก patient
-  private async preloadNotificationSettings(patients: any[]): Promise<void> {
+  private async preloadNotificationSettings(
+    patients: Patient[],
+  ): Promise<void> {
     for (const patient of patients) {
       const patientId = patient.patient_id;
-
+      console.log(patientId, 'Loading');
       // โหลด notification settings สำหรับ sensor ทั้ง 3 ประเภท
       for (const sensorTypeId of [1, 2, 3]) {
         // Position, HeartRate, SpO2
