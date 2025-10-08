@@ -78,4 +78,12 @@ export class DashboardController {
       siteWide === 'true',
     );
   }
+
+  @Get('charts/avg-stay-trend')
+  async getAvgStayTrend(
+    @Query('username') username: string,
+    @Query('siteWide') siteWide?: string,
+  ) {
+    return this.dashboardService.getAvgStayTrend(username, siteWide === 'true');
+  }
 }

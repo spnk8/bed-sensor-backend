@@ -386,4 +386,49 @@ export class DashboardService {
   `;
     return this.dataSource.query(query, params);
   }
+
+  async getAvgStayTrend(username: string, siteWide = false) {
+    try {
+      const result = await this.dataSource.query(
+        `
+      SELECT 
+        DATE_FORMAT(hp.in_date, '%Y-%m') AS month,
+        ROUND(AVG(DATEDIFF(hp.out_date, hp.in_date)), 2) AS avg_stay_days
+      FROM history_patient hp
+      JOIN patient p ON p.patient_id = hp.patient_id
+      JOIN departments d ON d.department_id = p.department_id
+      JOIN department_building db ON db.department_id = d.department_id
+      JOIN building b ON b.building_id = db.building_id
+      JOIN sites s ON s.site_id = b.site_id
+      JOIN user u ON u.department_id = d.department_id
+      WHERE hp.out_date IS NOT NULL
+        AND (
+          u.user_name = ? 
+          OR (? = TRUE AND s.site_id = (
+            SELECT s2.site_id
+            FROM user u2
+            JOIN departments d2 ON d2.department_id = u2.department_id
+            JOIN department_building db2 ON db2.department_id = d2.department_id
+            JOIN building b2 ON b2.building_id = db2.building_id
+            JOIN sites s2 ON s2.site_id = b2.site_id
+            WHERE u2.user_name = ?
+            LIMIT 1
+          ))
+        )
+      GROUP BY DATE_FORMAT(hp.in_date, '%Y-%m')
+      ORDER BY month;
+      `,
+        [username, siteWide, username],
+      );
+
+      // ✅ ตรวจสอบผลลัพธ์ และจัดรูปแบบให้อ่านง่าย
+      return result.map((row: any) => ({
+        month: row.month,
+        avgStayDays: Number(row.avg_stay_days),
+      }));
+    } catch (error) {
+      console.error('Error fetching average stay trend:', error);
+      throw new Error('Failed to fetch average stay trend');
+    }
+  }
 }
