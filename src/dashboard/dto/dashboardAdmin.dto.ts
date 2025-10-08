@@ -109,3 +109,32 @@ export class NotificationSignalVolumeResponseDto {
   @ApiProperty({ enum: ['hour', 'day', 'month', 'year'], example: 'day' })
   granularity: 'hour' | 'day' | 'month' | 'year';
 }
+
+export class SensorUsageTrendSeriesDto {
+  @ApiProperty({ type: [Number], example: [2, 4, 3] })
+  Installations: number[];
+
+  @ApiProperty({ type: [Number], example: [1, 2, 2] })
+  Maintenances: number[];
+
+  @ApiProperty({ type: [Number], example: [0, 1, 1] })
+  Issues: number[];
+}
+
+export class SensorUsageTrendResponseDto {
+  @ApiProperty({ type: [String], example: ['2025-08', '2025-09', '2025-10'] })
+  labels: string[];
+
+  @ApiProperty({ type: SensorUsageTrendSeriesDto })
+  series: SensorUsageTrendSeriesDto;
+
+  @ApiProperty({
+    type: 'object',
+    additionalProperties: { type: 'number' },
+    example: { Installations: 12, Maintenances: 5, Issues: 3 },
+  })
+  totals: Record<string, number>;
+
+  @ApiProperty({ example: 12, description: 'จำนวนเดือนที่รวมอยู่ในการคำนวณ' })
+  months: number;
+}

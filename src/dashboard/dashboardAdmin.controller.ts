@@ -6,6 +6,7 @@ import {
   NotificationChartResponseDto,
   NotificationCategoryComparisonResponseDto,
   NotificationSignalVolumeResponseDto,
+  SensorUsageTrendResponseDto,
 } from './dto/dashboardAdmin.dto';
 import { ApiOkResponse, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 
@@ -116,6 +117,37 @@ export class AdminDashboardController {
         granularity === 'year'
           ? granularity
           : undefined,
+    });
+  }
+
+  @Get('sensors/usage-trend')
+  @ApiOperation({ summary: 'แนวโน้มการใช้งานเซ็นเซอร์ (ติดตั้ง/ซ่อมบำรุง/ปัญหา)' })
+  @ApiQuery({
+    name: 'months',
+    required: false,
+    description: 'จำนวนเดือนย้อนหลัง (ค่าเริ่มต้น 12, สูงสุด 24)',
+  })
+  @ApiQuery({
+    name: 'dept_building_id',
+    required: false,
+    description: 'กรองตามอาคาร/แผนก',
+  })
+  @ApiOkResponse({ type: SensorUsageTrendResponseDto })
+  async getSensorUsageTrend(
+    @Query('months') months?: string,
+    @Query('dept_building_id') deptBuildingId?: string,
+  ) {
+    const parsedMonths = months ? Number(months) : undefined;
+    const parsedDeptId = deptBuildingId ? Number(deptBuildingId) : undefined;
+
+    const validMonths =
+      parsedMonths && !Number.isNaN(parsedMonths) ? parsedMonths : undefined;
+    const validDeptId =
+      parsedDeptId && !Number.isNaN(parsedDeptId) ? parsedDeptId : undefined;
+
+    return await this.dashboardService.getSensorUsageTrend({
+      months: validMonths,
+      deptBuildingId: validDeptId,
     });
   }
 }

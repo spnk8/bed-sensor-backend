@@ -1,10 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { InjectRepository, InjectDataSource } from '@nestjs/typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { Sensor } from 'src/sensor/entities/sensor.entity';
 import { User } from 'src/user/entities/user.entity';
 import { Patient } from 'src/patient/entities/patient.entity';
 import { HistoryNotification } from 'src/history_notification/entities/history_notification.entity';
+import { BedSensorStatus } from 'src/bed/entities/bed-sensor.entity';
 
 function normalizeType(raw: string | null | undefined): string {
   const k = (raw ?? '').trim().toLowerCase();
@@ -27,6 +28,8 @@ export class AdminDashboardService {
     private readonly hnRepo: Repository<HistoryNotification>,
     @InjectRepository(Patient)
     private readonly patientRepo: Repository<Patient>,
+    @InjectDataSource()
+    private readonly dataSource: DataSource,
   ) {}
 
   async getStats() {
@@ -469,5 +472,106 @@ export class AdminDashboardService {
         granularity: options?.granularity ?? 'day',
       };
     }
+  }
+
+  async getSensorUsageTrend(options?: {
+    months?: number;
+    deptBuildingId?: number;
+  }) {
+    const monthsRaw = options?.months ?? 12;
+    const months = Math.min(Math.max(monthsRaw, 1), 24);
+    const deptBuildingId =
+      options?.deptBuildingId && options.deptBuildingId > 0
+        ? options.deptBuildingId
+        : null;
+
+    const deptFilter = deptBuildingId ? ' AND b.department_building_id = ?' : '';
+
+    const sql = `
+      WITH RECURSIVE month_series AS (
+        SELECT DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL ? - 1 MONTH), '%Y-%m-01') AS month_start
+        UNION ALL
+        SELECT DATE_ADD(month_start, INTERVAL 1 MONTH)
+        FROM month_series
+        WHERE month_start < DATE_FORMAT(CURDATE(), '%Y-%m-01')
+      )
+      SELECT
+        DATE_FORMAT(ms.month_start, '%Y-%m') AS label,
+        COALESCE(installs.cnt, 0) AS installations,
+        COALESCE(maint.cnt, 0) AS maintenances,
+        COALESCE(issues.cnt, 0) AS issues
+      FROM month_series ms
+      LEFT JOIN (
+        SELECT DATE_FORMAT(bs.installation_date, '%Y-%m') AS bucket, COUNT(*) AS cnt
+        FROM bed_sensors bs
+        JOIN bed b ON b.bed_id = bs.bed_id
+        WHERE bs.installation_date IS NOT NULL
+          AND bs.installation_date >= DATE_SUB(CURDATE(), INTERVAL ? MONTH)
+          ${deptFilter}
+        GROUP BY bucket
+      ) installs ON installs.bucket = DATE_FORMAT(ms.month_start, '%Y-%m')
+      LEFT JOIN (
+        SELECT DATE_FORMAT(bs.last_maintenance, '%Y-%m') AS bucket, COUNT(*) AS cnt
+        FROM bed_sensors bs
+        JOIN bed b ON b.bed_id = bs.bed_id
+        WHERE bs.last_maintenance IS NOT NULL
+          AND bs.last_maintenance >= DATE_SUB(CURDATE(), INTERVAL ? MONTH)
+          ${deptFilter}
+        GROUP BY bucket
+      ) maint ON maint.bucket = DATE_FORMAT(ms.month_start, '%Y-%m')
+      LEFT JOIN (
+        SELECT DATE_FORMAT(bs.updated_at, '%Y-%m') AS bucket, COUNT(*) AS cnt
+        FROM bed_sensors bs
+        JOIN bed b ON b.bed_id = bs.bed_id
+        WHERE bs.updated_at IS NOT NULL
+          AND bs.updated_at >= DATE_SUB(CURDATE(), INTERVAL ? MONTH)
+          AND bs.status IN (?, ?, ?)
+          ${deptFilter}
+        GROUP BY bucket
+      ) issues ON issues.bucket = DATE_FORMAT(ms.month_start, '%Y-%m')
+      ORDER BY ms.month_start;
+    `;
+
+    const params: Array<number | string> = [months];
+
+    const pushSubQueryParams = () => {
+      params.push(months);
+      if (deptBuildingId) params.push(deptBuildingId);
+    };
+
+    pushSubQueryParams(); // installations
+    pushSubQueryParams(); // maintenance
+    params.push(months);
+    params.push(
+      BedSensorStatus.INACTIVE,
+      BedSensorStatus.MAINTENANCE,
+      BedSensorStatus.ERROR,
+    );
+    if (deptBuildingId) params.push(deptBuildingId);
+
+    const rows = await this.dataSource.query<
+      {
+        label: string;
+        installations: string;
+        maintenances: string;
+        issues: string;
+      }[]
+    >(sql, params);
+
+    const labels = rows.map((r) => r.label);
+
+    const series = {
+      Installations: rows.map((r) => Number(r.installations ?? 0)),
+      Maintenances: rows.map((r) => Number(r.maintenances ?? 0)),
+      Issues: rows.map((r) => Number(r.issues ?? 0)),
+    };
+
+    const totals = {
+      Installations: series.Installations.reduce((a, b) => a + b, 0),
+      Maintenances: series.Maintenances.reduce((a, b) => a + b, 0),
+      Issues: series.Issues.reduce((a, b) => a + b, 0),
+    };
+
+    return { labels, series, totals, months };
   }
 }
