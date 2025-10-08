@@ -31,7 +31,13 @@ export class AdminDashboardService {
 
   async getStats() {
     try {
-      const [totalSensors, sensorsOnline, usersCount, patientCount] =
+      const [
+        totalSensors,
+        sensorsOnline,
+        usersCount,
+        patientCount,
+        notificationsCount,
+      ] =
         await Promise.all([
           this.sensorRepo.count(),
           this.sensorRepo
@@ -40,6 +46,7 @@ export class AdminDashboardService {
             .getCount(),
           this.userRepo.count(),
           this.patientRepo.count(),
+          this.hnRepo.count(),
         ]);
 
       return {
@@ -47,6 +54,7 @@ export class AdminDashboardService {
         sensorsOnline,
         totalSensors,
         usersCount,
+        notificationsCount,
       };
     } catch (e) {
       // กันพังและส่ง 0 แทน
@@ -55,6 +63,7 @@ export class AdminDashboardService {
         sensorsOnline: 0,
         totalSensors: 0,
         usersCount: 0,
+        notificationsCount: 0,
       };
     }
   }
@@ -163,6 +172,302 @@ export class AdminDashboardService {
       return { labels, series };
     } catch {
       return { labels: [], series: {} };
+    }
+  }
+
+  private formatDateOnly(date: Date): string {
+    const year = date.getFullYear();
+    const month = `${date.getMonth() + 1}`.padStart(2, '0');
+    const day = `${date.getDate()}`.padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  private formatHourBucket(date: Date): string {
+    const year = date.getFullYear();
+    const month = `${date.getMonth() + 1}`.padStart(2, '0');
+    const day = `${date.getDate()}`.padStart(2, '0');
+    const hour = `${date.getHours()}`.padStart(2, '0');
+    return `${year}-${month}-${day} ${hour}:00`;
+  }
+
+  private formatMonthBucket(date: Date): string {
+    const year = date.getFullYear();
+    const month = `${date.getMonth() + 1}`.padStart(2, '0');
+    return `${year}-${month}`;
+  }
+
+  private formatYearBucket(date: Date): string {
+    return `${date.getFullYear()}`;
+  }
+
+  private determineSignalGranularity(
+    start: Date,
+    end: Date,
+  ): 'day' | 'month' | 'year' {
+    const diffMs = end.getTime() - start.getTime();
+    const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    const monthsDiff =
+      (end.getFullYear() - start.getFullYear()) * 12 +
+      (end.getMonth() - start.getMonth());
+
+    let granularity: 'day' | 'month' | 'year' = 'day';
+    if (diffDays > 30) {
+      granularity = 'month';
+    }
+    if (monthsDiff > 12) {
+      granularity = 'year';
+    }
+
+    return granularity;
+  }
+
+  private buildSignalLabels(
+    start: Date,
+    end: Date,
+    granularity: 'hour' | 'day' | 'month' | 'year',
+  ): string[] {
+    const labels: string[] = [];
+    if (granularity === 'hour') {
+      for (
+        let cursor = new Date(start);
+        cursor < end;
+        cursor.setHours(cursor.getHours() + 1)
+      ) {
+        labels.push(this.formatHourBucket(cursor));
+      }
+      return labels;
+    }
+
+    if (granularity === 'day') {
+      for (
+        let cursor = new Date(start);
+        cursor < end;
+        cursor.setDate(cursor.getDate() + 1)
+      ) {
+        labels.push(this.formatDateOnly(cursor));
+      }
+      return labels;
+    }
+
+    if (granularity === 'month') {
+      const cursor = new Date(start);
+      cursor.setDate(1);
+      while (cursor < end) {
+        labels.push(this.formatMonthBucket(cursor));
+        cursor.setMonth(cursor.getMonth() + 1);
+      }
+      return labels;
+    }
+
+    const cursor = new Date(start);
+    cursor.setMonth(0, 1);
+    while (cursor < end) {
+      labels.push(this.formatYearBucket(cursor));
+      cursor.setFullYear(cursor.getFullYear() + 1);
+    }
+    return labels;
+  }
+
+  async getNotificationCategoryComparison(options?: {
+    deptBuildingId?: number;
+    startDate?: string;
+    endDate?: string;
+  }) {
+    const now = new Date();
+    const past = new Date(now);
+    past.setDate(now.getDate() - 7);
+    const defaultStart = this.formatDateOnly(past);
+
+    const startDate = options?.startDate || defaultStart;
+    const endDate =
+      options?.endDate ||
+      this.formatDateOnly(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+
+    try {
+      const qb = this.hnRepo
+        .createQueryBuilder('hn')
+        .select(
+          `CASE
+            WHEN hn.Noti_desc LIKE :disconnectPattern THEN 'Disconnect'
+            WHEN hn.Noti_type IS NOT NULL AND TRIM(hn.Noti_type) <> '' THEN hn.Noti_type
+            ELSE 'Other'
+          END`,
+          'noti_category',
+        )
+        .addSelect('COUNT(*)', 'alerts')
+        .innerJoin(Patient, 'p', 'p.patient_id = hn.Patient_Id')
+        .innerJoin('bed', 'b', 'b.bed_id = p.bed_id')
+        .innerJoin(
+          'department_building',
+          'db',
+          'db.department_building_id = b.department_building_id',
+        )
+        .where('hn.Noti_time >= :startDate', { startDate })
+        .andWhere('hn.Noti_time < :endDate', { endDate })
+        .setParameter('disconnectPattern', '%หลุดการเชื่อมต่อ%');
+
+      if (options?.deptBuildingId && options.deptBuildingId > 0) {
+        qb.andWhere('db.department_building_id = :deptBuildingId', {
+          deptBuildingId: options.deptBuildingId,
+        });
+      }
+
+      const rows = await qb
+        .groupBy('noti_category')
+        .orderBy('alerts', 'DESC')
+        .getRawMany<{ noti_category: string | null; alerts: string }>();
+
+      const labels: string[] = [];
+      const values: number[] = [];
+      let total = 0;
+
+      for (const row of rows) {
+        const label = normalizeType(row.noti_category ?? 'Other');
+        const count = Number(row.alerts ?? 0);
+        labels.push(label);
+        values.push(count);
+        total += count;
+      }
+
+      return { labels, values, total, startDate, endDate };
+    } catch {
+      return { labels: [], values: [], total: 0, startDate, endDate };
+    }
+  }
+
+  async getNotificationSignalVolume(options?: {
+    deptBuildingId?: number;
+    startDate?: string;
+    endDate?: string;
+    granularity?: 'hour' | 'day' | 'month' | 'year';
+  }) {
+    const now = new Date();
+    const past = new Date(now);
+    past.setDate(now.getDate() - 7);
+    const defaultStart = this.formatDateOnly(past);
+    const defaultEnd = this.formatDateOnly(
+      new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1),
+    );
+
+    const startDate = options?.startDate || defaultStart;
+    const endDate = options?.endDate || defaultEnd;
+
+    try {
+      const startObj = new Date(`${startDate}T00:00:00`);
+      const endObj = new Date(`${endDate}T00:00:00`);
+      const allowedGranularities = new Set([
+        'hour',
+        'day',
+        'month',
+        'year',
+      ]);
+
+      let granularity: 'hour' | 'day' | 'month' | 'year';
+      if (options?.granularity && allowedGranularities.has(options.granularity)) {
+        granularity = options.granularity;
+      } else {
+        granularity = this.determineSignalGranularity(startObj, endObj);
+      }
+
+      const sqlFormatMap: Record<'hour' | 'day' | 'month' | 'year', string> = {
+        hour: '%Y-%m-%d %H:00',
+        day: '%Y-%m-%d',
+        month: '%Y-%m',
+        year: '%Y',
+      };
+      const sqlFormat = sqlFormatMap[granularity];
+
+      const qb = this.hnRepo
+        .createQueryBuilder('hn')
+        .select(`DATE_FORMAT(hn.Noti_time, '${sqlFormat}')`, 'bucket')
+        .addSelect('hn.Noti_type', 'noti_type')
+        .addSelect('COUNT(*)', 'cnt')
+        .innerJoin(Patient, 'p', 'p.patient_id = hn.Patient_Id')
+        .innerJoin('bed', 'b', 'b.bed_id = p.bed_id')
+        .innerJoin(
+          'department_building',
+          'db',
+          'db.department_building_id = b.department_building_id',
+        )
+        .where('hn.Noti_time >= :startDate', { startDate })
+        .andWhere('hn.Noti_time < :endDate', { endDate });
+
+      if (options?.deptBuildingId && options.deptBuildingId > 0) {
+        qb.andWhere('db.department_building_id = :deptBuildingId', {
+          deptBuildingId: options.deptBuildingId,
+        });
+      }
+
+      const rows = await qb
+        .groupBy('bucket')
+        .addGroupBy('noti_type')
+        .orderBy('bucket', 'ASC')
+        .getRawMany<{ bucket: string; noti_type: string | null; cnt: string }>();
+
+      const primaryTypes = ['HeartRate', 'SpO2', 'BedSensor'] as const;
+      const fallbackType = 'Other';
+
+      const observedTypes = new Set<string>();
+      for (const row of rows) {
+        const normalized = normalizeType(row.noti_type);
+        if (primaryTypes.includes(normalized as (typeof primaryTypes)[number])) {
+          observedTypes.add(normalized);
+        } else {
+          observedTypes.add(fallbackType);
+        }
+      }
+
+      const labels = this.buildSignalLabels(startObj, endObj, granularity);
+
+      const types = Array.from(
+        new Set<string>([...primaryTypes, ...Array.from(observedTypes.values())]),
+      );
+
+      const series: Record<string, number[]> = {};
+      const totals: Record<string, number> = {};
+
+      for (const type of types) {
+        series[type] = Array(labels.length).fill(0);
+        totals[type] = 0;
+      }
+
+      const labelIndex = new Map(labels.map((label, idx) => [label, idx]));
+      for (const row of rows) {
+        const targetLabel = row.bucket;
+        const idx = labelIndex.get(targetLabel);
+        if (idx === undefined) continue;
+        const normalized = normalizeType(row.noti_type);
+        const type = primaryTypes.includes(
+          normalized as (typeof primaryTypes)[number],
+        )
+          ? normalized
+          : fallbackType;
+        const cnt = Number(row.cnt ?? 0);
+        series[type][idx] += cnt;
+        totals[type] = (totals[type] ?? 0) + cnt;
+      }
+
+      // Trim series types that remain empty and not in primary set
+      for (const type of Object.keys(series)) {
+        if (!primaryTypes.includes(type as (typeof primaryTypes)[number])) {
+          const sum = series[type].reduce((a, b) => a + b, 0);
+          if (sum === 0) {
+            delete series[type];
+            delete totals[type];
+          }
+        }
+      }
+
+      return { labels, series, totals, startDate, endDate, granularity };
+    } catch {
+      return {
+        labels: [],
+        series: {},
+        totals: {},
+        startDate,
+        endDate,
+        granularity: options?.granularity ?? 'day',
+      };
     }
   }
 }

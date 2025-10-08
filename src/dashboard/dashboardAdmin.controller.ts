@@ -26,4 +26,46 @@ export class AdminDashboardController {
     const d = days ?? 30;
     return await this.dashboardService.getNotificationsPerHour(d);
   }
+
+  @Get('notifications/categories')
+  async getNotificationCategoryComparison(
+    @Query('dept_building_id') deptBuildingId?: string,
+    @Query('start_date') startDate?: string,
+    @Query('end_date') endDate?: string,
+  ) {
+    const parsedDeptId = deptBuildingId ? Number(deptBuildingId) : undefined;
+    const validDeptId =
+      parsedDeptId && !Number.isNaN(parsedDeptId) ? parsedDeptId : undefined;
+
+    return await this.dashboardService.getNotificationCategoryComparison({
+      deptBuildingId: validDeptId,
+      startDate,
+      endDate,
+    });
+  }
+
+  @Get('notifications/signals')
+  async getNotificationSignalVolume(
+    @Query('dept_building_id') deptBuildingId?: string,
+    @Query('start_date') startDate?: string,
+    @Query('end_date') endDate?: string,
+    @Query('granularity') granularity?: string,
+  ) {
+    const parsedDeptId = deptBuildingId ? Number(deptBuildingId) : undefined;
+    const validDeptId =
+      parsedDeptId && !Number.isNaN(parsedDeptId) ? parsedDeptId : undefined;
+
+    return await this.dashboardService.getNotificationSignalVolume({
+      deptBuildingId: validDeptId,
+      startDate,
+      endDate,
+      granularity:
+        granularity === 'hour' ||
+        granularity === 'day' ||
+        granularity === 'month' ||
+        granularity === 'year'
+          ? granularity
+          : undefined,
+    });
+  }
 }

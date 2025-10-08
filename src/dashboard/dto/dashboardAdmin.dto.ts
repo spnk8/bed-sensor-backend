@@ -1,7 +1,9 @@
 export class AdminStatsDto {
-  onlineSensors: number;
+  patientCount: number;
+  sensorsOnline: number;
   totalSensors: number;
-  totalUsers: number;
+  usersCount: number;
+  notificationsCount: number;
 }
 
 export class SensorStatusDto {
@@ -19,4 +21,21 @@ export class NotificationTrendDto {
   hour: string;
   noti_type: string;
   cnt: number;
+}
+
+export class NotificationCategoryComparisonResponseDto {
+  labels: string[];
+  values: number[];
+  total: number;
+  startDate: string;
+  endDate: string;
+}
+
+export class NotificationSignalVolumeResponseDto {
+  labels: string[];
+  series: Record<string, number[]>;
+  totals: Record<string, number>;
+  startDate: string;
+  endDate: string;
+  granularity: 'hour' | 'day' | 'month' | 'year';
 }
