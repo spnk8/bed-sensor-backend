@@ -10,6 +10,7 @@ import { Injectable } from '@nestjs/common';
 import { PatientService } from './patient.service';
 import { MqttService } from '../mqtt/mqtt.service';
 import { NotificationService } from '../notification/notification.service';
+import { Patient } from './entities/patient.entity';
 
 @WebSocketGateway({ cors: { origin: '*', credentials: false } })
 @Injectable()
