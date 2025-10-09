@@ -41,7 +41,10 @@ export class AgeGroupRowDto {
 
 // Admit Trend
 export class AdmitTrendRowDto {
-  @ApiProperty({ example: '2025-10-01', description: 'วันที่ในรูปแบบ YYYY-MM-DD' })
+  @ApiProperty({
+    example: '2025-10-01',
+    description: 'วันที่ในรูปแบบ YYYY-MM-DD',
+  })
   date: string; // YYYY-MM-DD
 
   @ApiProperty({ example: 7 })

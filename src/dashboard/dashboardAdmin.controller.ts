@@ -8,7 +8,12 @@ import {
   NotificationSignalVolumeResponseDto,
   SensorUsageTrendResponseDto,
 } from './dto/dashboardAdmin.dto';
-import { ApiOkResponse, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
+import {
+  ApiOkResponse,
+  ApiOperation,
+  ApiQuery,
+  ApiTags,
+} from '@nestjs/swagger';
 
 @Controller('admin-dashboard')
 @ApiTags('Admin Dashboard')
@@ -121,7 +126,9 @@ export class AdminDashboardController {
   }
 
   @Get('sensors/usage-trend')
-  @ApiOperation({ summary: 'แนวโน้มการใช้งานเซ็นเซอร์ (ติดตั้ง/ซ่อมบำรุง/ปัญหา)' })
+  @ApiOperation({
+    summary: 'แนวโน้มการใช้งานเซ็นเซอร์ (ติดตั้ง/ซ่อมบำรุง/ปัญหา)',
+  })
   @ApiQuery({
     name: 'months',
     required: false,

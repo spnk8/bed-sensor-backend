@@ -40,17 +40,16 @@ export class AdminDashboardService {
         usersCount,
         patientCount,
         notificationsCount,
-      ] =
-        await Promise.all([
-          this.sensorRepo.count(),
-          this.sensorRepo
-            .createQueryBuilder('s')
-            .where('s.bed_id IS NOT NULL')
-            .getCount(),
-          this.userRepo.count(),
-          this.patientRepo.count(),
-          this.hnRepo.count(),
-        ]);
+      ] = await Promise.all([
+        this.sensorRepo.count(),
+        this.sensorRepo
+          .createQueryBuilder('s')
+          .where('s.bed_id IS NOT NULL')
+          .getCount(),
+        this.userRepo.count(),
+        this.patientRepo.count(),
+        this.hnRepo.count(),
+      ]);
 
       return {
         patientCount,
@@ -284,7 +283,9 @@ export class AdminDashboardService {
     const startDate = options?.startDate || defaultStart;
     const endDate =
       options?.endDate ||
-      this.formatDateOnly(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+      this.formatDateOnly(
+        new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1),
+      );
 
     try {
       const qb = this.hnRepo
@@ -358,15 +359,13 @@ export class AdminDashboardService {
     try {
       const startObj = new Date(`${startDate}T00:00:00`);
       const endObj = new Date(`${endDate}T00:00:00`);
-      const allowedGranularities = new Set([
-        'hour',
-        'day',
-        'month',
-        'year',
-      ]);
+      const allowedGranularities = new Set(['hour', 'day', 'month', 'year']);
 
       let granularity: 'hour' | 'day' | 'month' | 'year';
-      if (options?.granularity && allowedGranularities.has(options.granularity)) {
+      if (
+        options?.granularity &&
+        allowedGranularities.has(options.granularity)
+      ) {
         granularity = options.granularity;
       } else {
         granularity = this.determineSignalGranularity(startObj, endObj);
@@ -405,7 +404,11 @@ export class AdminDashboardService {
         .groupBy('bucket')
         .addGroupBy('noti_type')
         .orderBy('bucket', 'ASC')
-        .getRawMany<{ bucket: string; noti_type: string | null; cnt: string }>();
+        .getRawMany<{
+          bucket: string;
+          noti_type: string | null;
+          cnt: string;
+        }>();
 
       const primaryTypes = ['HeartRate', 'SpO2', 'BedSensor'] as const;
       const fallbackType = 'Other';
@@ -413,7 +416,9 @@ export class AdminDashboardService {
       const observedTypes = new Set<string>();
       for (const row of rows) {
         const normalized = normalizeType(row.noti_type);
-        if (primaryTypes.includes(normalized as (typeof primaryTypes)[number])) {
+        if (
+          primaryTypes.includes(normalized as (typeof primaryTypes)[number])
+        ) {
           observedTypes.add(normalized);
         } else {
           observedTypes.add(fallbackType);
@@ -423,7 +428,10 @@ export class AdminDashboardService {
       const labels = this.buildSignalLabels(startObj, endObj, granularity);
 
       const types = Array.from(
-        new Set<string>([...primaryTypes, ...Array.from(observedTypes.values())]),
+        new Set<string>([
+          ...primaryTypes,
+          ...Array.from(observedTypes.values()),
+        ]),
       );
 
       const series: Record<string, number[]> = {};
@@ -485,7 +493,9 @@ export class AdminDashboardService {
         ? options.deptBuildingId
         : null;
 
-    const deptFilter = deptBuildingId ? ' AND b.department_building_id = ?' : '';
+    const deptFilter = deptBuildingId
+      ? ' AND b.department_building_id = ?'
+      : '';
 
     const sql = `
       WITH RECURSIVE month_series AS (
