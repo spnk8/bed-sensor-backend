@@ -12,7 +12,7 @@ export class BuildingService {
     private readonly buildingRepository: Repository<Building>,
   ) {}
 
-  create(dto: CreateBuildingDto) {
+  async create(dto: CreateBuildingDto) {
     const building = this.buildingRepository.create(dto);
     return this.buildingRepository.save(building);
   }

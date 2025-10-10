@@ -25,8 +25,11 @@ export class DepartmentBuilding {
   @Column()
   building_id: number;
 
-  @Column()
-  floor_id: number;
+  @Column({ type: 'int', nullable: true })
+  floor_id: number | null;
+
+  @Column({ type: 'int', nullable: true })
+  floor_number: number | null;
 
   @CreateDateColumn()
   created_at: Date;
@@ -46,7 +49,7 @@ export class DepartmentBuilding {
   @JoinColumn({ name: 'building_id' })
   building: Building;
 
-  @ManyToOne(() => Floor, (floor) => floor.departmentBuildings, { eager: true })
+  @ManyToOne(() => Floor, (floor) => floor.departmentBuildings, { eager: false })
   @JoinColumn({ name: 'floor_id' })
   floor: Floor;
 

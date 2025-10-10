@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsNumber } from 'class-validator';
+import { IsString, IsNumber, IsOptional } from 'class-validator';
 
 export class CreateBuildingDto {
   @ApiProperty({ example: 'อาคารผู้ป่วยใน' })
@@ -21,4 +21,9 @@ export class CreateBuildingDto {
   @ApiProperty({ example: 10 })
   @IsNumber()
   global_id: number;
+
+  @ApiProperty({ example: 5, description: 'จำนวนชั้นของอาคาร' })
+  @IsOptional()
+  @IsNumber()
+  floor_count?: number;
 }

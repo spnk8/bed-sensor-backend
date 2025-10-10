@@ -35,7 +35,7 @@ export class DashboardService {
       siteId: user.site_id,
       departmentId:
         !siteWide && user.department_id ? user.department_id : undefined,
-      floorId: !siteWide && user.floor_id ? user.floor_id : undefined,
+      floorId: undefined, // ปิดการกรองตาม floor เพราะระบบใช้ floor_number แทน floor_id แล้ว
       buildingId: !siteWide && user.build_id ? user.build_id : undefined,
     };
   }
@@ -130,7 +130,7 @@ export class DashboardService {
       });
     }
     if (scope.floorId) {
-      totalBedsQuery.andWhere('db.floor_id = :floorId', {
+      totalBedsQuery.andWhere('db.floor_number = :floorId', {
         floorId: scope.floorId,
       });
     }
@@ -156,7 +156,7 @@ export class DashboardService {
       });
     }
     if (scope.floorId) {
-      occupiedBedsQuery.andWhere('db.floor_id = :floorId', {
+      occupiedBedsQuery.andWhere('db.floor_number = :floorId', {
         floorId: scope.floorId,
       });
     }
@@ -356,7 +356,7 @@ export class DashboardService {
       where: { user_name: username },
     });
     if (!user) {
-      return { labels: [], series: { Admit: [], Discharge: [] } };
+      return [];
     }
 
     const scope = this.buildScope(user, siteMode);
@@ -375,16 +375,16 @@ export class DashboardService {
 
     if (!siteMode && deptBuildingId > 0) {
       const deptRows = await this.dataSource.query<
-        { department_id: number; floor_id: number | null }[]
+        { department_id: number; floor_number: number | null }[]
       >(
-        `SELECT department_id, floor_id
+        `SELECT department_id, floor_number
          FROM department_building
          WHERE department_building_id = ?
          LIMIT 1`,
         [deptBuildingId],
       );
       if (!deptRows.length) {
-        return { labels: [], series: { Admit: [], Discharge: [] } };
+        return [];
       }
       const targetDept = deptRows[0];
 
@@ -393,9 +393,9 @@ export class DashboardService {
         'OR (db.department_building_id IS NULL AND p.department_id = ?',
       ];
       sharedParams.push(deptBuildingId, targetDept.department_id);
-      if (targetDept.floor_id !== null) {
-        deptConditionParts.push('AND p.floor_id = ?');
-        sharedParams.push(targetDept.floor_id);
+      if (targetDept.floor_number !== null) {
+        deptConditionParts.push('AND p.floor_number = ?');
+        sharedParams.push(targetDept.floor_number);
       }
       deptConditionParts.push(')');
       const deptCondition = deptConditionParts.join(' ');

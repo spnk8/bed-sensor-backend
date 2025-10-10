@@ -16,6 +16,10 @@ export class DepartmentMappingDto {
   @IsOptional()
   @IsInt()
   floor_id?: number | null;
+
+  @IsOptional()
+  @IsInt()
+  floor_number?: number | null;
 }
 
 export class CreateDepartmentDto {
