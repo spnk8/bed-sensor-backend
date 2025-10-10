@@ -99,13 +99,21 @@ export class PatientService {
     console.log(
       '🔍 [Backend] Searching patients for department_id:',
       department_id,
+      'Type:',
+      typeof department_id,
     );
 
-    // ✅ ใช้ find() แบบง่ายๆ พร้อมกับ bed_id filter
-    const patients = await this.patientsRepository.find({
-      where: { department_id, status: 1 },
-      relations: ['bed', 'department'], // ดึงเฉพาะ relation ที่จำเป็น
-    });
+    // ✅ แปลง string เป็น number ก่อนเสมอ
+    const deptId = Number(department_id);
+    
+    // ✅ Query ด้วย QueryBuilder แทน find() เพื่อให้แน่ใจว่า WHERE ทำงาน
+    const patients = await this.patientsRepository
+      .createQueryBuilder('patient')
+      .leftJoinAndSelect('patient.bed', 'bed')
+      .leftJoinAndSelect('patient.department', 'department')
+      .where('patient.department_id = :deptId', { deptId })
+      .andWhere('patient.status = :status', { status: 1 })
+      .getMany();
 
     console.log(
       `📊 [Backend] Found ${patients.length} patients for department ${department_id}`,

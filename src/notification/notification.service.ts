@@ -444,14 +444,65 @@ export class NotificationService {
     );
 
     // ตรวจสอบ notification setting ของ patient และ sensor type นี้
-    const setting =
+    let setting =
       await this.notificationSettingService.findByPatientAndSensorType(
         patient_id,
         sensor_type_id,
       );
 
-    // ถ้าไม่มี setting หรือ setting ปิดการแจ้งเตือน (!enabled) ไม่สร้าง notification
+    // ✅ ถ้าไม่มี setting ให้สร้างแบบ default อัตโนมัติ (สำหรับ patient เก่าที่ยังไม่มี settings)
+    if (!setting) {
+      console.log(
+        `⚠️ [Backend] No notification setting found for patient ${patient_id}, sensor ${sensor_type_id} - Creating default settings`,
+      );
+      try {
+        // สร้าง default config ตาม sensor type
+        const getDefaultConfig = (sensorTypeId: number) => {
+          switch (sensorTypeId) {
+            case 1: // BedSensor
+              return { alert_positions: [3, 4, 5] };
+            case 2: // HeartRate
+              return { threshold_low: 60, threshold_high: 100 };
+            case 3: // SpO2
+              return { threshold_low: 90 };
+            default:
+              return { threshold: { min: 0, max: 100 } };
+          }
+        };
+
+        // สร้าง setting ใหม่
+        await this.notificationSettingService.create({
+          patient_id,
+          sensor_type_id,
+          enabled: true,
+          config: getDefaultConfig(sensor_type_id),
+        });
+
+        // ดึง setting ที่สร้างใหม่กลับมา
+        setting =
+          await this.notificationSettingService.findByPatientAndSensorType(
+            patient_id,
+            sensor_type_id,
+          );
+        console.log(`✅ [Backend] Created default setting: ${setting?.id}`);
+      } catch (error) {
+        console.error(
+          `❌ [Backend] Failed to create default setting:`,
+          error,
+        );
+        return null;
+      }
+    }
+
+    // ถ้า setting ปิดการแจ้งเตือน (!enabled) ไม่สร้าง notification
     if (!setting || !setting.enabled) {
+      console.log(
+        `⚠️ [Backend] Cannot create notification for patient ${patient_id}, sensor ${sensor_type_id} - Setting disabled:`,
+        {
+          settingExists: !!setting,
+          enabled: setting?.enabled,
+        },
+      );
       return null;
     }
 
@@ -474,9 +525,18 @@ export class NotificationService {
     if (!finalBedId) {
       console.log(
         `❌ [Backend] Cannot create notification - missing bed_id for patient ${patient_id}`,
+        {
+          patient_name: patient_name,
+          sensor_type_id,
+          sensor_type_name,
+        },
       );
       return null;
     }
+
+    console.log(
+      `✅ [Backend] All checks passed - Creating notification for patient ${patient_id} (${patient_name}), bed ${finalBedId}, sensor ${sensor_type_name}`,
+    );
 
     // ตรวจสอบเงื่อนไขตาม setting
     console.log(`🔍 [Backend] About to call shouldCreateNotification with:`, {
@@ -542,7 +602,7 @@ export class NotificationService {
       sensor_type_name,
       message,
       details,
-      user_id,
+      user_id: undefined, // ✅ ไม่ระบุ user_id เพื่อให้ broadcast ไปทุกคน
       room_id,
       bed_id: finalBedId, // ใช้ bed_id ที่แก้ไขแล้ว
       metadata: {
@@ -566,16 +626,28 @@ export class NotificationService {
     id: number,
     user_id?: number,
   ): Promise<{ success: boolean; message: string }> {
+    console.log(`🔔 [Backend] Confirming notification ${id}, user: ${user_id}`);
+    
     const notification = this.notifications.find((n) => n.id === id);
     if (!notification) {
+      console.log(`❌ [Backend] Notification ${id} not found in memory`);
       return { success: false, message: 'Notification not found' };
     }
+
+    console.log(`✅ [Backend] Found notification:`, {
+      id: notification.id,
+      patient_id: notification.patient_id,
+      sensor_type_id: notification.sensor_type_id,
+      patient_name: notification.patient_name,
+    });
 
     try {
       // เก็บข้อมูลของ notification ที่จะลบ เพื่อใช้ตรวจสอบใหม่
       const patientId = notification.patient_id;
       const sensorTypeId = notification.sensor_type_id;
 
+      console.log(`💾 [Backend] Saving to history_notification...`);
+      
       // บันทึกลง history_notification
       await this.historyNotificationService.create({
         Patient_Id: notification.patient_id,
@@ -595,8 +667,12 @@ export class NotificationService {
         Patient_room_num: 0,
       });
 
+      console.log(`✅ [Backend] Saved to history successfully`);
+
       // ลบ notification จาก memory
-      this.remove(id);
+      await this.remove(id);
+      
+      console.log(`🗑️ [Backend] Removed notification ${id} from memory`);
 
       // ✅ เรียก callback ผ่าน Global Registry เพื่อให้ระบบตรวจสอบเงื่อนไขใหม่
       console.log(
@@ -629,7 +705,7 @@ export class NotificationService {
         message: 'Notification confirmed and saved to history',
       };
     } catch (error) {
-      console.error('Error confirming notification:', error);
+      console.error('❌ [Backend] Error confirming notification:', error);
       return { success: false, message: 'Failed to confirm notification' };
     }
   }
