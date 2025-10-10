@@ -4,7 +4,6 @@ import { Repository, Not, IsNull } from 'typeorm';
 import { Sensor } from '../sensor/entities/sensor.entity';
 import { Patient } from '../patient/entities/patient.entity';
 import { ConfigService } from '@nestjs/config';
-import { AssignmentStatus } from '../bed/entities/bed-assignment.entity';
 import * as mqtt from 'mqtt';
 
 const PREFIX: Record<number, string> = {
@@ -85,26 +84,29 @@ export class MqttService implements OnModuleInit {
     const sensors = await this.sRepo.find({
       where: { mac: Not(IsNull()) },
       select: ['id', 'mac', 'sensorType_Id', 'bed_id'],
-      relations: ['bed', 'bed.assignments'],
+      relations: ['bed'],
     });
 
     sensors.forEach((s) => {
-      // หาผู้ป่วยจากเตียงที่เซนเซอร์ผูกอยู่
-      const currentAssignment = s.bed?.assignments?.find(
-        (a) => a.status === AssignmentStatus.ACTIVE,
-      );
-
-      if (!currentAssignment?.patient_id) {
+      // หาผู้ป่วยจากเตียงที่เซนเซอร์ผูกอยู่ (ใช้ bed.patient_id โดยตรง)
+      if (!s.bed?.patient_id) {
         return;
       }
 
-      const patient_id = currentAssignment.patient_id;
+      const patient_id = s.bed.patient_id;
       const sid = s.sensorType_Id ?? 1;
       const prefix = PREFIX[sid];
       if (!prefix) {
         return;
       }
+      if (!prefix) {
+        return;
+      }
       const topic = `${prefix}/${s.mac}`;
+      this.binding.set(s.mac, { pid: patient_id, sid, topic });
+      if (!this.vitalMap.has(patient_id))
+        this.vitalMap.set(patient_id, new Map());
+      this.vitalMap.get(patient_id)!.set(sid, -1);
       this.binding.set(s.mac, { pid: patient_id, sid, topic });
       if (!this.vitalMap.has(patient_id))
         this.vitalMap.set(patient_id, new Map());

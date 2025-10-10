@@ -89,10 +89,12 @@ export class NotificationGateway
       createNotificationDto,
     );
 
+    // ✅ ส่ง broadcast ให้ทุกคนเสมอ
+    await this.broadcastNotification(notification);
+    
+    // ถ้ามี user_id เฉพาะ ส่งเพิ่มให้ user นั้นด้วย (เป็นการส่งซ้ำเพื่อให้แน่ใจ)
     if (notification.user_id) {
       await this.sendNotificationToUser(notification.user_id, notification);
-    } else {
-      await this.broadcastNotification(notification);
     }
 
     return notification;

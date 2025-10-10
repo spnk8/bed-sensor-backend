@@ -93,6 +93,8 @@ export class PatientGateway implements OnGatewayInit {
   private async updateAllVitals() {
     const patients = await this.pSvc.getAllPatient();
 
+    console.log(`🔍 [PatientGateway] Processing ${patients.length} patients for vitals update`);
+
     const updatedVitals = patients.map((p) => ({
       id: p.patient_id,
       status: p.status,
@@ -108,6 +110,14 @@ export class PatientGateway implements OnGatewayInit {
       const roomId = patient.room_id;
       const bedId = patient.bed?.bed_id; // ใช้ relationship กับ bed
       const departmentId = patient.department_id; // เพิ่ม department_id
+
+      // ✅ Log เพื่อดูว่า patient ไหนมี bed_id หรือไม่
+      if (!bedId) {
+        console.log(`⚠️ [PatientGateway] Patient ${pid} (${patientName}) has no bed_id - skipping notification check`);
+        continue; // ข้าม patient ที่ไม่มีเตียง
+      }
+
+      console.log(`🔍 [PatientGateway] Checking patient ${pid} (${patientName}), bed ${bedId}, dept ${departmentId}`);
 
       const currentVitals = {
         position: this.mqtt.getVital(pid, 1), // BedSensor

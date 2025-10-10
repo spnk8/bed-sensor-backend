@@ -27,7 +27,7 @@ export class DepartmentService {
       this.departmentBuildingRepo.create({
         department: savedDept,
         building: { id: m.building_id },
-        floor: m.floor_id ? { id: m.floor_id } : undefined,
+        floor_number: m.floor_number ?? null, // ✅ ใช้ floor_number แทน floor_id
       }),
     );
 
@@ -81,7 +81,7 @@ export class DepartmentService {
       this.departmentBuildingRepo.create({
         department: dept,
         building: { id: m.building_id },
-        floor: m.floor_id ? { id: m.floor_id } : undefined,
+        floor_number: m.floor_number ?? null, // ✅ ใช้ floor_number แทน floor_id
       }),
     );
 
@@ -89,17 +89,23 @@ export class DepartmentService {
       await this.departmentBuildingRepo.save(mappings);
     }
 
-    if (mappings.length > 0) {
-      await this.departmentBuildingRepo.save(mappings);
-    }
     console.log('Updating department with data:', dto);
     return this.findOne(id);
   }
 
   // ลบ Department พร้อม mapping
   async remove(id: number): Promise<void> {
-    await this.departmentBuildingRepo.delete({ department: { id } });
-    await this.departmentRepo.delete(id);
-    return; // ให้ตรงกับ void
+    try {
+      await this.departmentBuildingRepo.delete({ department: { id } });
+      await this.departmentRepo.delete(id);
+    } catch (error) {
+      // Check if it's a foreign key constraint error
+      if (error.code === 'ER_ROW_IS_REFERENCED_2') {
+        throw new Error(
+          'ไม่สามารถลบแผนกนี้ได้ เนื่องจากมีผู้ใช้งานที่เชื่อมโยงอยู่ กรุณาลบหรือย้ายผู้ใช้งานออกจากแผนกนี้ก่อน',
+        );
+      }
+      throw error;
+    }
   }
 }

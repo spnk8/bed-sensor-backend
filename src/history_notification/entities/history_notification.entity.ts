@@ -32,7 +32,7 @@ export class HistoryNotification {
   Device_id: string;
   @Column()
   User_id: number;
-  @Column()
+  @Column({ type: 'datetime', nullable: true })
   Patient_indate: Date;
   @Column()
   Patient_remark: string;
@@ -40,8 +40,6 @@ export class HistoryNotification {
   Patient_department: string;
   @Column()
   Patient_room_num: number;
-  @Column({ name: 'Patient_indate', type: 'datetime', nullable: true })
-  patientIndate: Date;
 
   @ManyToOne(() => Patient)
   @JoinColumn({ name: 'Patient_Id' })

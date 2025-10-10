@@ -7,6 +7,8 @@ import {
   Delete,
   Put,
   ParseIntPipe,
+  HttpException,
+  HttpStatus,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { DepartmentService } from './department.service';
@@ -55,7 +57,14 @@ export class DepartmentController {
   @Delete(':id')
   @ApiOperation({ summary: 'ลบ Department พร้อม mapping ทั้งหมด' })
   @ApiResponse({ status: 200, description: 'Deleted' })
-  remove(@Param('id', ParseIntPipe) id: number): Promise<void> {
-    return this.departmentService.remove(id);
+  async remove(@Param('id', ParseIntPipe) id: number): Promise<void> {
+    try {
+      return await this.departmentService.remove(id);
+    } catch (error) {
+      throw new HttpException(
+        error.message || 'Failed to delete department',
+        HttpStatus.BAD_REQUEST,
+      );
+    }
   }
 }

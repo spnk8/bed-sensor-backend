@@ -32,6 +32,9 @@ export class Building {
   @Column()
   global_id: number;
 
+  @Column({ nullable: true, default: 1 })
+  floor_count: number;
+
   @CreateDateColumn({ type: 'datetime' })
   created_at: Date;
 
